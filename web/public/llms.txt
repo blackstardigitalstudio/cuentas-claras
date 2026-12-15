@@ -1,6 +1,6 @@
 # Cuentas Claras
 
-> Sitio bilingüe (español / italiano) que explica en lenguaje sencillo a dónde va el dinero público en España e Italia: presupuestos de los ayuntamientos, deuda, sueldos de alcaldes y políticos, y el dinero del fútbol. Cada cifra viene de una fuente oficial (Ministerio de Hacienda, ISPA, Portal de Transparencia, Congreso, Senado, ISTAT, OpenCivitas, Camera, Senato) y cada página indica la fuente y el año del dato.
+> Sitio bilingüe (español / italiano) que explica en lenguaje sencillo a dónde va el dinero público en España e Italia: presupuestos de los ayuntamientos, deuda, sueldos de alcaldes y políticos, y el dinero del fútbol. Cada cifra viene de una fuente oficial (Ministerio de Hacienda, ISPA, Portal de la Transparencia, Congreso, Senado, BOE, Ministerio del Interior, INE, ISTAT, OpenCivitas, Camera, Senato, MEF Dipartimento delle Finanze) y cada página indica la fuente y el año del dato.
 
 Cuentas Claras no es un medio de opinión: publica datos oficiales y los explica. Cuando un dato no existe, la página lo dice en lugar de estimarlo. Los datos no son en tiempo real: cada cifra lleva el año al que se refiere.
 
@@ -17,9 +17,16 @@ Cuentas Claras no es un medio de opinión: publica datos oficiales y los explica
 ## España — Estado
 
 - [Sueldos de los políticos](https://www.cuentas-clara.com/sueldos-politicos/): presidente del Gobierno, ministros, diputados, senadores
+- [Cuánto cobra un senador](https://www.cuentas-clara.com/cuanto-cobra-un-senador/): asignación, indemnización para gastos y complementos por cargo (Senado, 2026)
+- [Cuánto gana un diputado](https://www.cuentas-clara.com/cuanto-gana-un-diputado/): asignación, indemnización para gastos e indemnización por cese (Congreso, 2026)
+- [Cuánto cobra un ministro y el presidente del Gobierno](https://www.cuentas-clara.com/cuanto-cobra-un-ministro/): retribuciones de 2025 (Portal de la Transparencia, BOE)
+- [Cuánto cobra un partido por voto](https://www.cuentas-clara.com/cuanto-cobra-un-partido-por-voto/): subvenciones electorales por escaño y por voto, municipales de 2027 (BOE, Ministerio de Hacienda, INE)
+- [Subvenciones a los partidos políticos](https://www.cuentas-clara.com/subvenciones-partidos-politicos/): lo que el Estado paga cada trimestre a los partidos con escaño, tabla completa del BOE partido a partido, sin comentarios
 - [En qué se gasta el dinero público](https://www.cuentas-clara.com/en-que-se-gasta-el-dinero-publico/)
 - [Deuda nacional](https://www.cuentas-clara.com/deuda-nacional/)
-- [Gasto en pensiones](https://www.cuentas-clara.com/gasto-pensiones/) · [Gasto en sanidad](https://www.cuentas-clara.com/gasto-sanidad/)
+- [Gasto en pensiones](https://www.cuentas-clara.com/gasto-pensiones/): 182.526 M€ en pensiones contributivas en 2025 (Seguridad Social) · [Gasto en sanidad](https://www.cuentas-clara.com/gasto-sanidad/)
+- [Subida de las pensiones en 2027](https://www.cuentas-clara.com/subida-pensiones-2027/): +3,5% desde el 1 de enero de 2027, aprobado por el Consejo de Ministros el 15/12/2026; las cifras que aún no ha publicado el BOE se indican como pendientes
+- [Cuánto cobra un jubilado](https://www.cuentas-clara.com/cuanto-cobra-un-jubilado/): pensión media por tipo (jubilación, viudedad, autónomos…), datos de la Seguridad Social de noviembre de 2026
 - [Fondos europeos](https://www.cuentas-clara.com/fondos-europeos/)
 - [Impuestos sobre el sueldo](https://www.cuentas-clara.com/impuestos-sueldo/)
 - [Sueldos por profesión](https://www.cuentas-clara.com/sueldos-profesiones/)
@@ -35,10 +42,17 @@ Cuentas Claras no es un medio de opinión: publica datos oficiales y los explica
 - [Stipendi dei sindaci](https://www.cuentas-clara.com/stipendi-sindaci/) · [Stipendio del sindaco per numero di abitanti](https://www.cuentas-clara.com/stipendio-sindaco/10000-abitanti/)
 - [Quanto guadagna un consigliere comunale](https://www.cuentas-clara.com/quanto-guadagna-un-consigliere-comunale/)
 - [Stipendi dei politici](https://www.cuentas-clara.com/stipendi-politici/)
+- [Quanto guadagna un deputato](https://www.cuentas-clara.com/quanto-guadagna-un-deputato/): indennità lorda e netta, diaria, rimborsi (Camera dei deputati)
+- [Quanto guadagna un ministro e il premier](https://www.cuentas-clara.com/quanto-guadagna-un-ministro/): compensi dichiarati (Presidenza del Consiglio, Gazzetta Ufficiale)
+- [Quanto costano le elezioni](https://www.cuentas-clara.com/quanto-costano-le-elezioni/): il costo di un voto, voce per voce (Camera, bollettino della Commissione Bilancio)
+- [Il 2 per mille ai partiti](https://www.cuentas-clara.com/due-per-mille-partiti/): quanto ha portato ai partiti nelle dichiarazioni 2025, tabella completa del MEF partito per partito, senza commenti
+- [Quanto guadagna un senatore in Spagna](https://www.cuentas-clara.com/quanto-guadagna-un-senatore-in-spagna/): lo stipendio dei senatori spagnoli (Senado)
 - [Spesa dei comuni](https://www.cuentas-clara.com/spesa-comuni/)
 - [Dove vanno i soldi pubblici](https://www.cuentas-clara.com/dove-vanno-i-soldi-pubblici/)
 - [Debito pubblico](https://www.cuentas-clara.com/debito-pubblico/)
-- [Spesa per pensioni](https://www.cuentas-clara.com/spesa-pensioni/) · [Spesa sanitaria](https://www.cuentas-clara.com/spesa-sanita/)
+- [Spesa per pensioni](https://www.cuentas-clara.com/spesa-pensioni/): 372.450 milioni nel 2025 (INPS) · [Spesa sanitaria](https://www.cuentas-clara.com/spesa-sanita/)
+- [Aumento delle pensioni nel 2027](https://www.cuentas-clara.com/aumento-pensioni-2027/): rivalutazione provvisoria del 3,2% dal 1° gennaio 2027 (decreto in Gazzetta Ufficiale del 24/11/2026); gli importi che l'INPS non ha ancora pubblicato sono indicati come in attesa
+- [Quanto prende un pensionato](https://www.cuentas-clara.com/quanto-prende-un-pensionato/): pensione media per tipo (vecchiaia, reversibilità, assegno sociale), dati INPS al 1° gennaio 2026
 - [Fondi europei e PNRR](https://www.cuentas-clara.com/fondi-europei-pnrr/)
 - [Tasse sullo stipendio](https://www.cuentas-clara.com/tasse-stipendio/) · [Tasse sulla benzina](https://www.cuentas-clara.com/tasse-benzina/)
 - [Stipendi per professione](https://www.cuentas-clara.com/stipendi-professioni/)
@@ -60,6 +74,7 @@ Cuentas Claras no es un medio de opinión: publica datos oficiales y los explica
 ## Sobre el sitio / Il sito
 
 - [Quién lo hace](https://www.cuentas-clara.com/quien-lo-hace/) · [Chi lo fa](https://www.cuentas-clara.com/chi-lo-fa/)
+- [Metodología](https://www.cuentas-clara.com/metodologia/) · [Come lavoriamo](https://www.cuentas-clara.com/come-lavoriamo/): de dónde salen los datos, cada cuánto se actualizan (noticias cada 2 horas, el resto a mano cuando sale el dato oficial) y cómo avisar de un error
 
 ## Feeds
 

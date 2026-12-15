@@ -121,6 +121,11 @@ export default function MascotGuide() {
     if (/^\/(es|it)\/[^/]+/.test(pathname)) return T("Questa è la scheda della tua città. Posso spiegarti i numeri:", "Esta es la ficha de tu ciudad. Puedo explicarte los números:");
     if (is("/deuda", "/debito-pubblico")) return T("Il debito, spiegato:", "La deuda, explicada:");
     if (is("/sueldos-alcaldes", "/stipendi-sindaci")) return T("Gli stipendi dei sindaci, spiegati:", "Los sueldos de los alcaldes, explicados:");
+    if (is("/cuanto-cobra-un-senador", "/quanto-guadagna-un-senatore-in-spagna")) return T("Lo stipendio di un senatore, spiegato:", "El sueldo de un senador, explicado:");
+    if (is("/cuanto-gana-un-diputado", "/quanto-guadagna-un-deputato")) return T("Lo stipendio di un deputato, spiegato:", "El sueldo de un diputado, explicado:");
+    if (is("/cuanto-cobra-un-ministro", "/quanto-guadagna-un-ministro")) return T("Lo stipendio di ministri e premier, spiegato:", "El sueldo de ministros y presidente, explicado:");
+    if (is("/cuanto-cobra-un-partido-por-voto", "/quanto-costano-le-elezioni")) return T("I soldi delle elezioni, spiegati:", "El dinero de las elecciones, explicado:");
+    if (is("/subvenciones-partidos-politicos", "/due-per-mille-partiti")) return T("I soldi pubblici ai partiti, spiegati:", "El dinero público de los partidos, explicado:");
     if (is("/sueldos-politicos", "/stipendi-politici")) return T("Gli stipendi dei politici, spiegati:", "Los sueldos de los políticos, explicados:");
     if (is("/sueldos-profesiones", "/stipendi-professioni")) return T("Gli stipendi dei mestieri pubblici:", "Los sueldos de las profesiones públicas:");
     if (is("/fondos-europeos", "/fondi-europei-pnrr")) return T("I soldi dell'Europa, spiegati:", "El dinero de Europa, explicado:");
@@ -150,6 +155,29 @@ export default function MascotGuide() {
     if (is("/sueldos-alcaldes", "/stipendi-sindaci")) return [
       { icon: "💰", label: T("Perché i sindaci guadagnano diverso?", "¿Por qué cobran distinto?"), answer: T("Lo stipendio dipende per legge dalla dimensione del comune. Nei paesi piccoli spesso è 0 o pochi euro; nelle grandi città è più alto.", "El sueldo depende por ley del tamaño del municipio. En pueblos pequeños suele ser 0 o poco; en grandes ciudades es más alto.") },
       { icon: "✂️", label: T("Perché a volte è dimezzato?", "¿Por qué a veces es la mitad?"), answer: T("Se il sindaco è un lavoratore dipendente e non si mette in aspettativa, per legge l'indennità viene ridotta del 50%.", "Si el alcalde sigue con su trabajo y no pide excedencia, por ley la retribución se reduce a la mitad.") },
+      { icon: "💡", label: T("Spiegami questa pagina", "Explícame esta página"), act: goExplainer },
+    ];
+    const rimborsoA = T("Lo stipendio è la base, e su quello si pagano le tasse. I rimborsi per le spese (la diaria in Italia, l'indemnización in Spagna) sono a parte: servono per le spese del mandato.", "El sueldo es la base, y por él se paga IRPF. Las ayudas para gastos (la indemnización en España, la diaria en Italia) van aparte: son para los gastos del cargo.");
+    if (is("/cuanto-cobra-un-senador", "/quanto-guadagna-un-senatore-in-spagna")) return [
+      { icon: "🧾", label: T("È stipendio o rimborso?", "¿Es sueldo o ayuda para gastos?"), answer: rimborsoA },
+      { icon: "📍", label: T("Perché chi viene da fuori Madrid prende di più?", "¿Por qué cobra más el de fuera de Madrid?"), answer: T("Perché deve vivere a Madrid lontano da casa. Per questo il rimborso spese è più alto per chi è eletto fuori Madrid.", "Porque tiene que vivir en Madrid lejos de su casa. Por eso la ayuda para gastos es más alta para quien viene de fuera.") },
+      { icon: "💡", label: T("Spiegami questa pagina", "Explícame esta página"), act: goExplainer },
+    ];
+    if (is("/cuanto-gana-un-diputado", "/quanto-guadagna-un-deputato")) return [
+      { icon: "🧾", label: T("È stipendio o rimborso?", "¿Es sueldo o ayuda para gastos?"), answer: rimborsoA },
+      { icon: "💶", label: T("Lordo o netto?", "¿Bruto o neto?"), answer: T("Il lordo è prima delle tasse. Il netto è quello che arriva davvero in tasca: dipende dalle tasse di ognuno.", "El bruto es antes de impuestos. El neto es lo que llega de verdad al bolsillo: depende del IRPF de cada uno.") },
+      { icon: "💡", label: T("Spiegami questa pagina", "Explícame esta página"), act: goExplainer },
+    ];
+    if (is("/cuanto-cobra-un-ministro", "/quanto-guadagna-un-ministro")) return [
+      { icon: "🏛️", label: T("Chi decide questo stipendio?", "¿Quién decide este sueldo?"), answer: T("Lo fissa la legge, non il ministro. E viene pubblicato: in Spagna sul Portale della Trasparenza, in Italia dal Governo.", "Lo fija la ley, no el ministro. Y se publica: en España en el Portal de Transparencia, en Italia lo publica el Gobierno.") },
+      { icon: "💡", label: T("Spiegami questa pagina", "Explícame esta página"), act: goExplainer },
+    ];
+    if (is("/cuanto-cobra-un-partido-por-voto", "/quanto-costano-le-elezioni")) return [
+      { icon: "🗳️", label: T("Perché un partito prende soldi per ogni voto?", "¿Por qué cobra un partido por cada voto?"), answer: T("In Spagna lo Stato paga ai partiti una parte delle spese della campagna: tanto per seggio e tanto per voto. In Italia i rimborsi elettorali sono stati aboliti.", "En España el Estado paga a los partidos una parte de los gastos de campaña: tanto por escaño y tanto por voto. En Italia los reembolsos electorales se abolieron.") },
+      { icon: "💡", label: T("Spiegami questa pagina", "Explícame esta página"), act: goExplainer },
+    ];
+    if (is("/subvenciones-partidos-politicos", "/due-per-mille-partiti")) return [
+      { icon: "🏦", label: T("Da dove arrivano questi soldi?", "¿De dónde sale este dinero?"), answer: T("In Italia dal 2 per mille: nella dichiarazione dei redditi scegli un partito e una piccola parte della tua IRPEF va a lui. In Spagna dallo Stato: un terzo secondo i seggi, due terzi secondo i voti.", "En España, del Estado: un tercio según los escaños y dos tercios según los votos. En Italia, del 2 por mil: en la declaración de la renta eliges un partido y una pequeña parte de tu IRPEF va para él.") },
       { icon: "💡", label: T("Spiegami questa pagina", "Explícame esta página"), act: goExplainer },
     ];
     if (is("/sueldos-politicos", "/stipendi-politici")) return [

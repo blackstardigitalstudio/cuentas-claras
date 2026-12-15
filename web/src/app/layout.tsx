@@ -88,13 +88,15 @@ export default function RootLayout({
               "@graph": [
                 {
                   "@type": "WebSite",
+                  "@id": `${SITE}/#website`,
                   name: "Cuentas Claras",
                   url: SITE,
                   inLanguage: ["es", "it"],
                   description:
                     "Visualización clara de los presupuestos públicos de los ayuntamientos de España e Italia: ingresos y gastos con datos oficiales.",
+                  publisher: { "@id": `${SITE}/#org` },
                 },
-                { "@type": "Organization", "@id": `${SITE}/#org`, name: "Cuentas Claras", url: SITE, logo: { "@type": "ImageObject", url: `${SITE}/logo.png`, width: 512, height: 512 }, founder: { "@type": "Person", "@id": "https://www.blackstardigitalstudio.com/cv/#matteo-stella", name: "Matteo Stella", url: `${SITE}/quien-lo-hace/` } },
+                { "@type": "Organization", "@id": `${SITE}/#org`, name: "Cuentas Claras", url: SITE, publishingPrinciples: `${SITE}/metodologia/`, logo: { "@type": "ImageObject", url: `${SITE}/logo.png`, width: 512, height: 512 }, founder: { "@type": "Person", "@id": "https://www.blackstardigitalstudio.com/cv/#matteo-stella", name: "Matteo Stella", url: `${SITE}/quien-lo-hace/` } },
               ],
             }),
           }}

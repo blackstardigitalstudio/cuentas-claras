@@ -7,38 +7,44 @@ import HeroBanner from "@/components/HeroBanner";
 import SimpleExplainer from "@/components/SimpleExplainer";
 import ShareBar from "@/components/ShareBar";
 
-// Cifras OFICIALES (brutas al año). ES: Portal de Transparencia (retribuciones de
-// altos cargos, 2025); diputado: Congreso, asignación 3.366,99 €/mes (2026) × 12.
-// IT: Camera/Senato (indennità). Los parlamentarios italianos
-// cobran además dieta y reembolsos (no es «sueldo»), que se indican aparte.
-const POL_ES = [
-  { es: "Presidente del Gobierno", it: "Presidente del Governo", amount: 95944 },
-  { es: "Vicepresidente/a", it: "Vicepresidente", amount: 86601 },
-  { es: "Ministro/a", it: "Ministro", amount: 79415 },
-  { es: "Diputado/a (base × 12 meses)", it: "Deputato (base × 12 mesi)", amount: 40404 },
-];
-const POL_IT = [
+// Cifras OFICIALES. ES: llegan del servidor (faq.ts → POL_ES al año, POL_ES_MES al
+// mes), que las importa de las páginas dedicadas: Portal de Transparencia 2025
+// (Gobierno, al año), Senado y Congreso 2026 (base al mes: nunca se mezclan en la
+// misma tabla, las pagas del diputado no están verificadas). IT: Camera (indennità di un
+// deputato). Los diputados italianos cobran además dieta y reembolsos (no es
+// «sueldo»), que se indican aparte.
+type Cargo = { es: string; it: string; amount: number; href?: { es: string; it: string } };
+const POL_IT: Cargo[] = [
   { es: "Presidente de la República", it: "Presidente della Repubblica", amount: 239182 },
-  { es: "Parlamentario (indemnización)", it: "Parlamentare (indennità)", amount: 125220 },
+  { es: "Diputado (indemnización)", it: "Deputato (indennità)", amount: 125220, href: { es: "/cuanto-gana-un-diputado/", it: "/quanto-guadagna-un-deputato/" } },
 ];
 
-function Section({ code, rows }: { code: "es" | "it"; rows: { es: string; it: string; amount: number }[] }) {
+// "de-DE" pone el punto también en las cifras de 4 dígitos (5.000); "es" no.
+const numEs = (n: number) => n.toLocaleString("de-DE");
+
+function Section({ code, rows, perMonth, title }: { code: "es" | "it"; rows: Cargo[]; perMonth?: boolean; title?: { es: string; it: string } }) {
   const { locale } = useLocale();
   const it = locale === "it";
-  const eur = (n: number) => `${n.toLocaleString(it ? "it" : "es")} €`;
+  const eur = (n: number) => `${numEs(n)} €`;
   const flag = code === "es" ? "🇪🇸" : "🇮🇹";
-  const heading = code === "es" ? (it ? "Spagna" : "España") : "Italia";
+  const heading = title ? (it ? title.it : title.es) : code === "es" ? (it ? "Spagna" : "España") : "Italia";
   const max = Math.max(...rows.map((r) => r.amount));
   const accent = code === "es" ? "#a5b4fc" : "#34d399";
   return (
     <section className="mt-8">
       <h2 className="text-lg md:text-xl font-semibold mb-1">{flag} {heading}</h2>
-      <p className="text-[11px] text-cyan/70 mb-4">{it ? "Retribuzione lorda all'anno." : "Retribución bruta al año."}</p>
+      <p className="text-[11px] text-cyan/70 mb-4">{perMonth
+        ? (it ? "Stipendio base lordo al mese, senza rimborsi spese." : "Sueldo base bruto al mes, sin indemnizaciones.")
+        : (it ? "Retribuzione lorda all'anno." : "Retribución bruta al año.")}</p>
       <ol className="space-y-1.5">
         {rows.map((r) => (
           <li key={r.es} className="glass flex items-center gap-3 px-3 py-2.5">
             <span className="flex-1 min-w-0">
-              <span className="block truncate font-medium">{it ? r.it : r.es}</span>
+              {r.href ? (
+                <Link href={it ? r.href.it : r.href.es} className="block truncate font-medium underline decoration-white/20 underline-offset-4 hover:decoration-cyan">{it ? r.it : r.es} →</Link>
+              ) : (
+                <span className="block truncate font-medium">{it ? r.it : r.es}</span>
+              )}
               <span className="mt-1 block h-1.5 rounded-full bg-white/5 overflow-hidden">
                 <span className="block h-full rounded-full" style={{ width: `${Math.max(10, (r.amount / max) * 100)}%`, background: `linear-gradient(90deg, ${accent}, #22d3ee)` }} />
               </span>
@@ -53,7 +59,7 @@ function Section({ code, rows }: { code: "es" | "it"; rows: { es: string; it: st
 
 type Faq = { q: string; a: string };
 
-function Inner({ faq, risposta }: { faq: Faq[]; risposta: string }) {
+function Inner({ faq, risposta, polEs, polEsMes }: { faq: Faq[]; risposta: string; polEs: Cargo[]; polEsMes: Cargo[] }) {
   const { locale } = useLocale();
   const it = locale === "it";
   const t = (es: string, itx: string) => (it ? itx : es);
@@ -71,7 +77,7 @@ function Inner({ faq, risposta }: { faq: Faq[]; risposta: string }) {
           title={t("¿CUÁNTO COBRA", "QUANTO GUADAGNA")}
           highlight={t("UN POLÍTICO EN ESPAÑA?", "UN POLITICO IN ITALIA?")}
           stat={t("95.944 €", "10.435 €")}
-          statLabel={t("al año, el presidente del Gobierno", "al mese, l'indennità di un parlamentare")}
+          statLabel={t("al año, el presidente del Gobierno", "al mese, l'indennità di un deputato")}
           accent="#a5b4fc"
           accent2="#34d399"
         />
@@ -90,8 +96,8 @@ function Inner({ faq, risposta }: { faq: Faq[]; risposta: string }) {
       <div className="mt-5">
         <SimpleExplainer title={t("En cristiano", "In parole semplici")} by={t("te lo explica Claro", "te lo spiega Claro")}>
           <p>{t(
-            "El sueldo de un político sale de tus impuestos. No es un secreto: está publicado. Aquí lo ves claro, con la fuente oficial. Los sueldos de arriba (presidente, ministros) los fija la ley; los diputados y parlamentarios cobran una cantidad fija cada mes.",
-            "Lo stipendio di un politico esce dalle tue tasse. Non è un segreto: è pubblicato. Qui lo vedi chiaro, con la fonte ufficiale. Gli stipendi in alto (presidente, ministri) li fissa la legge; deputati e parlamentari prendono una cifra fissa ogni mese.",
+            "El sueldo de un político sale de tus impuestos. No es un secreto: está publicado. Aquí lo ves claro, con la fuente oficial. Los sueldos de arriba (presidente, ministros) los fija la ley; diputados y senadores cobran una cantidad fija cada mes.",
+            "Lo stipendio di un politico esce dalle tue tasse. Non è un segreto: è pubblicato. Qui lo vedi chiaro, con la fonte ufficiale. Gli stipendi in alto (presidente, ministri) li fissa la legge; deputati e senatori prendono una cifra fissa ogni mese.",
           )}</p>
         </SimpleExplainer>
       </div>
@@ -100,7 +106,7 @@ function Inner({ faq, risposta }: { faq: Faq[]; risposta: string }) {
       <div className="grid grid-cols-3 gap-3 mt-6">
         {[
           { v: "95.944 €", l: t("Presidente (España)", "Presidente (Spagna)"), c: "#a5b4fc" },
-          { v: "10.435 €", l: t("Parlamentario IT (al mes)", "Parlamentare IT (al mese)"), c: "#34d399" },
+          { v: "10.435 €", l: t("Diputado IT (al mes)", "Deputato IT (al mese)"), c: "#34d399" },
           { v: "239.182 €", l: t("Presidente Rep. (Italia)", "Presidente Rep. (Italia)"), c: "#22d3ee" },
         ].map((k) => (
           <div key={k.l} className="glass p-4 text-center">
@@ -110,33 +116,34 @@ function Inner({ faq, risposta }: { faq: Faq[]; risposta: string }) {
         ))}
       </div>
 
-      <Section code="es" rows={POL_ES} />
+      <Section code="es" rows={polEs} title={{ es: "España · Gobierno", it: "Spagna · Governo" }} />
+      <Section code="es" rows={polEsMes} perMonth title={{ es: "España · Congreso y Senado", it: "Spagna · Congreso e Senado" }} />
       <p className="text-[11px] text-muted mt-3">{t("Fuente: ", "Fonte: ")}
         <a href="https://transparencia.gob.es/publicidad-activa/por-materias/altos-cargos/retribuciones" target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">{t("Portal de Transparencia (España), 2025", "Portale Trasparenza (Spagna), 2025")}</a>
         {" / "}
-        <a href="https://www.congreso.es/es/cem/regecodip" target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">{t("Congreso de los Diputados, 2026", "Congreso de los Diputados, 2026")}</a>.
+        <a href="https://www.congreso.es/es/cem/regecodip" target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">{t("Congreso de los Diputados, 2026", "Congreso de los Diputados, 2026")}</a>
+        {" / "}
+        <a href="https://www.senado.es/web/composicionorganizacion/senadores/regimeneconomico/index.html" target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">{t("Senado, 2026", "Senado, 2026")}</a>.
       </p>
 
       <Section code="it" rows={POL_IT} />
       <p className="text-[11px] text-muted mt-3">
         {t(
-          "La indemnización (sueldo) de un parlamentario italiano es de 10.435 € brutos al mes (≈125.220 €/año). Además cobra una dieta de 3.503 €/mes y otros reembolsos (para gastos, no es sueldo). El presidente Mattarella redujo voluntariamente su asignación a 179.836 €. Fuente: ",
-          "L'indennità (stipendio) di un parlamentare italiano è di 10.435 € lordi al mese (≈125.220 €/anno). In più prende una diaria di 3.503 €/mese e altri rimborsi (per le spese, non è stipendio). Il presidente Mattarella ha ridotto volontariamente il suo assegno a 179.836 €. Fonte: ",
+          "La indemnización (sueldo) de un diputado italiano es de 10.435 € brutos al mes (≈125.220 €/año). Además cobra una dieta de 3.503 €/mes y otros reembolsos (para gastos, no es sueldo). El presidente Mattarella redujo voluntariamente su asignación a 179.836 €. Fuente: ",
+          "L'indennità (stipendio) di un deputato italiano è di 10.435 € lordi al mese (≈125.220 €/anno). In più prende una diaria di 3.503 €/mese e altri rimborsi (per le spese, non è stipendio). Il presidente Mattarella ha ridotto volontariamente il suo assegno a 179.836 €. Fonte: ",
         )}
-        <a href="https://www.senato.it/composizione/senatori/trattamento-economico" target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">Senato</a>
-        {" / "}
-        <a href="https://www.camera.it/" target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">Camera</a>.
+        <a href="https://www.camera.it/deputati/trattamento-economico" target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">Camera</a>.
       </p>
 
-      <ShareBar className="mt-6" text={t("🏛️ El presidente del Gobierno español cobra 95.944 €/año. Un parlamentario italiano: 10.435 €/mes solo de indemnización (≈125.220 €/año). 👀 Cifras oficiales", "🏛️ Il presidente del Governo spagnolo prende 95.944 €/anno. Un parlamentare italiano: 10.435 €/mese solo di indennità (≈125.220 €/anno). 👀 Cifre ufficiali")} />
+      <ShareBar className="mt-6" text={t("🏛️ El presidente del Gobierno español cobra 95.944 €/año. Un diputado italiano: 10.435 €/mes solo de indemnización (≈125.220 €/año). 👀 Cifras oficiales", "🏛️ Il presidente del Governo spagnolo prende 95.944 €/anno. Un deputato italiano: 10.435 €/mese solo di indennità (≈125.220 €/anno). 👀 Cifre ufficiali")} />
 
       {/* Comparación curiosa */}
       <section className="mt-10 glass p-5">
         <h2 className="text-lg font-semibold mb-2">🤔 {t("Un dato curioso", "Un dato curioso")}</h2>
         <p className="text-sm text-muted">
           {t(
-            "El presidente del Gobierno de España (95.944 €/año) cobra menos que un parlamentario italiano solo con su indemnización (≈125.220 €/año), sin contar dietas.",
-            "Il presidente del Governo spagnolo (95.944 €/anno) guadagna meno di un parlamentare italiano con la sola indennità (≈125.220 €/anno), senza contare le diarie.",
+            "El presidente del Gobierno de España (95.944 €/año) cobra menos que un diputado italiano solo con su indemnización (≈125.220 €/año), sin contar dietas.",
+            "Il presidente del Governo spagnolo (95.944 €/anno) guadagna meno di un deputato italiano con la sola indennità (≈125.220 €/anno), senza contare le diarie.",
           )}
         </p>
       </section>
@@ -150,6 +157,24 @@ function Inner({ faq, risposta }: { faq: Faq[]; risposta: string }) {
               <summary className="font-medium cursor-pointer marker:text-cyan">{f.q}</summary>
               <p className="text-sm text-muted mt-2">{f.a}</p>
             </details>
+          ))}
+        </div>
+      </section>
+
+      {/* Las páginas dedicadas, una por cargo: el hub no repite su detalle. */}
+      <section className="mt-10">
+        <h2 className="text-lg font-semibold mb-3">{t("Cargo a cargo", "Carica per carica")}</h2>
+        <div className="grid gap-2.5 sm:grid-cols-2">
+          {[
+            { href: it ? "/quanto-guadagna-un-deputato/" : "/cuanto-gana-un-diputado/", l: t("🏛️ ¿Cuánto gana un diputado?", "🏛️ Quanto guadagna un deputato? Il netto") },
+            { href: it ? "/quanto-guadagna-un-senatore-in-spagna/" : "/cuanto-cobra-un-senador/", l: t("🏛️ ¿Cuánto cobra un senador?", "🏛️ Quanto guadagna un senatore in Spagna?") },
+            { href: it ? "/quanto-guadagna-un-ministro/" : "/cuanto-cobra-un-ministro/", l: t("🏛️ ¿Cuánto cobra un ministro y el presidente?", "🏛️ Quanto guadagna un ministro? E il premier?") },
+            { href: it ? "/quanto-costano-le-elezioni/" : "/cuanto-cobra-un-partido-por-voto/", l: t("🗳️ ¿Cuánto cobra un partido por cada voto?", "🗳️ Quanto costa votare?") },
+            { href: it ? "/due-per-mille-partiti/" : "/subvenciones-partidos-politicos/", l: t("🏛️ ¿Cuánto reciben los partidos al año?", "🏛️ Il 2 per mille ai partiti: chi prende di più?") },
+          ].map((x) => (
+            <Link key={x.href} href={x.href} className="glass px-4 py-3 min-h-[44px] flex items-center font-medium hover:border-cyan transition">
+              {x.l} <span className="ml-auto text-cyan">→</span>
+            </Link>
           ))}
         </div>
       </section>
@@ -172,10 +197,10 @@ function Inner({ faq, risposta }: { faq: Faq[]; risposta: string }) {
 
 // Las FAQ y la respuesta llegan del servidor (./faq.ts): así el JSON-LD y lo
 // que se ve son el mismo texto, y los datos de rankings no entran en el bundle.
-export default function PoliticosClient({ locale, faq, risposta }: { locale?: "es" | "it"; faq: Faq[]; risposta: string }) {
+export default function PoliticosClient({ locale, faq, risposta, polEs, polEsMes }: { locale?: "es" | "it"; faq: Faq[]; risposta: string; polEs: Cargo[]; polEsMes: Cargo[] }) {
   return (
     <LocaleProvider force={locale}>
-      <Inner faq={faq} risposta={risposta} />
+      <Inner faq={faq} risposta={risposta} polEs={polEs} polEsMes={polEsMes} />
     </LocaleProvider>
   );
 }

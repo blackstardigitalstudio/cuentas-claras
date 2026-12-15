@@ -1,0 +1,200 @@
+// Subida de las pensiones 2027 (España) y rivalutazione 2027 (Italia).
+// SOLO cifras oficiales, leídas en la fuente el 15/12/2026. Nada escrito a mano en los textos:
+// todo sale de las constantes de abajo.
+//
+// 🇪🇸 ESPAÑA
+// 🔹 Seguridad Social, revista, 15/12/2026 (FUENTES.ssAprobada) y Referencia del Consejo de
+//    Ministros del 15/12/2026 (FUENTES.moncloa): el Consejo de Ministros en funciones aprueba el
+//    Real Decreto-ley de revalorización. +3,5% general desde el 1/01/2027. Mínimas «en torno al
+//    8,8%», con cónyuge a cargo y viudedad con cargas familiares +14,2%, no contributivas e IMV
+//    +14,1%. Mínima de jubilación ≥65 años: 14.266 €/año sin cónyuge (13.106,80 en 2026) y
+//    20.088,6 €/año con cónyuge a cargo (17.592,40 en 2026). Brecha de género: 38,2 €/mes por hijo.
+//    9,6 millones de personas con 10,6 millones de pensiones contributivas + 722.400 de Clases
+//    Pasivas; 12,8 millones de pensiones y 11,7 millones de pensionistas en total.
+//    774,5 €/año más para la pensión media de jubilación (aprox.), 676 €/año la media del sistema.
+//    ⚠️ El número del Real Decreto-ley y los importes de viudedad y no contributivas salen con el
+//    BOE: hasta entonces se escribe «pendiente del BOE» (a 15/12/2026 aún no publicado).
+// 🔹 Seguridad Social, revista, 27/11/2026 (FUENTES.ss27nov): pensión media de jubilación de
+//    noviembre 2026 = 1.580,6 €/mes; mínimas 2,1 millones de personas, no contributivas 475.000,
+//    IMV 2,8 millones.
+// 🔹 Seguridad Social, revista, 13/11/2026 (FUENTES.ss13nov): no contributiva 2026 = 628,8 €.
+// 🔹 INE, IPC noviembre 2026, nota del 15/12/2026 (FUENTES.ine): tasa anual 4,0%.
+// 🔹 Ley 21/2021 (FUENTES.ley21): la subida = IPC medio de diciembre a noviembre.
+// 🔹 Real Decreto-ley 2/2023 (FUENTES.rdl2_2023): subida extra de mínimas y no contributivas.
+//
+// 🇮🇹 ITALIA
+// 🔹 Gazzetta Ufficiale n. 274 del 24/11/2026, DM MEF-Lavoro 13/11/2026 (FUENTES.gu):
+//    art. 1: +1,4 definitivo dal 1/01/2026; art. 2: +3,2 dal 1/01/2027 «salvo conguaglio».
+//    L'ISTAT (comunicazione 30/10/2026) ha stimato ottobre, novembre e dicembre 2026.
+// 🔹 INPS, notizia del 22/12/2025 sulla circolare n. 153 (del 19/12/2025) (FUENTES.inps2026): trattamento minimo
+//    2026 = 611,85 €/mese (circa 7.954 € l'anno, 13 mensilità); rivalutazione piena fino a
+//    4 volte il minimo, ridotta sopra.
+// 🔹 Camera dei deputati, Temi «Politiche previdenziali» (FUENTES.camera, agg. 21/11/2026):
+//    regime a fasce dell'art. 1, c. 478, L. 160/2019: 100% fino a 4 volte il minimo, 90% tra 4 e
+//    5 volte, 75% oltre 5 volte. Aumento extra per chi prende il minimo (L. 207/2024, c. 177):
+//    +2,2 punti nel 2025 e +1,3 punti nel 2026, e basta: per il 2027 la legge non lo prevede.
+// ⚠️ Trattamento minimo 2027 = 611,85 × 1,032 → CALCOLO NOSTRO, provvisorio: la cifra ufficiale
+//    arriva con la circolare INPS di fine dicembre. La Manovra 2027 è ancora in Parlamento: non
+//    si scrive niente di quello che propone finché non è legge.
+
+import type { Fonte } from "@/lib/jsonld";
+
+export const FUENTES = {
+  ssAprobada: { name: "Seguridad Social · Aprobada la revalorización de las pensiones en 2027 (15/12/2026)", url: "https://revista.seg-social.es/-/aprobada-la-revalorizacion-de-casi-13-millones-de-pensiones-y-prestaciones-en-2027" },
+  moncloa: { name: "La Moncloa · Referencia del Consejo de Ministros (15/12/2026)", url: "https://www.lamoncloa.gob.es/consejodeministros/referencias/Paginas/2026/20261215-referencia-rueda-de-prensa-ministros.aspx" },
+  ss27nov: { name: "Seguridad Social · Las pensiones contributivas subirán el 3,5% en 2027 (27/11/2026)", url: "https://revista.seg-social.es/-/mas-de-10-6-millones-de-pensiones-contributivas%C2%A0subiran-el-3-5-por-ciento-y-las-minimas-y-no-contributivas-lo-haran-entre-el-8-8-y-el-14-2-en-2027" },
+  ss13nov: { name: "Seguridad Social · Primer paso para la revalorización de 2027 (13/11/2026)", url: "https://revista.seg-social.es/-/el-consejo-de-ministros-da-el-primer-paso-para-la-revalorizacion-de-las-pensiones-en-2027" },
+  ine: { name: "INE · IPC de noviembre de 2026 (15/12/2026)", url: "https://www.ine.es/dyngs/Prensa/IPC1126.htm" },
+  ley21: { name: "BOE · Ley 21/2021 de garantía del poder adquisitivo de las pensiones", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2021-21652" },
+  rdl2_2023: { name: "BOE · Real Decreto-ley 2/2023 (pensiones mínimas y no contributivas)", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2023-6967" },
+  gu: { name: "Gazzetta Ufficiale n. 274 del 24/11/2026 · DM 13/11/2026, perequazione delle pensioni dal 1° gennaio 2027", url: "https://www.gazzettaufficiale.it/atto/serie_generale/caricaDettaglioAtto/originario?atto.dataPubblicazioneGazzetta=2026-11-24&atto.codiceRedazionale=26A06133" },
+  inps2026: { name: "INPS · Pensioni 2026: i nuovi importi (circolare n. 153 del 19/12/2025)", url: "https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2025.12.pensioni-2026-i-nuovi-importi-e-le-date-di-pagamento.html" },
+  camera: { name: "Camera dei deputati · Temi, politiche previdenziali (21/11/2026)", url: "https://temi.camera.it/temi/politiche-previdenziali-1.html" },
+} satisfies Record<string, Fonte>;
+
+// Date dei DATI (ISO), per «Aggiornato al…» e dateModified.
+export const DATA_ES = "2026-12-15"; // Consejo de Ministros + IPC INE
+export const DATA_IT = "2026-11-24"; // Gazzetta Ufficiale n. 274
+export const PUBBLICATA = "2026-12-15";
+
+// ── 🇪🇸 España ──────────────────────────────────────────────────────
+export const ES_GEN = 3.5; // % pensiones contributivas
+export const ES_MIN = 8.8; // % mínimas («en torno al»)
+export const ES_CONY = 14.2; // % mínimas con cónyuge a cargo y viudedad con cargas familiares
+export const ES_PNC = 14.1; // % no contributivas e IMV
+export const ES_IPC_NOV = 4.0; // INE, tasa anual noviembre 2026
+export const ES_PAGAS = 14;
+// Pensión mínima de jubilación, titular con 65 años o más, € al AÑO.
+export const ES_MIN_SOLO = { 2026: 13106.8, 2027: 14266 }; // hogar unipersonal (sin cónyuge)
+export const ES_MIN_CONY = { 2026: 17592.4, 2027: 20088.6 }; // con cónyuge a cargo
+export const ES_PNC_2026 = 628.8; // no contributiva, € al mes en 2026
+export const ES_BRECHA_2027 = 38.2; // complemento brecha de género, € al mes por hijo
+export const ES_MEDIA_JUB = 1580.6; // pensión media de jubilación, noviembre 2026, € al mes
+export const ES_EXTRA_JUB = 774.5; // € más al año con la pensión media de jubilación (aprox., SS)
+export const ES_EXTRA_SIST = 676; // € más al año con la pensión media del sistema (SS)
+export const ES_PERSONAS = 9.6; // millones de personas con pensión contributiva
+export const ES_PENSIONES = 10.6; // millones de pensiones contributivas
+export const ES_CLASES_PASIVAS = 722400;
+export const ES_TOT_PENSIONES = 12.8; // millones de pensiones y prestaciones revalorizadas
+export const ES_PERS_MIN = 2.1; // millones con pensión mínima
+export const ES_PERS_PNC = 475000; // personas con no contributiva
+export const ES_PERS_IMV = 2.8; // millones de personas con IMV
+
+// ── 🇮🇹 Italia ──────────────────────────────────────────────────────
+export const IT_PEREQ = 3.2; // % provvisorio dal 1/01/2027
+export const IT_PEREQ_2026 = 1.4; // % definitivo 2026 (uguale al provvisorio: niente conguaglio)
+export const IT_TM_2026 = 611.85; // trattamento minimo 2026, € al mese
+export const IT_MENS = 13;
+export const IT_EXTRA_MIN_2026 = 1.3; // punti in più nel 2026 per chi prende il minimo (L. 207/2024)
+
+// ── Calcoli nostri ──────────────────────────────────────────────────
+const r2 = (n: number) => Math.round(n * 100) / 100;
+export const ES_MIN_SOLO_MES = { 2026: r2(ES_MIN_SOLO[2026] / ES_PAGAS), 2027: r2(ES_MIN_SOLO[2027] / ES_PAGAS) }; // 936,2 → 1.019
+export const ES_MIN_CONY_MES = { 2026: r2(ES_MIN_CONY[2026] / ES_PAGAS), 2027: r2(ES_MIN_CONY[2027] / ES_PAGAS) }; // 1.256,6 → 1.434,9
+export const ES_MEDIA_JUB_2027 = Math.round(ES_MEDIA_JUB * (1 + ES_GEN / 100)); // ~1.636
+export const IT_TM_2027 = r2(IT_TM_2026 * (1 + IT_PEREQ / 100)); // 631,43 (provvisorio)
+export const IT_TM_DIFF = r2(IT_TM_2027 - IT_TM_2026); // 19,58
+export const IT_4X_OGGI = r2(IT_TM_2026 * 4); // 2.447,40: solo per dare un'idea della soglia
+export const sube = (n: number, pct: number) => r2(n * pct / 100);
+
+// Tabelle per importo: solo dove la regola è certa (sotto il tetto per la Spagna, sotto
+// 4 volte il minimo per l'Italia, qualunque sia la base che userà l'INPS).
+export const ES_ESEMPI = [800, 1000, 1200, 1500, 2000, 2500];
+export const IT_ESEMPI = [600, 800, 1000, 1500, 2000, 2400];
+
+// Formati. "de-DE" per lo spagnolo: mette il punto anche sui numeri a 4 cifre.
+export const numEs = (n: number, dec = 0) => n.toLocaleString("de-DE", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+export const numIt = (n: number, dec = 0) => n.toLocaleString("it-IT", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+export const eur = (n: number, it = false) => `${(it ? numIt : numEs)(n, Number.isInteger(n) ? 0 : 2)} €`;
+export const pct = (n: number, it = false) => `${(it ? numIt : numEs)(n, Number.isInteger(n) ? 0 : 1)}%`;
+
+// ── Title e description (il layout aggiunge « · Cuentas Claras») ────
+export const TITLE_ES = `Subida pensiones 2027: +${pct(ES_GEN)}, tabla y pensión mínima`;
+export const TITLE_IT = `Aumento pensioni 2027: +${pct(IT_PEREQ, true)}, tabella e pensione minima`;
+export const DESC_ES = `Las pensiones suben un ${pct(ES_GEN)} el 1 de enero de 2027: lo aprobó el Consejo de Ministros el 15/12/2026. Las mínimas, hasta un ${pct(ES_CONY)}. Tabla por tipo de pensión y cuánto te sube a ti.`;
+export const DESC_IT = `Dal 1° gennaio 2027 le pensioni salgono del ${pct(IT_PEREQ, true)} (decreto in Gazzetta Ufficiale del 24/11/2026). Tabella per importo, pensione minima 2027 e quando arriva l'aumento.`;
+
+export const KEYWORDS_ES = [
+  "subida pensiones 2027",
+  "subida pensiones 2027 tabla",
+  "subida pensiones mínimas 2027",
+  "pensión mínima 2027",
+  "revalorización pensiones 2027",
+  "cuánto suben las pensiones en 2027",
+  "pensiones no contributivas 2027",
+];
+export const KEYWORDS_IT = [
+  "aumento pensioni 2027",
+  "aumento pensioni 2027 tabella",
+  "rivalutazione pensioni 2027 tabella",
+  "rivalutazione pensioni 2027",
+  "perequazione pensioni 2027",
+  "pensione minima 2027",
+];
+
+// ── Risposta diretta (in alto: è quella che citano Google e le IA) ──
+export const RISPOSTA_ES = `Las pensiones contributivas suben un ${pct(ES_GEN)} el 1 de enero de 2027: lo aprobó el Consejo de Ministros el 15 de diciembre de 2026 con un Real Decreto-ley, dato de la Seguridad Social. Las mínimas suben en torno al ${pct(ES_MIN)}, y un ${pct(ES_CONY)} si tienes cónyuge a cargo. Las no contributivas y el Ingreso Mínimo Vital, un ${pct(ES_PNC)}.`;
+export const RISPOSTA_IT = `Dal 1° gennaio 2027 le pensioni aumentano del ${pct(IT_PEREQ, true)}: lo fissa il decreto MEF-Lavoro del 13 novembre 2026, in Gazzetta Ufficiale il 24 novembre 2026. L'aumento è pieno fino a 4 volte il minimo INPS e più basso sopra. È provvisorio: se l'inflazione vera del 2026 sarà diversa, la differenza si sistema nel 2028.`;
+
+// ── FAQ (stesso testo nel JSON-LD e nella pagina) ───────────────────
+export type Faq = { q: string; a: string };
+
+export const FAQ_ES: Faq[] = [
+  {
+    q: "¿Cuánto suben las pensiones en 2027?",
+    a: `Un ${pct(ES_GEN)} las contributivas, desde el 1 de enero de 2027. Es la media del IPC entre diciembre de 2025 y noviembre de 2026, como manda la Ley 21/2021. Lo aprobó el Consejo de Ministros el 15/12/2026 (Seguridad Social).`,
+  },
+  {
+    q: "¿Cuánto es la pensión mínima en 2027?",
+    a: `La mínima de jubilación con 65 años o más queda en ${eur(ES_MIN_SOLO[2027])} al año si vives solo y ${eur(ES_MIN_CONY[2027])} con cónyuge a cargo. En 14 pagas son ${eur(ES_MIN_SOLO_MES[2027])} y ${eur(ES_MIN_CONY_MES[2027])} al mes (cálculo nuestro). Datos de la Seguridad Social, 15/12/2026.`,
+  },
+  {
+    q: "¿Cuánto suben las pensiones mínimas y las no contributivas en 2027?",
+    a: `Las mínimas, en torno al ${pct(ES_MIN)}. Las de jubilación con cónyuge a cargo y las de viudedad con cargas familiares, un ${pct(ES_CONY)}. Las no contributivas y el Ingreso Mínimo Vital, un ${pct(ES_PNC)}. Los importes exactos de viudedad y no contributiva saldrán en el BOE.`,
+  },
+  {
+    q: "¿Cuándo cobro la pensión con la subida?",
+    a: "La subida cuenta desde el 1 de enero de 2027, así que ya va en la pensión de enero. El Real Decreto-ley está aprobado desde el 15/12/2026: falta que salga en el BOE y que el Congreso lo convalide.",
+  },
+  {
+    q: `¿Cuánto me sube a mí si cobro ${eur(1000)}?`,
+    a: `Con una pensión contributiva de ${eur(1000)} al mes, ${eur(sube(1000, ES_GEN))} más al mes: ${eur(1000 + sube(1000, ES_GEN))}. En 14 pagas, ${eur(sube(1000, ES_GEN) * ES_PAGAS)} más al año (cálculo nuestro). Si cobras complemento a mínimos, te toca la subida de las mínimas.`,
+  },
+  {
+    q: "¿Y en Italia cuánto suben las pensiones en 2027?",
+    a: `Un ${pct(IT_PEREQ)} provisional desde el 1 de enero de 2027, según el decreto publicado en la Gazzetta Ufficiale el 24/11/2026. Es entero hasta 4 veces la pensión mínima del INPS y menos por encima.`,
+  },
+];
+
+export const FAQ_IT: Faq[] = [
+  {
+    q: "Di quanto aumentano le pensioni nel 2027?",
+    a: `Del ${pct(IT_PEREQ, true)} dal 1° gennaio 2027. Lo fissa il decreto MEF-Lavoro del 13/11/2026, in Gazzetta Ufficiale n. 274 del 24/11/2026. È provvisorio: l'ISTAT ha stimato gli ultimi tre mesi del 2026 e l'eventuale differenza si sistema nel 2028.`,
+  },
+  {
+    q: "Quanto sarà la pensione minima nel 2027?",
+    a: `Il trattamento minimo 2026 è ${eur(IT_TM_2026, true)} al mese (INPS). Con il ${pct(IT_PEREQ, true)} diventa ${eur(IT_TM_2027, true)}: è un nostro calcolo, provvisorio. La cifra ufficiale arriva con la circolare INPS di fine dicembre.`,
+  },
+  {
+    q: "L'aumento del 3,2% vale per tutte le pensioni?",
+    a: `Pieno solo fino a 4 volte il minimo INPS. Sulla parte tra 4 e 5 volte si prende il 90% dell'aumento, sulla parte sopra 5 volte il 75% (legge 160/2019, comma 478). Sono le regole in vigore oggi: la Manovra 2027 è ancora in Parlamento.`,
+  },
+  {
+    q: "Quando arriva l'aumento delle pensioni?",
+    a: "Con il cedolino di gennaio 2027: l'INPS applica la rivalutazione dalla prima rata dell'anno. La data esatta di pagamento la conferma l'INPS con la circolare di fine dicembre.",
+  },
+  {
+    q: `Quanto prendo in più con una pensione di ${eur(1000, true)}?`,
+    a: `${eur(sube(1000, IT_PEREQ), true)} lordi in più al mese: ${eur(1000 + sube(1000, IT_PEREQ), true)}. In 13 mensilità sono ${eur(r2(sube(1000, IT_PEREQ) * IT_MENS), true)} lordi in più l'anno (calcolo nostro).`,
+  },
+  {
+    q: "E in Spagna di quanto aumentano le pensioni nel 2027?",
+    a: `Del ${pct(ES_GEN, true)} dal 1° gennaio 2027, approvato dal governo spagnolo il 15/12/2026 (Seguridad Social). Le minime salgono di più: circa l'${pct(ES_MIN, true)}, fino al ${pct(ES_CONY, true)}.`,
+  },
+];
+
+export const faqLd = (faq: Faq[]) => ({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+});

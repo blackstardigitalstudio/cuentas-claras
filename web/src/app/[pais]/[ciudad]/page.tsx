@@ -337,15 +337,35 @@ export default async function CityPage({ params }: Props) {
     mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
   };
 
+  // Le fonti VERE di questa scheda (bilancio, debito, stipendio del sindaco), senza
+  // doppioni. Le città di esempio non ne hanno: niente isBasedOn inventato.
+  const fontiScheda = r.isSample
+    ? []
+    : [r.source, r.debt?.source, r.mayorSalary?.source]
+        .filter((f): f is { name: string; url: string } => !!f?.url)
+        .filter((f, i, arr) => arr.findIndex((x) => x.url === f.url) === i);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Dataset",
     name: es ? `Presupuesto de ${r.name} ${r.year}` : `Bilancio di ${r.name} ${r.year}`,
+    // URL canonico della scheda (trailingSlash: true), uguale al BreadcrumbList.
+    url: `${SITE}/${pais}/${r.slug}/`,
+    inLanguage: pais,
     description: es
       ? `Ingresos y gastos del ${r.isCity ? "ayuntamiento" : "ámbito"} de ${r.name} en ${r.year}, con desglose por capítulo y área.`
       : `Entrate e spese del comune di ${r.name} nel ${r.year}, con dettaglio per capitolo e missione.`,
-    creator: { "@type": "Organization", name: "Cuentas Claras" },
-    spatialCoverage: r.name,
+    // Stesso @id dell'Organization dichiarata nel layout.
+    creator: { "@type": "Organization", "@id": `${SITE}/#org`, name: "Cuentas Claras", url: SITE },
+    ...(fontiScheda.length
+      ? { isBasedOn: fontiScheda.map((f) => ({ "@type": "CreativeWork", name: f.name, url: f.url })) }
+      : {}),
+    // dateModified non c'è apposta: per i bilanci non abbiamo la data esatta del
+    // dato, solo l'anno (temporalCoverage). Meglio niente che una data inventata.
+    spatialCoverage: {
+      "@type": "Place",
+      name: r.name,
+      containedInPlace: { "@type": "Country", name: es ? "España" : "Italia" },
+    },
     temporalCoverage: String(r.year),
     measurementTechnique: r.basis || (r.isSample ? "ejemplo" : "datos oficiales"),
     variableMeasured: [

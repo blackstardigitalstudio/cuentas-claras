@@ -99,6 +99,9 @@ export default function ChiLoFaPage() {
           <Link href="/italia/" className="px-5 py-2.5 rounded-full font-medium border border-[var(--panel-border)] hover:border-cyan transition inline-block">
             ← Torna ai dati
           </Link>
+          <Link href="/come-lavoriamo/" className="px-5 py-2.5 rounded-full font-medium border border-[var(--panel-border)] hover:border-cyan transition inline-block">
+            Come lavoriamo: da dove vengono i dati
+          </Link>
           <Link href="/quien-lo-hace/" hrefLang="es" className="px-5 py-2.5 rounded-full font-medium border border-[var(--panel-border)] hover:border-cyan transition inline-block">
             🇪🇸 En español
           </Link>

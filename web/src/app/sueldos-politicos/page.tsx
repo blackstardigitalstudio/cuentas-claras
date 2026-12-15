@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import PoliticosClient from "./PoliticosClient";
 import { articleLd, FONTI } from "@/lib/jsonld";
-import { FAQ_ES, RISPOSTA_ES, faqLd } from "./faq";
+import { FAQ_ES, RISPOSTA_ES, POL_ES, POL_ES_MES, faqLd } from "./faq";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com";
 
@@ -27,6 +27,7 @@ export const metadata: Metadata = {
     description: "Presidente del Gobierno 95.944 € al año; diputado 3.366,99 € al mes de base. Cifras oficiales.",
     url: `${SITE}/sueldos-politicos/`,
     type: "article",
+    locale: "es_ES",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "Sueldos de los políticos en España e Italia" }],
   },
   twitter: { card: "summary_large_image", title: "¿Cuánto cobra un político en España?", description: "Sueldos oficiales de los políticos de España e Italia.", images: ["/og.png"] },
@@ -41,7 +42,7 @@ const artLd = articleLd({
   headline: (metadata.title as string) || "Retribuciones de los cargos políticos",
   lang: "es",
   url: `https://www.cuentas-clara.com/sueldos-politicos/`,
-  source: [FONTI.ley31, FONTI.ispa],
+  source: [FONTI.transparenciaAltosCargos, FONTI.congreso, FONTI.senado, FONTI.ispa],
   about: "Retribuciones de los cargos políticos",
 });
 
@@ -51,7 +52,7 @@ export default function PoliticosPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(artLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
-      <PoliticosClient faq={FAQ_ES} risposta={RISPOSTA_ES} />
+      <PoliticosClient faq={FAQ_ES} risposta={RISPOSTA_ES} polEs={POL_ES} polEsMes={POL_ES_MES} />
     </>
   );
 }

@@ -13,6 +13,31 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com"
 
 export type Fonte = { name: string; url: string };
 
+// L'Organization è dichiarata per intero nel layout (@id `${SITE}/#org`); qui la
+// richiamiamo con lo stesso @id, più nome e logo per chi non risolve i riferimenti.
+export const ORG_REF = {
+  "@type": "Organization",
+  "@id": `${SITE}/#org`,
+  name: "Cuentas Claras",
+  url: SITE,
+  logo: { "@type": "ImageObject", url: `${SITE}/logo.png` },
+};
+// La persona vera dietro al sito: stesso @id usato in /quien-lo-hace/ e nel layout.
+const PERSON = {
+  "@type": "Person",
+  "@id": "https://www.blackstardigitalstudio.com/cv/#matteo-stella",
+  name: "Matteo Stella",
+  url: `${SITE}/quien-lo-hace/`,
+};
+
+// Le date devono essere ISO e vere: una data scritta male blocca il build
+// invece di finire online.
+function isoDate(d: string | undefined, campo: string) {
+  if (!d) return undefined;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) throw new Error(`articleLd: ${campo} "${d}" non è una data ISO AAAA-MM-GG`);
+  return d;
+}
+
 export function articleLd(opts: {
   headline: string;
   lang: "es" | "it";
@@ -20,8 +45,16 @@ export function articleLd(opts: {
   source: Fonte | Fonte[];
   about: string;
   description?: string;
+  /** Data del DATO principale (ISO AAAA-MM-GG), la stessa della riga <Aggiornato>. Mai new Date(). */
+  dateModified?: string;
+  /** Data di prima pubblicazione della pagina (ISO), se nota. */
+  datePublished?: string;
+  /** Chi firma: l'Organization del sito (default) o la Person di /quien-lo-hace/. */
+  author?: "org" | "person";
 }) {
   const fonti = Array.isArray(opts.source) ? opts.source : [opts.source];
+  const dateModified = isoDate(opts.dateModified, "dateModified");
+  const datePublished = isoDate(opts.datePublished, "datePublished");
   return {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -29,8 +62,12 @@ export function articleLd(opts: {
     ...(opts.description ? { description: opts.description } : {}),
     inLanguage: opts.lang,
     url: opts.url,
-    isPartOf: { "@type": "WebSite", name: "Cuentas Claras", url: opts.url.split("/").slice(0, 3).join("/") },
-    publisher: { "@type": "Organization", name: "Cuentas Claras", logo: { "@type": "ImageObject", url: `${SITE}/logo.png` } },
+    isPartOf: { "@type": "WebSite", "@id": `${SITE}/#website`, name: "Cuentas Claras", url: opts.url.split("/").slice(0, 3).join("/") },
+    ...(datePublished ? { datePublished } : {}),
+    ...(dateModified ? { dateModified } : {}),
+    author: opts.author === "person" ? PERSON : ORG_REF,
+    // Stesso @id dell'Organization nel JSON-LD del layout: per Google è un'entità sola.
+    publisher: ORG_REF,
     about: { "@type": "Thing", name: opts.about },
     citation: fonti.map((f) => ({ "@type": "CreativeWork", name: f.name, url: f.url })),
     isAccessibleForFree: true,
@@ -66,4 +103,21 @@ export const FONTI = {
   sepg2026: { name: "Hacienda · SEPG, retribuciones del personal funcionario 2026 (RD-ley 14/2025)", url: "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%C3%91O%202026/Retribuciones%20del%20personal%20funcionario%202026.%20Real%20Decreto-ley%2014%202025%2C%20de%202%20de%20diciembre..pdf" },
   rd248: { name: "BOE · Real Decreto 248/2025, retribuciones de las Fuerzas Armadas", url: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6002" },
   ocse: { name: "OCDE · Taxing Wages 2025 (datos 2024)", url: "https://doi.org/10.1787/b3a95829-en" },
+  // Politici ed elezioni (15/12/2026). Stesse fonti delle pagine dedicate
+  // (cuanto-cobra-un-senador, cuanto-gana-un-diputado, cuanto-cobra-un-ministro,
+  // cuanto-cobra-un-partido-por-voto, subvenciones-partidos-politicos).
+  senado: { name: "Senado · Régimen económico de los senadores (15/09/2026)", url: "https://www.senado.es/web/composicionorganizacion/senadores/regimeneconomico/index.html" },
+  congreso: { name: "Congreso de los Diputados · Régimen económico y ayudas de los diputados (1/12/2026)", url: "https://www.congreso.es/es/cem/regecodip" },
+  congresoCese: { name: "Congreso de los Diputados · Reglamento de pensiones parlamentarias, art. 12 (indemnización por cese)", url: "https://www.congreso.es/docu/prot_social/6_4_IndemnizacionCese.pdf" },
+  transparenciaAltosCargos: { name: "Portal de la Transparencia · Retribuciones de altos cargos (2025)", url: "https://transparencia.gob.es/publicidad-activa/por-materias/altos-cargos/retribuciones" },
+  boeRdl14_2025: { name: "BOE · Real Decreto-ley 14/2025 (subida de 2026)", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2025-24445" },
+  boeOrdenGenerales2026: { name: "BOE · Orden HAC/1062/2026, subvenciones electorales de las generales del 29/11/2026", url: "https://www.boe.es/boe/dias/2026/10/08/pdfs/BOE-A-2026-20962.pdf" },
+  boeOrdenLocales2023: { name: "BOE · Orden HFP/329/2023, subvenciones electorales de las locales del 28/05/2023", url: "https://www.boe.es/boe/dias/2023/04/05/pdfs/BOE-A-2023-8578.pdf" },
+  boeSubvPartidos: { name: "BOE-A-2026-1645 · Subvenciones de funcionamiento a partidos, 4º trimestre 2025", url: "https://www.boe.es/boe/dias/2026/01/23/pdfs/BOE-A-2026-1645.pdf" },
+  ineMunicipales2027: { name: "INE · Elecciones municipales del 23 de mayo de 2027", url: "https://ine.es/dyngs/Prensa/EM2027CEREARV.htm" },
+  camera: { name: "Camera dei deputati · Trattamento economico dei deputati", url: "https://www.camera.it/deputati/trattamento-economico" },
+  cameraBollettinoRef2025: { name: "Camera dei deputati · V Commissione, bollettino 7/05/2025 (relazione tecnica DL 27/2025)", url: "https://documenti.camera.it/leg19/resoconti/commissioni/bollettini/pdf/2025/05/07/leg.19.bol0491.data20250507.com05.pdf" },
+  governoPremierCompensi: { name: "Presidenza del Consiglio · dichiarazione dei compensi del Presidente del Consiglio (20/01/2023)", url: "https://presidenza.governo.it/AmministrazioneTrasparente/Organizzazione/OrganiIndirizzoPolitico/GovernoMeloni/PresMeloni/PresMeloni__Compensi.pdf" },
+  mef2xmille2025: { name: "MEF · Dipartimento delle Finanze · Due per mille IRPEF ai partiti, dichiarazioni 2025", url: "https://www1.finanze.gov.it/finanze/2xmille/public/index.php?tree=2025AADUEXM0101" },
+  normattivaDl149: { name: "Normattiva · DL 149/2013 (abolizione dei rimborsi elettorali ai partiti)", url: "https://www.normattiva.it/eli/id/2013/12/28/13G00194/ORIGINAL" },
 } satisfies Record<string, Fonte>;

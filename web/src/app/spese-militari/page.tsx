@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Aggiornato from "@/components/Aggiornato";
 import DifesaClient from "./DifesaClient";
 import { FAQ_IT, IT_TOT, IT_TESTA, IT_SERIE, IT_SALTO, PIL, mldIt, numIt } from "./dati";
 import { articleLd, FONTI } from "@/lib/jsonld";
@@ -47,12 +48,16 @@ const faqLd = {
   mainEntity: FAQ_IT.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 };
 const breadcrumbLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Cuentas Claras", item: `${SITE}/` }, { "@type": "ListItem", position: 2, name: "Italia", item: `${SITE}/italia/` }, { "@type": "ListItem", position: 3, name: "Spese militari", item: `${SITE}/spese-militari/` }] };
+// Data del DATO principale: rapporto NATO «Defence Investment of NATO Countries
+// (2014-2026)», dati al 3/07/2026 (vedi il commento in testa a dati.ts).
+const DATO_NATO_DATE = "2026-07-03";
 const artLd = articleLd({
   headline: metadata.title as string,
   lang: "it",
   url: `${SITE}/spese-militari/`,
   source: [FONTI.nato, FONTI.sipri, FONTI.moncloaDefensa, FONTI.difesaStipendi],
   about: "Spesa militare e per la difesa",
+  dateModified: DATO_NATO_DATE,
 });
 
 export default function SpeseMilitariPage() {
@@ -61,7 +66,7 @@ export default function SpeseMilitariPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(artLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
-      <DifesaClient locale="it" />
+      <DifesaClient locale="it" aggiornato={<Aggiornato date={DATO_NATO_DATE} source="NATO" sourceUrl={FONTI.nato.url} locale="it" />} />
     </>
   );
 }

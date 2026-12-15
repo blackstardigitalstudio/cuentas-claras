@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import PoliticosClient from "../sueldos-politicos/PoliticosClient";
 import { articleLd, FONTI } from "@/lib/jsonld";
-import { FAQ_IT, RISPOSTA_IT, faqLd } from "../sueldos-politicos/faq";
+import { FAQ_IT, RISPOSTA_IT, POL_ES, POL_ES_MES, faqLd } from "../sueldos-politicos/faq";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com";
 
@@ -11,7 +11,7 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com"
 export const metadata: Metadata = {
   title: "Quanto guadagna un politico in Italia? Deputato: 10.435 €",
   description:
-    "Quanto guadagna un politico in Italia? Un parlamentare 10.435 € lordi al mese più la diaria; un sindaco da 2.208 € a 13.800 €, secondo gli abitanti. E il tuo? Cifre ufficiali.",
+    "Quanto guadagna un politico in Italia? Un deputato 10.435 € lordi al mese più la diaria; un sindaco da 2.208 € a 13.800 €, secondo gli abitanti. E il tuo? Cifre ufficiali.",
   keywords: [
     "quanto guadagna un parlamentare",
     "stipendio parlamentari",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Quanto guadagna un politico in Italia?",
-    description: "Parlamentare 10.435 € lordi al mese, sindaco da 2.208 € a 13.800 €. Cifre ufficiali.",
+    description: "Deputato 10.435 € lordi al mese, sindaco da 2.208 € a 13.800 €. Cifre ufficiali.",
     url: `${SITE}/stipendi-politici/`,
     type: "article",
     locale: "it_IT",
@@ -48,7 +48,7 @@ const artLd = articleLd({
   headline: (metadata.title as string) || "Trattamento economico dei parlamentari",
   lang: "it",
   url: `https://www.cuentas-clara.com/stipendi-politici/`,
-  source: [FONTI.tuel, FONTI.dmInterno],
+  source: [FONTI.camera, FONTI.tuel, FONTI.dmInterno],
   about: "Trattamento economico dei parlamentari",
 });
 
@@ -58,7 +58,7 @@ export default function StipendiPoliticiPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(artLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
-      <PoliticosClient locale="it" faq={FAQ_IT} risposta={RISPOSTA_IT} />
+      <PoliticosClient locale="it" faq={FAQ_IT} risposta={RISPOSTA_IT} polEs={POL_ES} polEsMes={POL_ES_MES} />
     </>
   );
 }

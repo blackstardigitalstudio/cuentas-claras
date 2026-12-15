@@ -7,16 +7,24 @@ import HeroBanner from "@/components/HeroBanner";
 import SimpleExplainer from "@/components/SimpleExplainer";
 import ShareBar from "@/components/ShareBar";
 import ShareFact from "@/components/ShareFact";
+import Aggiornato from "@/components/Aggiornato";
+import { INPS_2025, SS_NOV_2026, SS_GASTO_2025, OCSE_PAG_2025 } from "./fonti";
 
-// Cifre UFFICIALI.
+// Cifre UFFICIALI, ricontrollate sulla fonte il 15/12/2026.
 // 🇮🇹 INPS, Osservatorio su prestazioni pensionistiche e beneficiari, dati 2025
 //    (Casellario centrale dei pensionati, pubblicato il 15/10/2026): 372.450 milioni €
 //    (+2,3% sul 2024), 16.405.073 beneficiari, 23.181.898 prestazioni al 31/12/2025.
-//    Pensione media di vecchiaia 1.359,53 €/mese (Inps).
-// 🇪🇸 Seguridad Social / Moncloa: gasto en pensiones 2025 = 189.598 M€ (nómina
-//    mensual + due mensilità extra); 10,4 mln di pensioni a 9,4 mln di persone;
-//    pensione media di sistema 1.317,7 €/mese, di vecchiaia 1.512,7 €.
-const INPS_2025 = "https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.10.osservatorio-su-prestazioni-pensionistiche-e-beneficiari-i-dati-2025.html";
+//    Reddito medio annuo da pensione: 26.031 € uomini, 19.553 € donne.
+//    (Il vecchio «1.359,53 € pensione media di vecchiaia» NON si trova in nessuna
+//    pubblicazione INPS: tolto.)
+// 🇪🇸 Seguridad Social.
+//    - Gasto 2025: 182.526 M€ en pensiones contributivas (jubilación, incapacidad
+//      permanente, viudedad, orfandad, favor de familiares), ejecución presupuestaria
+//      a 31/12/2025, nota del 31/03/2026. (Il vecchio 189.598 M€ non è su fonte ufficiale.)
+//    - Nómina de noviembre 2026 (nota del 27/11/2026): casi 10,6 millones de pensiones
+//      a 9,6 millones de personas; 14.573,9 M€ al mes + paga extra 14.241 M€;
+//      pensión media del sistema 1.379,1 € (+4,7%), de jubilación 1.580,6 € (+4,6%).
+// OCSE, Pensions at a Glance 2025: Italia intorno al 16% del PIL, seconda dopo la Grecia.
 const IT_TOT = 372450; // milioni €
 const IT_SANITA = 148522; // per il confronto: quanto costa la sanità in Italia
 
@@ -38,20 +46,47 @@ function Inner() {
           kicker={t("👴 Pensiones · la mayor factura pública", "👴 Pensioni · la spesa pubblica più grande")}
           title={t("PENSIONES:", "PENSIONI:")}
           highlight={t("¿QUIÉN LAS PAGA?", "CHI LE PAGA?")}
-          stat={t("189.598 M€", "372 miliardi €")}
-          statLabel={t("al año, solo en pensiones", "all'anno, solo di pensioni")}
+          stat={t("182.526 M€", "372 miliardi €")}
+          statLabel={t("en pensiones en 2025, dato Seguridad Social", "di pensioni nel 2025, dato INPS")}
           accent="#fbbf24"
           accent2="#f43f5e"
         />
+        {it ? (
+          <Aggiornato date="2025-12-31" source="INPS, Osservatorio pensioni 2025" sourceUrl={INPS_2025} locale="it" />
+        ) : (
+          <Aggiornato date="2026-11-27" source="Seguridad Social, nómina de noviembre 2026" sourceUrl={SS_NOV_2026} locale="es" />
+        )}
       </div>
       <header className="pt-5">
         <p className="text-sm md:text-base text-muted max-w-2xl">
           {t(
-            "Es la factura pública más grande que existe: más que la sanidad, más que la educación. Aquí ves cuánto cuesta, cuánta gente la cobra y —lo más importante— de dónde sale ese dinero.",
-            "È la bolletta pubblica più grande che c'è: più della sanità, più della scuola. Qui vedi quanto costa, quanta gente la prende e — soprattutto — da dove escono quei soldi.",
+            "¿Cuánto cobra de media un jubilado en España? 1.580,6 € al mes en noviembre de 2026, dato de la Seguridad Social: un 4,6% más que hace un año. Y en total el Estado gastó 182.526 millones en pensiones en 2025. Es la factura pública más grande que existe. Aquí ves cuánto cuesta, cuánta gente la cobra y de dónde sale ese dinero.",
+            "Quanto spende l'Italia per le pensioni? 372.450 milioni di euro nel 2025, dato INPS: la bolletta pubblica più grande che c'è, più della sanità e più della scuola. Qui vedi quanto costa, quanta gente la prende e da dove escono quei soldi.",
           )}
         </p>
       </header>
+
+      {/* Per te: le domande che la gente fa per sé, non per lo Stato */}
+      <section className="mt-5" aria-labelledby="per-te">
+        <h2 id="per-te" className="text-sm font-semibold text-muted mb-2">{t("Para ti", "Per te")}</h2>
+        <div className="grid sm:grid-cols-2 gap-2.5">
+          {(it
+            ? [
+                { href: "/aumento-pensioni-2027/", label: "Di quanto aumenta la tua pensione nel 2027?" },
+                { href: "/quanto-prende-un-pensionato/", label: "Quanto prende un pensionato come te?" },
+              ]
+            : [
+                { href: "/subida-pensiones-2027/", label: "¿Cuánto sube tu pensión en 2027?" },
+                { href: "/cuanto-cobra-un-jubilado/", label: "¿Cuánto cobra un jubilado como tú?" },
+              ]
+          ).map((l) => (
+            <Link key={l.href} href={l.href} className="glass min-h-[44px] px-4 py-3 flex items-center justify-between gap-3 font-medium hover:border-cyan transition">
+              <span>{l.label}</span>
+              <span aria-hidden className="text-cyan">→</span>
+            </Link>
+          ))}
+        </div>
+      </section>
 
       <div className="mt-5">
         <SimpleExplainer title={t("En cristiano", "In parole semplici")} by={t("te lo explica Claro", "te lo spiega Claro")}>
@@ -70,18 +105,22 @@ function Inner() {
       <div className="grid sm:grid-cols-2 gap-3 mt-6">
         {[
           {
-            flag: "🇮🇹", name: "Italia", year: "2025",
+            flag: "🇮🇹", name: "Italia", year: t("datos 2025", "dati 2025"),
             tot: t("372.450 M€", "372,5 miliardi €"),
             people: t("16,4 millones de pensionistas", "16,4 milioni di pensionati"),
-            media: "1.359,53 €", mediaLab: t("pensión media de jubilación (al mes)", "pensione media di vecchiaia (al mese)"),
-            src: "INPS", srcUrl: INPS_2025, accent: "#34d399",
+            media: "26.031 / 19.553 €", mediaLab: t("ingreso medio por pensión al año, hombres / mujeres", "reddito medio da pensione all'anno, uomini / donne"),
+            srcs: [{ name: "INPS", url: INPS_2025 }], accent: "#34d399",
           },
           {
-            flag: "🇪🇸", name: t("España", "Spagna"), year: "2025",
-            tot: t("189.598 M€", "189,6 miliardi €"),
-            people: t("9,4 millones de pensionistas", "9,4 milioni di pensionati"),
-            media: "1.512,7 €", mediaLab: t("pensión media de jubilación (al mes)", "pensione media di vecchiaia (al mese)"),
-            src: "Seguridad Social", srcUrl: "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios", accent: "#a5b4fc",
+            flag: "🇪🇸", name: t("España", "Spagna"), year: t("gasto 2025 · pensionistas nov 2026", "spesa 2025 · pensionati nov 2026"),
+            tot: t("182.526 M€", "182,5 miliardi €"),
+            people: t("9,6 millones de pensionistas", "9,6 milioni di pensionati"),
+            media: "1.580,6 €", mediaLab: t("pensión media de jubilación (al mes)", "pensione media di vecchiaia (al mese)"),
+            srcs: [
+              { name: t("Seguridad Social, gasto 2025", "Seguridad Social, spesa 2025"), url: SS_GASTO_2025 },
+              { name: t("nómina nov 2026", "dati nov 2026"), url: SS_NOV_2026 },
+            ],
+            accent: "#a5b4fc",
           },
         ].map((c) => (
           <div key={c.name} className="glass p-5 relative overflow-hidden">
@@ -99,7 +138,15 @@ function Inner() {
                 <span className="tabular font-semibold" style={{ color: c.accent }}>{c.media}</span>
               </div>
             </div>
-            <p className="text-[10px] text-muted/70 mt-2">{t("Fuente", "Fonte")}: {c.srcUrl ? <a href={c.srcUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">{c.src}</a> : c.src}</p>
+            <p className="text-[11px] text-muted/80 mt-2">
+              {t("Fuente", "Fonte")}:{" "}
+              {c.srcs.map((s, i) => (
+                <span key={s.url}>
+                  {i > 0 ? " · " : ""}
+                  <a href={s.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">{s.name}</a>
+                </span>
+              ))}
+            </p>
           </div>
         ))}
       </div>
@@ -109,7 +156,7 @@ function Inner() {
         <h2 className="text-lg font-semibold mb-2">😮 {t("Para que te hagas una idea", "Per farti un'idea")}</h2>
         <p className="text-sm text-muted">
           {t(
-            `En Italia las pensiones cuestan ${volte} veces más que toda la sanidad pública: 372.450 M€ frente a 148.522 M€. Es, con diferencia, la mayor partida de gasto público del país.`,
+            `En Italia las pensiones cuestan ${volte} veces toda la sanidad pública: 372.450 M€ frente a 148.522 M€. Es, con diferencia, la mayor partida de gasto público del país.`,
             `In Italia le pensioni costano ${volte} volte tutta la sanità pubblica: 372,5 miliardi contro 148,5. È di gran lunga la voce di spesa pubblica più grande del Paese.`,
           )}
         </p>
@@ -124,8 +171,8 @@ function Inner() {
       </section>
 
       <ShareBar className="mt-8" lang={it ? "it" : "es"} text={t(
-        "👴 Las pensiones son la mayor factura pública: 189.598 M€ al año en España, 372.450 M€ en Italia. Y tus cotizaciones no están en una hucha: pagan las pensiones de hoy. 👀",
-        "👴 Le pensioni sono la spesa pubblica più grande: 372 miliardi l'anno in Italia, 189,6 in Spagna. E i tuoi contributi non sono in un salvadanaio: pagano le pensioni di oggi. 👀",
+        "👴 Las pensiones son la mayor factura pública: 182.526 M€ en 2025 en España (Seguridad Social), 372.450 M€ en Italia (INPS). Y tus cotizaciones no están en una hucha: pagan las pensiones de hoy. 👀",
+        "👴 Le pensioni sono la spesa pubblica più grande: 372 miliardi nel 2025 in Italia (INPS), 182,5 in Spagna (Seguridad Social). E i tuoi contributi non sono in un salvadanaio: pagano le pensioni di oggi. 👀",
       )} />
 
       {/* FAQ dalle domande PAA reali */}
@@ -135,22 +182,30 @@ function Inner() {
           {(it
             ? [
                 { q: "Quanto spende l'Italia ogni anno per le pensioni?", a: "372.450 milioni di euro nel 2025, cioè quasi 372 miliardi e mezzo, il 2,3% in più del 2024. È la voce di spesa pubblica più grande che c'è: più del doppio della sanità. Fonte: INPS." },
-                { q: "Quanti sono i pensionati in Italia?", a: "16,4 milioni di persone a fine 2025. Prendono in tutto 23,2 milioni di pensioni: in media 1,4 a testa, perché c'è chi ne ha più di una. La pensione media di vecchiaia è di 1.359,53 € lordi al mese. Fonte: INPS." },
-                { q: "Che percentuale del PIL spendiamo per le pensioni?", a: "Intorno al 15-16% del PIL, a seconda di come si contano le voci: è la percentuale più alta tra i Paesi OCSE. Pesano l'età media alta e il numero di pensionati rispetto a chi lavora." },
+                { q: "Quanti sono i pensionati in Italia?", a: "16,4 milioni di persone a fine 2025, dato INPS. Prendono in tutto 23,2 milioni di pensioni: in media 1,4 a testa, perché c'è chi ne ha più di una." },
+                { q: "Che percentuale del PIL spendiamo per le pensioni?", a: "Intorno al 16% del PIL secondo l'OCSE (Pensions at a Glance 2025): tra i Paesi OCSE è una delle quote più alte, seconda solo alla Grecia. Pesano l'età media alta e il numero di pensionati rispetto a chi lavora.", link: OCSE_PAG_2025 },
                 { q: "Chi paga le pensioni?", a: "Chi lavora oggi. I contributi che ti tolgono dalla busta paga non finiscono in un salvadanaio con il tuo nome: pagano le pensioni di chi è già in pensione adesso. La tua la pagherà chi lavorerà quando toccherà a te." },
-                { q: "Quanto si prende di pensione in media?", a: "In Italia la pensione media di vecchiaia è 1.359,53 € lordi al mese (Inps). In Spagna è 1.512,7 € al mese, e la media di tutte le pensioni è 1.317,7 € (Seguridad Social)." },
+                { q: "Quanto si prende di pensione in media?", a: "Nel 2025 un pensionato italiano ha preso in media 26.031 € l'anno se uomo e 19.553 € se donna, dato INPS: gli uomini prendono il 33% in più. In Spagna la pensione media di vecchiaia è 1.580,6 € al mese a novembre 2026, dato Seguridad Social." },
               ]
             : [
-                { q: "¿Cuánto gasta España en pensiones al año?", a: "189.598 millones de euros en 2025, sumando la nómina mensual y las dos pagas extra. Contando también las clases pasivas se superan los 200.000 millones. Fuente: Seguridad Social." },
-                { q: "¿Cuántos pensionistas hay en España?", a: "9,4 millones de personas, que cobran 10,4 millones de pensiones (hay quien cobra más de una). La pensión media de jubilación es de 1.512,7 € al mes y la media del sistema, 1.317,7 €. Fuente: Seguridad Social." },
+                { q: "¿Cuánto gasta España en pensiones al año?", a: "182.526 millones de euros en 2025 en pensiones contributivas (jubilación, incapacidad, viudedad, orfandad y favor de familiares), un 5,7% más que en 2024, dato de la Seguridad Social. No incluye las clases pasivas de los funcionarios, que paga el Estado aparte." },
+                { q: "¿Cuántos pensionistas hay en España?", a: "9,6 millones de personas en noviembre de 2026, dato de la Seguridad Social. Cobran casi 10,6 millones de pensiones, porque hay quien cobra más de una. Solo la nómina de noviembre fueron 14.573,9 millones, más otros 14.241 millones de paga extra." },
                 { q: "¿Quién paga las pensiones?", a: "Los que trabajan hoy. Las cotizaciones que te descuentan de la nómina no van a una hucha con tu nombre: pagan las pensiones de los que ya están jubilados. La tuya la pagarán los que trabajen cuando te toque." },
-                { q: "¿Cuánto se gasta en pensiones comparado con la sanidad?", a: "Mucho más. En España las pensiones cuestan 189.598 M€ frente a los 101.739 M€ de la sanidad pública: casi el doble. En Italia la diferencia es aún mayor, 2,5 veces." },
-                { q: "¿Cuánto es la pensión media?", a: "1.317,7 € al mes de media en el conjunto del sistema, y 1.512,7 € si hablamos solo de las pensiones de jubilación, que cobran dos de cada tres pensionistas. Datos de la Seguridad Social." },
+                { q: "¿Cuánto se gasta en pensiones comparado con la sanidad?", a: "Mucho más. En España las pensiones contributivas costaron 182.526 M€ en 2025 frente a los 101.739 M€ de la sanidad pública: 1,8 veces. En Italia la diferencia es aún mayor, 2,5 veces." },
+                { q: "¿Cuánto es la pensión media?", a: "1.580,6 € al mes la de jubilación en noviembre de 2026, dato de la Seguridad Social, un 4,6% más que hace un año. Si cuentas todas las pensiones (también viudedad e incapacidad), la media baja a 1.379,1 €." },
               ]
           ).map((f, i) => (
             <details key={i} className="glass p-4" {...(i === 0 ? { open: true } : {})}>
               <summary className="font-medium cursor-pointer marker:text-cyan">{f.q}</summary>
-              <p className="text-sm text-muted mt-2">{f.a}</p>
+              <p className="text-sm text-muted mt-2">
+                {f.a}
+                {"link" in f && f.link ? (
+                  <>
+                    {" "}
+                    <a href={f.link} target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">OCSE →</a>
+                  </>
+                ) : null}
+              </p>
             </details>
           ))}
         </div>

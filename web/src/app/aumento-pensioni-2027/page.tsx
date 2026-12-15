@@ -1,0 +1,64 @@
+import type { Metadata } from "next";
+import PensioniClient from "../subida-pensiones-2027/PensioniClient";
+import { TITLE_IT, DESC_IT, KEYWORDS_IT, FAQ_IT, RISPOSTA_IT, FUENTES, PUBBLICATA, faqLd } from "../subida-pensiones-2027/dati";
+import { articleLd } from "@/lib/jsonld";
+
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com";
+const PAGE_URL = `${SITE}/aumento-pensioni-2027/`;
+
+// Versione ITALIANA (gemella di /subida-pensiones-2027/). Ricerche vere (autocompletamento
+// Google, 15/12/2026): «aumento pensioni 2027 tabella», «rivalutazione pensioni 2027 tabella»,
+// «pensione minima 2027». Cifre in ../subida-pensiones-2027/dati.ts.
+// Quando esce la circolare INPS di fine dicembre: sostituire il minimo 2027 calcolato con quello
+// ufficiale e mettere la soglia esatta di 4 volte il minimo.
+// openGraph.locale "it_IT" è obbligatorio: scripts/fix-lang.mjs lo usa per mettere lang="it".
+export const metadata: Metadata = {
+  title: TITLE_IT,
+  description: DESC_IT,
+  keywords: KEYWORDS_IT,
+  alternates: {
+    canonical: PAGE_URL,
+    languages: { "es-ES": `${SITE}/subida-pensiones-2027/`, "it-IT": PAGE_URL },
+  },
+  openGraph: {
+    title: TITLE_IT,
+    description: DESC_IT,
+    url: PAGE_URL,
+    type: "article",
+    locale: "it_IT",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Aumento pensioni 2027" }],
+  },
+  twitter: { card: "summary_large_image", title: TITLE_IT, description: DESC_IT, images: ["/og.png"] },
+};
+
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Cuentas Claras", item: `${SITE}/` },
+    { "@type": "ListItem", position: 2, name: "Spesa per le pensioni", item: `${SITE}/spesa-pensioni/` },
+    { "@type": "ListItem", position: 3, name: "Aumento pensioni 2027", item: PAGE_URL },
+  ],
+};
+// dateModified = oggi: la pagina IT contiene anche i dati spagnoli del 15/12/2026.
+const artLd = articleLd({
+  headline: TITLE_IT,
+  lang: "it",
+  url: PAGE_URL,
+  description: DESC_IT,
+  source: [FUENTES.gu, FUENTES.inps2026, FUENTES.camera, FUENTES.ssAprobada],
+  about: "Rivalutazione delle pensioni nel 2027",
+  datePublished: PUBBLICATA,
+  dateModified: PUBBLICATA,
+});
+
+export default function AumentoPensioni2027Page() {
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd(FAQ_IT)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(artLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
+      <PensioniClient locale="it" faq={FAQ_IT} risposta={RISPOSTA_IT} />
+    </>
+  );
+}

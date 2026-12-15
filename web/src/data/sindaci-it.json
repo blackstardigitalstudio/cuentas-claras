@@ -1,0 +1,956 @@
+{
+ "aggiornato": "24/08/2026",
+ "fonte": "https://dait.interno.gov.it/elezioni/open-data/amministratori-locali-in-carica",
+ "sindaci": {
+  "acerra": {
+   "nome": "Tito",
+   "cognome": "D'Errico",
+   "sesso": "M"
+  },
+  "acireale": {
+   "nome": "Roberto",
+   "cognome": "Barbagallo",
+   "sesso": "M"
+  },
+  "afragola": {
+   "nome": "Gennaro",
+   "cognome": "Giustino",
+   "sesso": "M"
+  },
+  "agrigento": {
+   "nome": "Michele",
+   "cognome": "Sodano",
+   "sesso": "M"
+  },
+  "alcamo": {
+   "nome": "Domenico",
+   "cognome": "Surdi",
+   "sesso": "M"
+  },
+  "alessandria": {
+   "nome": "Giorgio",
+   "cognome": "Abonante",
+   "sesso": "M"
+  },
+  "altamura": {
+   "nome": "Vitantonio",
+   "cognome": "Petronella",
+   "sesso": "M"
+  },
+  "ancona": {
+   "nome": "Daniele",
+   "cognome": "Silvetti",
+   "sesso": "M"
+  },
+  "andria": {
+   "nome": "Giovanna",
+   "cognome": "Bruno",
+   "sesso": "F"
+  },
+  "anzio": {
+   "nome": "Aurelio",
+   "cognome": "Lo Fazio",
+   "sesso": "M"
+  },
+  "ardea": {
+   "nome": "Maurizio",
+   "cognome": "Cremonini",
+   "sesso": "M"
+  },
+  "arezzo": {
+   "nome": "Marcello",
+   "cognome": "Comanducci",
+   "sesso": "M"
+  },
+  "ascoli-piceno": {
+   "nome": "Marco",
+   "cognome": "Fioravanti",
+   "sesso": "M"
+  },
+  "asti": {
+   "nome": "Maurizio",
+   "cognome": "Rasero",
+   "sesso": "M"
+  },
+  "avellino": {
+   "nome": "Nello",
+   "cognome": "Pizza",
+   "sesso": "M"
+  },
+  "aversa": {
+   "nome": "Francesco",
+   "cognome": "Matacena",
+   "sesso": "M"
+  },
+  "avezzano": {
+   "nome": "Giovanni",
+   "cognome": "Di Pangrazio",
+   "sesso": "M"
+  },
+  "bagheria": {
+   "nome": "Filippo Maria",
+   "cognome": "Tripoli",
+   "sesso": "M"
+  },
+  "bari": {
+   "nome": "Vito",
+   "cognome": "Leccese",
+   "sesso": "M"
+  },
+  "barletta": {
+   "nome": "Cosimo Damiano",
+   "cognome": "Cannito",
+   "sesso": "M"
+  },
+  "bassano-del-grappa": {
+   "nome": "Nicola Ignazio",
+   "cognome": "Finco",
+   "sesso": "M"
+  },
+  "battipaglia": {
+   "nome": "Cecilia",
+   "cognome": "Francese",
+   "sesso": "F"
+  },
+  "benevento": {
+   "nome": "Mario Clemente",
+   "cognome": "Mastella",
+   "sesso": "M"
+  },
+  "bergamo": {
+   "nome": "Elena",
+   "cognome": "Carnevali",
+   "sesso": "F"
+  },
+  "biella": {
+   "nome": "Marzio",
+   "cognome": "Olivero",
+   "sesso": "M"
+  },
+  "bisceglie": {
+   "nome": "Angelantonio",
+   "cognome": "Angarano",
+   "sesso": "M"
+  },
+  "bitonto": {
+   "nome": "Francesco Paolo",
+   "cognome": "Ricci",
+   "sesso": "M"
+  },
+  "bologna": {
+   "nome": "Matteo",
+   "cognome": "Lepore",
+   "sesso": "M"
+  },
+  "bolzano": {
+   "nome": "Claudio",
+   "cognome": "Corrarati",
+   "sesso": "M"
+  },
+  "brescia": {
+   "nome": "Laura",
+   "cognome": "Castelletti",
+   "sesso": "F"
+  },
+  "brindisi": {
+   "nome": "Giuseppe",
+   "cognome": "Marchionna",
+   "sesso": "M"
+  },
+  "busto-arsizio": {
+   "nome": "Emanuele",
+   "cognome": "Antonelli",
+   "sesso": "M"
+  },
+  "cagliari": {
+   "nome": "Massimo",
+   "cognome": "Zedda",
+   "sesso": "M"
+  },
+  "caltanissetta": {
+   "nome": "Walter Calogero",
+   "cognome": "Tesauro",
+   "sesso": "M"
+  },
+  "campi-bisenzio": {
+   "nome": "Andrea",
+   "cognome": "Tagliaferri",
+   "sesso": "M"
+  },
+  "campobasso": {
+   "nome": "Marialuisa",
+   "cognome": "Forte",
+   "sesso": "F"
+  },
+  "cantu": {
+   "nome": "Alice",
+   "cognome": "Galbiati",
+   "sesso": "F"
+  },
+  "capannori": {
+   "nome": "Giordano",
+   "cognome": "Del Chiaro",
+   "sesso": "M"
+  },
+  "carini": {
+   "nome": "Rosa",
+   "cognome": "Covello",
+   "sesso": "F"
+  },
+  "carpi": {
+   "nome": "Riccardo",
+   "cognome": "Righi",
+   "sesso": "M"
+  },
+  "carrara": {
+   "nome": "Serena",
+   "cognome": "Arrighi",
+   "sesso": "F"
+  },
+  "casalnuovo-di-napoli": {
+   "nome": "Giovanni",
+   "cognome": "Nappi",
+   "sesso": "M"
+  },
+  "cascina": {
+   "nome": "Michelangelo",
+   "cognome": "Betti",
+   "sesso": "M"
+  },
+  "casoria": {
+   "nome": "Raffaele",
+   "cognome": "Bene",
+   "sesso": "M"
+  },
+  "castellammare-di-stabia": {
+   "nome": "Luigi",
+   "cognome": "Vicinanza",
+   "sesso": "M"
+  },
+  "catania": {
+   "nome": "Enrico",
+   "cognome": "Trantino",
+   "sesso": "M"
+  },
+  "catanzaro": {
+   "nome": "Nicola",
+   "cognome": "Fiorita",
+   "sesso": "M"
+  },
+  "cava-de-tirreni": {
+   "nome": "Raffaele",
+   "cognome": "Giordano",
+   "sesso": "M"
+  },
+  "cerignola": {
+   "nome": "Francesco",
+   "cognome": "Bonito",
+   "sesso": "M"
+  },
+  "cesena": {
+   "nome": "Enzo",
+   "cognome": "Lattuca",
+   "sesso": "M"
+  },
+  "chieti": {
+   "nome": "Pietro Diego",
+   "cognome": "Ferrara",
+   "sesso": "M"
+  },
+  "chioggia": {
+   "nome": "Mauro",
+   "cognome": "Armelao",
+   "sesso": "M"
+  },
+  "cinisello-balsamo": {
+   "nome": "Giacomo Giovanni",
+   "cognome": "Ghilardi",
+   "sesso": "M"
+  },
+  "civitanova-marche": {
+   "nome": "Fabrizio",
+   "cognome": "Ciarapica",
+   "sesso": "M"
+  },
+  "civitavecchia": {
+   "nome": "Marco",
+   "cognome": "Piendibene",
+   "sesso": "M"
+  },
+  "collegno": {
+   "nome": "Matteo",
+   "cognome": "Cavallone",
+   "sesso": "M"
+  },
+  "cologno-monzese": {
+   "nome": "Stefano",
+   "cognome": "Zanelli",
+   "sesso": "M"
+  },
+  "como": {
+   "nome": "Alessandro",
+   "cognome": "Rapinese",
+   "sesso": "M"
+  },
+  "corato": {
+   "nome": "Corrado Nicola",
+   "cognome": "De Benedittis",
+   "sesso": "M"
+  },
+  "corigliano-rossano": {
+   "nome": "Flavio",
+   "cognome": "Stasi",
+   "sesso": "M"
+  },
+  "cosenza": {
+   "nome": "Francesco Alessandro",
+   "cognome": "Caruso",
+   "sesso": "M"
+  },
+  "cremona": {
+   "nome": "Leonardo",
+   "cognome": "Virgilio",
+   "sesso": "M"
+  },
+  "crotone": {
+   "nome": "Vincenzo",
+   "cognome": "Voce",
+   "sesso": "M"
+  },
+  "cuneo": {
+   "nome": "Patrizia",
+   "cognome": "Manassero",
+   "sesso": "F"
+  },
+  "desio": {
+   "nome": "Carlo",
+   "cognome": "Moscatelli",
+   "sesso": "M"
+  },
+  "empoli": {
+   "nome": "Alessio",
+   "cognome": "Mantellassi",
+   "sesso": "M"
+  },
+  "fano": {
+   "nome": "Luca",
+   "cognome": "Serfilippi",
+   "sesso": "M"
+  },
+  "ferrara": {
+   "nome": "Alan",
+   "cognome": "Fabbri",
+   "sesso": "M"
+  },
+  "firenze": {
+   "nome": "Sara",
+   "cognome": "Funaro",
+   "sesso": "F"
+  },
+  "fiumicino": {
+   "nome": "Mario",
+   "cognome": "Baccini",
+   "sesso": "M"
+  },
+  "foggia": {
+   "nome": "Maria Aida Tatiana",
+   "cognome": "Episcopo",
+   "sesso": "F"
+  },
+  "foligno": {
+   "nome": "Stefano",
+   "cognome": "Zuccarini",
+   "sesso": "M"
+  },
+  "forli": {
+   "nome": "Gian Luca",
+   "cognome": "Zattini",
+   "sesso": "M"
+  },
+  "frosinone": {
+   "nome": "Riccardo",
+   "cognome": "Mastrangeli",
+   "sesso": "M"
+  },
+  "gallarate": {
+   "nome": "Andrea",
+   "cognome": "Cassani",
+   "sesso": "M"
+  },
+  "gela": {
+   "nome": "Giuseppe Terenziano",
+   "cognome": "Di Stefano",
+   "sesso": "M"
+  },
+  "genova": {
+   "nome": "Silvia",
+   "cognome": "Salis",
+   "sesso": "F"
+  },
+  "giugliano-in-campania": {
+   "nome": "Diego Nicola",
+   "cognome": "D'Alterio",
+   "sesso": "M"
+  },
+  "gravina-in-puglia": {
+   "nome": "Fedele",
+   "cognome": "Lagreca",
+   "sesso": "M"
+  },
+  "grosseto": {
+   "nome": "Antonfrancesco",
+   "cognome": "Vivarelli Colonna",
+   "sesso": "M"
+  },
+  "guidonia-montecelio": {
+   "nome": "Mauro",
+   "cognome": "Lombardo",
+   "sesso": "M"
+  },
+  "imola": {
+   "nome": "Marco",
+   "cognome": "Panieri",
+   "sesso": "M"
+  },
+  "imperia": {
+   "nome": "Claudio",
+   "cognome": "Scajola",
+   "sesso": "M"
+  },
+  "l-aquila": {
+   "nome": "Pierluigi",
+   "cognome": "Biondi",
+   "sesso": "M"
+  },
+  "la-spezia": {
+   "nome": "Pierluigi",
+   "cognome": "Peracchini",
+   "sesso": "M"
+  },
+  "ladispoli": {
+   "nome": "Alessandro",
+   "cognome": "Grando",
+   "sesso": "M"
+  },
+  "lamezia-terme": {
+   "nome": "Mario",
+   "cognome": "Murone",
+   "sesso": "M"
+  },
+  "latina": {
+   "nome": "Matilde Eleonora",
+   "cognome": "Celentano",
+   "sesso": "F"
+  },
+  "lecce": {
+   "nome": "Adriana",
+   "cognome": "Poli Bortone",
+   "sesso": "F"
+  },
+  "lecco": {
+   "nome": "Filippo",
+   "cognome": "Boscagli",
+   "sesso": "M"
+  },
+  "legnano": {
+   "nome": "Lorenzo",
+   "cognome": "Radice",
+   "sesso": "M"
+  },
+  "lissone": {
+   "nome": "Laura",
+   "cognome": "Borella",
+   "sesso": "F"
+  },
+  "livorno": {
+   "nome": "Luca",
+   "cognome": "Salvetti",
+   "sesso": "M"
+  },
+  "lodi": {
+   "nome": "Andrea",
+   "cognome": "Furegato",
+   "sesso": "M"
+  },
+  "lucca": {
+   "nome": "Mario",
+   "cognome": "Pardini",
+   "sesso": "M"
+  },
+  "macerata": {
+   "nome": "Sandro",
+   "cognome": "Parcaroli",
+   "sesso": "M"
+  },
+  "manfredonia": {
+   "nome": "Domenico",
+   "cognome": "La Marca",
+   "sesso": "M"
+  },
+  "mantova": {
+   "nome": "Andrea",
+   "cognome": "Murari",
+   "sesso": "M"
+  },
+  "marino": {
+   "nome": "Stefano",
+   "cognome": "Cecchi",
+   "sesso": "M"
+  },
+  "marsala": {
+   "nome": "Andreana Maria",
+   "cognome": "Patti",
+   "sesso": "F"
+  },
+  "martina-franca": {
+   "nome": "Gianfranco",
+   "cognome": "Palmisano",
+   "sesso": "M"
+  },
+  "massa": {
+   "nome": "Francesco",
+   "cognome": "Persiani",
+   "sesso": "M"
+  },
+  "matera": {
+   "nome": "Antonio",
+   "cognome": "Nicoletti",
+   "sesso": "M"
+  },
+  "mazara-del-vallo": {
+   "nome": "Salvatore",
+   "cognome": "Quinci",
+   "sesso": "M"
+  },
+  "merano": {
+   "nome": "Katharina Johanna",
+   "cognome": "Zeller",
+   "sesso": "F"
+  },
+  "milano": {
+   "nome": "Giuseppe",
+   "cognome": "Sala",
+   "sesso": "M"
+  },
+  "misterbianco": {
+   "nome": "Giuseppe Marco",
+   "cognome": "Corsaro",
+   "sesso": "M"
+  },
+  "modena": {
+   "nome": "Massimo",
+   "cognome": "Mezzetti",
+   "sesso": "M"
+  },
+  "modica": {
+   "nome": "Maria",
+   "cognome": "Monisteri Caschetto",
+   "sesso": "F"
+  },
+  "molfetta": {
+   "nome": "Manuel Flavio",
+   "cognome": "Minervini",
+   "sesso": "M"
+  },
+  "moncalieri": {
+   "nome": "Lorenzo",
+   "cognome": "Mauro",
+   "sesso": "M"
+  },
+  "monopoli": {
+   "nome": "Angelo",
+   "cognome": "Annese",
+   "sesso": "M"
+  },
+  "monterotondo": {
+   "nome": "Riccardo",
+   "cognome": "Varone",
+   "sesso": "M"
+  },
+  "montesilvano": {
+   "nome": "Ottavio",
+   "cognome": "De Martinis",
+   "sesso": "M"
+  },
+  "monza": {
+   "nome": "Paolo",
+   "cognome": "Pilotto",
+   "sesso": "M"
+  },
+  "napoli": {
+   "nome": "Gaetano",
+   "cognome": "Manfredi",
+   "sesso": "M"
+  },
+  "nettuno": {
+   "nome": "Nicola",
+   "cognome": "Burrini",
+   "sesso": "M"
+  },
+  "nichelino": {
+   "nome": "Giampietro",
+   "cognome": "Tolardo",
+   "sesso": "M"
+  },
+  "nocera-inferiore": {
+   "nome": "Paolo",
+   "cognome": "De Maio",
+   "sesso": "M"
+  },
+  "novara": {
+   "nome": "Alessandro",
+   "cognome": "Canelli",
+   "sesso": "M"
+  },
+  "paderno-dugnano": {
+   "nome": "Anna",
+   "cognome": "Varisco",
+   "sesso": "F"
+  },
+  "padova": {
+   "nome": "Sergio",
+   "cognome": "Giordani",
+   "sesso": "M"
+  },
+  "palermo": {
+   "nome": "Roberto",
+   "cognome": "Lagalla",
+   "sesso": "M"
+  },
+  "parma": {
+   "nome": "Michele",
+   "cognome": "Guerra",
+   "sesso": "M"
+  },
+  "paterno": {
+   "nome": "Tania",
+   "cognome": "Gioia",
+   "sesso": "F"
+  },
+  "pavia": {
+   "nome": "Michele",
+   "cognome": "Lissia",
+   "sesso": "M"
+  },
+  "perugia": {
+   "nome": "Vittoria",
+   "cognome": "Ferdinandi",
+   "sesso": "F"
+  },
+  "pesaro": {
+   "nome": "Andrea",
+   "cognome": "Biancani",
+   "sesso": "M"
+  },
+  "pescara": {
+   "nome": "Carlo",
+   "cognome": "Masci",
+   "sesso": "M"
+  },
+  "piacenza": {
+   "nome": "Katia",
+   "cognome": "Tarasconi",
+   "sesso": "F"
+  },
+  "pisa": {
+   "nome": "Michele",
+   "cognome": "Conti",
+   "sesso": "M"
+  },
+  "pistoia": {
+   "nome": "Giovanni",
+   "cognome": "Capecchi",
+   "sesso": "M"
+  },
+  "pomezia": {
+   "nome": "Veronica",
+   "cognome": "Felici",
+   "sesso": "F"
+  },
+  "pordenone": {
+   "nome": "Alessandro",
+   "cognome": "Basso",
+   "sesso": "M"
+  },
+  "portici": {
+   "nome": "Claudio",
+   "cognome": "Teodonno",
+   "sesso": "M"
+  },
+  "potenza": {
+   "nome": "Vincenzo",
+   "cognome": "Telesca",
+   "sesso": "M"
+  },
+  "pozzuoli": {
+   "nome": "Luigi",
+   "cognome": "Manzoni",
+   "sesso": "M"
+  },
+  "prato": {
+   "nome": "Matteo",
+   "cognome": "Biffoni",
+   "sesso": "M"
+  },
+  "quarto": {
+   "nome": "Antonio",
+   "cognome": "Sabino",
+   "sesso": "M"
+  },
+  "ragusa": {
+   "nome": "Giuseppe",
+   "cognome": "Cassi'",
+   "sesso": "M"
+  },
+  "ravenna": {
+   "nome": "Alessandro",
+   "cognome": "Barattoni",
+   "sesso": "M"
+  },
+  "reggio-di-calabria": {
+   "nome": "Francesco",
+   "cognome": "Cannizzaro",
+   "sesso": "M"
+  },
+  "reggio-nell-emilia": {
+   "nome": "Marco",
+   "cognome": "Massari",
+   "sesso": "M"
+  },
+  "rho": {
+   "nome": "Andrea",
+   "cognome": "Orlandi",
+   "sesso": "M"
+  },
+  "rieti": {
+   "nome": "Daniele",
+   "cognome": "Sinibaldi",
+   "sesso": "M"
+  },
+  "rimini": {
+   "nome": "Jamil",
+   "cognome": "Sadegholvaad",
+   "sesso": "M"
+  },
+  "rivoli": {
+   "nome": "Alessandro",
+   "cognome": "Errigo",
+   "sesso": "M"
+  },
+  "roma": {
+   "nome": "Roberto",
+   "cognome": "Gualtieri",
+   "sesso": "M"
+  },
+  "rovigo": {
+   "nome": "Valeria",
+   "cognome": "Cittadin",
+   "sesso": "F"
+  },
+  "rozzano": {
+   "nome": "Mattia",
+   "cognome": "Ferretti De Luca",
+   "sesso": "M"
+  },
+  "salerno": {
+   "nome": "Vincenzo",
+   "cognome": "De Luca",
+   "sesso": "M"
+  },
+  "san-benedetto-del-tronto": {
+   "nome": "Nicola",
+   "cognome": "Mozzoni",
+   "sesso": "M"
+  },
+  "san-dona-di-piave": {
+   "nome": "Alberto",
+   "cognome": "Teso",
+   "sesso": "M"
+  },
+  "san-giorgio-a-cremano": {
+   "nome": "Michele",
+   "cognome": "Carbone",
+   "sesso": "M"
+  },
+  "sanremo": {
+   "nome": "Alessandro",
+   "cognome": "Mager",
+   "sesso": "M"
+  },
+  "sassari": {
+   "nome": "Giuseppe",
+   "cognome": "Mascia",
+   "sesso": "M"
+  },
+  "sassuolo": {
+   "nome": "Matteo",
+   "cognome": "Mesini",
+   "sesso": "M"
+  },
+  "savona": {
+   "nome": "Marco",
+   "cognome": "Russo",
+   "sesso": "M"
+  },
+  "scafati": {
+   "nome": "Angelo Pasqualino",
+   "cognome": "Aliberti",
+   "sesso": "M"
+  },
+  "scandicci": {
+   "nome": "Claudia",
+   "cognome": "Sereni",
+   "sesso": "F"
+  },
+  "senigallia": {
+   "nome": "Massimo",
+   "cognome": "Olivetti",
+   "sesso": "M"
+  },
+  "seregno": {
+   "nome": "Alberto",
+   "cognome": "Rossi",
+   "sesso": "M"
+  },
+  "sesto-fiorentino": {
+   "nome": "Damiano",
+   "cognome": "Sforzi",
+   "sesso": "M"
+  },
+  "sesto-san-giovanni": {
+   "nome": "Roberto",
+   "cognome": "Di Stefano",
+   "sesso": "M"
+  },
+  "settimo-torinese": {
+   "nome": "Elena",
+   "cognome": "Piastra",
+   "sesso": "F"
+  },
+  "siena": {
+   "nome": "Nicoletta",
+   "cognome": "Fabio",
+   "sesso": "F"
+  },
+  "siracusa": {
+   "nome": "Francesco",
+   "cognome": "Italia",
+   "sesso": "M"
+  },
+  "taranto": {
+   "nome": "Pietro",
+   "cognome": "Bitetti",
+   "sesso": "M"
+  },
+  "teramo": {
+   "nome": "Gianguido",
+   "cognome": "D'Alberto",
+   "sesso": "M"
+  },
+  "terni": {
+   "nome": "Stefano",
+   "cognome": "Bandecchi",
+   "sesso": "M"
+  },
+  "terracina": {
+   "nome": "Francesco",
+   "cognome": "Giannetti",
+   "sesso": "M"
+  },
+  "tivoli": {
+   "nome": "Marco",
+   "cognome": "Innocenzi",
+   "sesso": "M"
+  },
+  "torino": {
+   "nome": "Stefano",
+   "cognome": "Lo Russo",
+   "sesso": "M"
+  },
+  "torre-del-greco": {
+   "nome": "Luigi",
+   "cognome": "Mennella",
+   "sesso": "M"
+  },
+  "trani": {
+   "nome": "Marco",
+   "cognome": "Galiano",
+   "sesso": "M"
+  },
+  "trapani": {
+   "nome": "Giacomo",
+   "cognome": "Tranchida",
+   "sesso": "M"
+  },
+  "treviso": {
+   "nome": "Mario",
+   "cognome": "Conte",
+   "sesso": "M"
+  },
+  "trieste": {
+   "nome": "Roberto",
+   "cognome": "Dipiazza",
+   "sesso": "M"
+  },
+  "udine": {
+   "nome": "Alberto Felice",
+   "cognome": "De Toni",
+   "sesso": "M"
+  },
+  "varese": {
+   "nome": "Davide",
+   "cognome": "Galimberti",
+   "sesso": "M"
+  },
+  "vasto": {
+   "nome": "Francesco",
+   "cognome": "Menna",
+   "sesso": "M"
+  },
+  "velletri": {
+   "nome": "Ascanio",
+   "cognome": "Cascella",
+   "sesso": "M"
+  },
+  "venezia": {
+   "nome": "Simone",
+   "cognome": "Venturini",
+   "sesso": "M"
+  },
+  "vercelli": {
+   "nome": "Roberto",
+   "cognome": "Scheda",
+   "sesso": "M"
+  },
+  "verona": {
+   "nome": "Damiano",
+   "cognome": "Tommasi",
+   "sesso": "M"
+  },
+  "viareggio": {
+   "nome": "Sara",
+   "cognome": "Grilli",
+   "sesso": "F"
+  },
+  "vicenza": {
+   "nome": "Giacomo",
+   "cognome": "Possamai",
+   "sesso": "M"
+  },
+  "vigevano": {
+   "nome": "Paolo",
+   "cognome": "Previde Massara",
+   "sesso": "M"
+  },
+  "viterbo": {
+   "nome": "Chiara",
+   "cognome": "Frontini",
+   "sesso": "F"
+  },
+  "vittoria": {
+   "nome": "Francesco",
+   "cognome": "Aiello",
+   "sesso": "M"
+  }
+ }
+}

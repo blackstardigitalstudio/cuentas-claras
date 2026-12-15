@@ -9,7 +9,7 @@ import {
   CLUBS, CLUB_COMPARE_SLUGS, CLUB_PAGE_SLUGS, type ClubMetrics,
   srcName, LALIGA_LCPD_SOURCE, LALIGA_LCPD_SEASON, LALIGA_LCPD_NOTE, REVENUE_SOURCE, REVENUE_SEASON, SERIE_A_SOURCE, SERIE_A_SEASON,
 } from "@/data/futbol";
-import { type Partita, compLabel, longDate, shortName, sourceName } from "@/data/partite";
+import { type Partita, MATCH_PAIRS, compLabel, longDate, shortName, sourceName } from "@/data/partite";
 import { formatEuro, formatCompact } from "@/lib/format";
 import { articleLd } from "@/lib/jsonld";
 
@@ -77,7 +77,7 @@ function ClubDetail({ c, slug }: { c: ClubMetrics; slug: string }) {
       {artLd.citation.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(artLd) }} />}
       <nav className="text-sm text-muted pt-6 mb-4">
         <Link href="/" className="hover:text-fg neon-text font-semibold">Cuentas Claras</Link>{" "}
-        <Link href="/futbol/" className="opacity-70 hover:text-fg">/ {t("Fútbol", "Calcio")}</Link>{" "}
+        <Link href={it ? "/calcio/" : "/futbol/"} className="opacity-70 hover:text-fg">/ {t("Fútbol", "Calcio")}</Link>{" "}
         <span className="opacity-50">/ {c.name}</span>
       </nav>
 
@@ -142,14 +142,15 @@ function ClubDetail({ c, slug }: { c: ClubMetrics; slug: string }) {
           <h2 className="text-sm font-medium text-muted mb-3">{t(`Compara al ${c.name} con otro club`, `Confronta il ${c.name} con un altro club`)}</h2>
           <div className="flex flex-wrap gap-2">
             {compareLinks.map((l) => (
-              <Link key={l.pair} href={`/futbol/${l.pair}/`} className="px-3 py-1.5 rounded-full text-sm border border-[var(--panel-border)] hover:border-cyan hover:text-fg transition">vs {l.name}</Link>
+              // In italiano solo le coppie che esistono anche sotto /calcio/ (quelle del calendario).
+              <Link key={l.pair} href={it && MATCH_PAIRS.includes(l.pair) ? `/calcio/${l.pair}/` : `/futbol/${l.pair}/`} className="px-3 py-1.5 rounded-full text-sm border border-[var(--panel-border)] hover:border-cyan hover:text-fg transition">vs {l.name}</Link>
             ))}
           </div>
         </section>
       )}
 
       <div className="mt-6 flex flex-wrap gap-3">
-        <Link href="/futbol/" className="px-4 py-2 rounded-full text-sm font-medium text-[#05070f] bg-gradient-to-r from-cyan to-violet hover:brightness-110 transition">{t("Ver todo el dinero del fútbol →", "Vedi tutti i soldi del calcio →")}</Link>
+        <Link href={it ? "/calcio/" : "/futbol/"} className="px-4 py-2 rounded-full text-sm font-medium text-[#05070f] bg-gradient-to-r from-cyan to-violet hover:brightness-110 transition">{t("Ver todo el dinero del fútbol →", "Vedi tutti i soldi del calcio →")}</Link>
       </div>
 
       <p className="text-[11px] text-muted mt-8">

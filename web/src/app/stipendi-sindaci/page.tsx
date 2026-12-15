@@ -9,7 +9,7 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com"
 // ricerche reali: la gente cerca "stipendio sindaco 5000 abitanti", "10.000
 // abitanti", "quanto guadagna il sindaco al mese", "stipendio netto sindaco".
 export const metadata: Metadata = {
-  title: "Quanto guadagna un sindaco? Da 2.208 a 13.800 € al mese",
+  title: "Quanto guadagna un sindaco? Fascia per fascia",
   description:
     "Quanto guadagna il sindaco del tuo comune? Lo fissa la legge in base agli abitanti: 2.208 € lordi al mese fino a 3.000 abitanti, 3.036 € fino a 5.000, 4.002 € fino a 10.000, fino a 13.800 € per le città metropolitane. Tabella completa per fasce, con la norma di riferimento.",
   keywords: [
@@ -22,7 +22,10 @@ export const metadata: Metadata = {
     "stipendio sindaco al mese",
     "sindaco più pagato d'Italia",
   ],
-  alternates: { canonical: `${SITE}/stipendi-sindaci/` },
+  alternates: {
+    canonical: `${SITE}/stipendi-sindaci/`,
+    languages: { "es-ES": `${SITE}/sueldos-alcaldes/`, "it-IT": `${SITE}/stipendi-sindaci/` },
+  },
   openGraph: {
     title: "Quanto guadagna un sindaco? La tabella per fasce di abitanti",
     description: "Da 2.208 € al mese nei paesi sotto i 3.000 abitanti a 13.800 € nelle città metropolitane. Importi di legge.",

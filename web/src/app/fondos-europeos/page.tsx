@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   // cerca («fondos europeos») e la description mescolava IT e dava già tutto.
   title: "Fondos europeos: 163.000 M€ para España. ¿En qué se van?",
   description:
-    "¿Sabes en qué se gasta el dinero de Europa? España puede recibir hasta 163.000 M€ y el plazo acaba a fin de 2026. Mira cuánto llegó y qué falta.",
+    "¿Sabes en qué se gasta el dinero de Europa? España puede recibir hasta 163.000 M€. Ya han llegado 78.000 y falta el último pago, que Bruselas debe soltar antes de fin de 2026. Mira cuánto llegó y qué falta.",
   keywords: [
     "fondos Next Generation España",
     "cuánto dinero recibe España de Europa",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "El dinero de Europa: Next Generation / PNRR",
-    description: "España hasta 163.000 M€; Italia 194.400 M€ (PNRR). A gastar antes de fin de 2026. Cifras oficiales.",
+    description: "España hasta 163.000 M€, ya ha recibido 78.000; Italia 194.400 M€ (PNRR). Los últimos pagos llegan antes de fin de 2026. Cifras oficiales.",
     url: `${SITE}/fondos-europeos/`,
     type: "article",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "Fondos europeos Next Generation en España e Italia" }],
@@ -37,10 +37,10 @@ export const metadata: Metadata = {
 const faqLd = {
   "@context": "https://schema.org", "@type": "FAQPage",
   mainEntity: [
-    { q: "¿Cuánto dinero recibe España de Europa?", a: "Hasta 163.000 millones de euros (unos 80.000 a fondo perdido). Hasta ahora ha recibido unos 71.000 millones. Fuente: Plan de Recuperación." },
-    { q: "¿Cuánto recibe Italia con el PNRR?", a: "194.400 millones de euros: 71.800 a fondo perdido y 122.600 en préstamos. Ya ha recibido en torno al 85%. Fuente: Italia Domani / MEF." },
-    { q: "¿Hay que devolver este dinero?", a: "Una parte no (las subvenciones a fondo perdido); la otra sí (los préstamos, en condiciones ventajosas)." },
-    { q: "¿Hasta cuándo hay plazo para gastarlo?", a: "El fondo europeo se cierra a finales de 2026: los proyectos tenían que estar terminados antes del 31 de agosto de 2026 y Europa hace los últimos pagos antes del 31 de diciembre de 2026." },
+    { q: "¿Cuánto dinero recibe España de Europa?", a: "Hasta 163.000 millones de euros (unos 80.000 a fondo perdido). El 11 de agosto de 2026 había recibido 78.000 millones, el 48% de ese máximo. Le falta el séptimo y último pago, de 25.861 millones: la Comisión le dio el visto bueno el 30 de noviembre de 2026, pero aún falta que lo ratifique el Consejo de la UE. Fuente: Ministerio de Hacienda." },
+    { q: "¿Cuánto recibe Italia con el PNRR?", a: "194.400 millones de euros: 71.800 a fondo perdido (regalados) y 122.600 en préstamos baratos. Antes del último pago había recibido en torno al 85%. El 30 de noviembre de 2026 la Comisión dio luz verde, de forma preliminar, a los últimos 28.400 millones. Fuente: Comisión Europea." },
+    { q: "¿Hay que devolver este dinero?", a: "Una parte no (las subvenciones «a fondo perdido»); la otra sí (los préstamos, pero en condiciones ventajosas). Depende de cuánto pida cada país como préstamo." },
+    { q: "¿Hasta cuándo había plazo para gastarlo?", a: "El fondo europeo se cierra a finales de 2026. Los hitos tenían que estar cumplidos antes del 31 de agosto de 2026 y las últimas solicitudes de pago se presentaban antes de finales de septiembre de 2026. Europa hace los últimos pagos antes del 31 de diciembre de 2026." },
   ].map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 };
 const breadcrumbLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Cuentas Claras", item: `${SITE}/` }, { "@type": "ListItem", position: 2, name: "Fondos europeos", item: `${SITE}/fondos-europeos/` }] };

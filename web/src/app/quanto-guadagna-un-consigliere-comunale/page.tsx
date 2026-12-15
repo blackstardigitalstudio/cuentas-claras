@@ -12,7 +12,10 @@ export const metadata: Metadata = {
   description:
     "Quanto guadagna un consigliere comunale in Italia? Non ha uno stipendio fisso: prende un «gettone di presenza» per ogni seduta. Ti spieghiamo facile come funziona e dove vedere lo stipendio del sindaco.",
   keywords: ["quanto guadagna un consigliere comunale", "gettone di presenza consiglieri", "stipendio consigliere comunale", "indennità consiglieri"],
-  alternates: { canonical: `${SITE}/quanto-guadagna-un-consigliere-comunale/` },
+  alternates: {
+    canonical: `${SITE}/quanto-guadagna-un-consigliere-comunale/`,
+    languages: { "es-ES": `${SITE}/cuanto-cobra-un-concejal/`, "it-IT": `${SITE}/quanto-guadagna-un-consigliere-comunale/` },
+  },
   openGraph: { title: "Quanto guadagna un consigliere comunale?", description: "Il gettone di presenza spiegato facile.", url: `${SITE}/quanto-guadagna-un-consigliere-comunale/`, type: "article", locale: "it_IT" },
 };
 
@@ -69,7 +72,7 @@ export default function ConsigliereePage() {
           <div className="glass p-5 mt-8">
             <p className="text-sm text-muted">
               Chi prende invece un compenso ogni mese sono il <span className="text-fg/90">sindaco</span> e gli
-              <span className="text-fg/90"> assessori</span> (l'indennità, fissata per legge in base agli abitanti).
+              <span className="text-fg/90"> assessori</span> (l&apos;indennità, fissata per legge in base agli abitanti).
             </p>
           </div>
 

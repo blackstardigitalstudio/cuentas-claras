@@ -7,9 +7,24 @@ import { CMP_ES, CMP_IT, comparePairsFor } from "@/data/compare-lists";
 import SimpleExplainer from "@/components/SimpleExplainer";
 import ShareBar from "@/components/ShareBar";
 import ShareFact from "@/components/ShareFact";
+import SiteNav from "@/components/SiteNav";
+import { LocaleProvider } from "@/i18n/LocaleProvider";
 import cityOg from "@/data/city-og.json";
+import SINDACI_IT_JSON from "@/data/sindaci-it.json";
 
 const CITY_OG = new Set(cityOg as string[]);
+
+// Sindaci italiani in carica: Ministero dell'Interno, anagrafe degli amministratori
+// locali (art. 76 TUEL). Si rifà con `npm run etl:sindaci-it` (data/etl-sindaci-it.mjs).
+// Solo nome, cognome e sesso: niente partito né altri dati personali.
+type SindacoIt = { nome: string; cognome: string; sesso: "M" | "F" };
+const SINDACI_IT = SINDACI_IT_JSON as { aggiornato: string | null; fonte: string; sindaci: Record<string, SindacoIt> };
+const FONTE_SINDACI_IT = { name: "Ministero dell'Interno · Anagrafe degli amministratori locali", url: SINDACI_IT.fonte };
+const sindacoIt = (pais: string, slug: string, isSample: boolean): (SindacoIt & { full: string; f: boolean }) | null => {
+  if (pais !== "it" || isSample) return null;
+  const s = SINDACI_IT.sindaci[slug];
+  return s ? { ...s, full: `${s.nome} ${s.cognome}`, f: s.sesso === "F" } : null;
+};
 
 const PAISES: CountryCode[] = ["es", "it"];
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com";
@@ -87,6 +102,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const n = r.alcalde?.nombre;
   const cargo = ALCALDESA.has(r.slug) ? "alcaldesa" : "alcalde";
   const Cargo = cargo[0].toUpperCase() + cargo.slice(1);
+  // Italia: nome e sesso dal Viminale. La formula del title non cambia; cambia
+  // solo «sindaco» → «sindaca» quando a guidare il comune è una donna.
+  const sit = sindacoIt(pais, r.slug, r.isSample);
+  const sindacoW = sit?.f ? "sindaca" : "sindaco";
+  const Sindaco = sit?.f ? "Sindaca" : "Sindaco";
   const title = r.isSample || !r.mayorSalary || !TITOLO_SINDACO.has(`${pais}/${r.slug}`)
     ? base
     : es
@@ -103,9 +123,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         : base
       : pickTitle(
           [
-            `Sindaco di ${r.name}: quanto guadagna? E dove vanno ${compactIt(r.gastos)}?`,
-            `Stipendio del sindaco di ${r.name}: quanto guadagna?`,
-            `Sindaco di ${r.name}: quanto guadagna?`,
+            `${Sindaco} di ${r.name}: quanto guadagna? E dove vanno ${compactIt(r.gastos)}?`,
+            `Stipendio ${sit?.f ? "della" : "del"} ${sindacoW} di ${r.name}: quanto guadagna?`,
+            `${Sindaco} di ${r.name}: quanto guadagna?`,
           ],
           base,
         );
@@ -120,13 +140,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         : sal
           ? `${ElAlcalde(r.slug)} de ${r.name} cobra ${formatEuro(sal.amount)} brutos al año.`
           : ""
-    : sal
-      ? `Stipendio del sindaco di ${r.name}: ${formatEuro(sal.amount)} lordi all'anno, ${formatEuro(monthly(sal.amount))} al mese.`
-      : "";
+    : sit && sal
+      ? `${sit.f ? "La sindaca" : "Il sindaco"} di ${r.name} è ${sit.full}: prende ${formatEuro(sal.amount)} lordi all'anno, ${formatEuro(monthly(sal.amount))} al mese.`
+      : sal
+        ? `Stipendio del sindaco di ${r.name}: ${formatEuro(sal.amount)} lordi all'anno, ${formatEuro(monthly(sal.amount))} al mese.`
+        : sit
+          ? `${sit.f ? "La sindaca" : "Il sindaco"} di ${r.name} è ${sit.full}.`
+          : "";
+  // `precise`: 2.550.000 € diventa «2,6 M€», non «3 M€» (qui non c'è il limite del title).
   const deuda = r.debt
     ? es
-      ? ` Deuda viva: ${r.debt.amount > 0 ? formatCompact(r.debt.amount, pais) : "sin deuda"}.`
-      : ` Debito: ${r.debt.amount > 0 ? compactIt(r.debt.amount) : "nessuno"}.`
+      ? ` Deuda viva: ${r.debt.amount > 0 ? formatCompact(r.debt.amount, pais, { precise: true }) : "sin deuda"}.`
+      : ` Debito: ${r.debt.amount > 0 ? formatCompact(r.debt.amount, "it", { precise: true }) : "nessuno"}.`
     : "";
   const description = (lead ? `${lead} ` : "") + (es
     ? `Presupuesto ${r.year}: ingresos ${formatCompact(r.ingresos, pais)} y gastos ${formatCompact(r.gastos, pais)}, por capítulo y por área.${deuda} Datos ${r.isSample ? "de ejemplo" : "oficiales"}.`
@@ -173,6 +198,10 @@ export default async function CityPage({ params }: Props) {
   if (!f) notFound();
   const { r } = f;
   const es = pais === "es";
+  // Sindaco/sindaca italiano in carica (Viminale). null in Spagna e sulle schede di esempio.
+  const sit = sindacoIt(pais, r.slug, r.isSample);
+  const ilSindaco = sit?.f ? "la sindaca" : "il sindaco";
+  const IlSindaco = sit?.f ? "La sindaca" : "Il sindaco";
   const others = Object.values(COUNTRIES[pais as CountryCode].regions)
     .filter((x) => x.slug !== r.slug && !x.isSample)
     .sort((a, b) => b.gastos - a.gastos)
@@ -208,14 +237,16 @@ export default async function CityPage({ params }: Props) {
         { href: "/futbol/", t: "El dinero del fútbol" },
       ]
     : [
-        { href: "/records/", t: "🏆 Record dei soldi pubblici" },
+        // Solo pagine italiane: /records/ e /sueldos-alcaldes/ sono le versioni spagnole,
+        // /deuda-municipios/ non ha ancora la versione italiana (AGENTS.md §2-bis).
+        { href: "/record-soldi-pubblici/", t: "🏆 Record dei soldi pubblici" },
         { href: "/spesa-comuni/", t: "La spesa dei comuni" },
         { href: "/ranking/", t: "Classifica di spesa" },
         { href: "/confronta/", t: "Confronta comuni" },
-        { href: "/sueldos-alcaldes/", t: "Stipendi dei sindaci" },
+        { href: "/stipendi-sindaci/", t: "Stipendi dei sindaci" },
         { href: "/dove-vanno-i-soldi-pubblici/", t: "Dove vanno i soldi" },
         { href: "/quanto-guadagna-un-consigliere-comunale/", t: "Stipendio del consigliere" },
-        { href: "/deuda-municipios/", t: "Debito dei comuni" },
+        { href: "/debito-pubblico/", t: "Debito pubblico" },
         { href: "/bufale-soldi-pubblici/", t: "Bufale, smontate" },
         { href: "/calcio/", t: "I soldi del calcio" },
       ];
@@ -266,8 +297,12 @@ export default async function CityPage({ params }: Props) {
     : [
         // Per prima (e aperta): è la domanda che fanno su Google.
         r.mayorSalary && {
-          q: `Quanto guadagna il sindaco di ${r.name}?`,
-          a: `Il sindaco di ${r.name} prende ${formatEuro(r.mayorSalary.amount)} lordi all'anno, cioè ${formatEuro(monthly(r.mayorSalary.amount))} lordi al mese. Non se lo decide lui: lo fissa la legge, in base a quanti abitanti ha il comune. E se il sindaco ha un altro lavoro e non si mette in aspettativa, ne prende la metà. Fonte: ${r.mayorSalary.source.name}.`,
+          q: `Quanto guadagna ${ilSindaco} di ${r.name}${sit ? `, ${sit.full}` : ""}?`,
+          a: `${sit ? `${sit.full}, ${ilSindaco} di ${r.name},` : `Il sindaco di ${r.name}`} prende ${formatEuro(r.mayorSalary.amount)} lordi all'anno, cioè ${formatEuro(monthly(r.mayorSalary.amount))} lordi al mese. Non se lo ${sit?.f ? "decide lei" : "decide lui"}: lo fissa la legge, in base a quanti abitanti ha il comune. E se ha un altro lavoro e non si mette in aspettativa, ne prende la metà. Fonte: ${r.mayorSalary.source.name}.`,
+        },
+        sit && {
+          q: `Chi è ${ilSindaco} di ${r.name}?`,
+          a: `${IlSindaco} di ${r.name} è ${sit.full}.${r.mayorSalary ? ` Prende ${formatEuro(r.mayorSalary.amount)} lordi all'anno.` : ""} Dato del Ministero dell'Interno (anagrafe degli amministratori locali)${SINDACI_IT.aggiornato ? `, aggiornato al ${SINDACI_IT.aggiornato}` : ""}.`,
         },
         {
           q: `Quanto incassa e quanto spende ${subj} nel ${r.year}?`,
@@ -339,14 +374,14 @@ export default async function CityPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
 
-      <nav className="text-sm text-muted mb-6">
-        <Link href="/" className="hover:text-fg neon-text font-semibold">
-          Cuentas Claras
-        </Link>{" "}
-        <span className="opacity-50">/ {r.name}</span>
-      </nav>
+      {/* Menu del sito (con la ricerca): da una scheda si passa a un'altra città
+          senza tornare alla home. La lingua è quella della scheda. Il
+          BreadcrumbList JSON-LD qui sopra resta per Google. */}
+      <LocaleProvider force={es ? "es" : "it"}>
+        <SiteNav hideLang />
+      </LocaleProvider>
 
-      <header>
+      <header className="mt-6">
         <p className="text-xs uppercase tracking-widest text-cyan/80">
           {pais === "es" ? "🇪🇸 España" : "🇮🇹 Italia"} · {r.isCity ? (es ? "Ayuntamiento" : "Comune") : es ? "Provincia" : "Provincia"}
         </p>
@@ -370,6 +405,18 @@ export default async function CityPage({ params }: Props) {
             </span>
           )}
         </p>
+        {/* Se manca lo stipendio, il nome del sindaco va comunque mostrato. */}
+        {sit && !r.mayorSalary && (
+          <p className="text-sm mt-2">
+            {IlSindaco} è <b>{sit.full}</b>
+            <span className="text-xs text-muted">
+              {" · "}{SINDACI_IT.aggiornato ? `aggiornato al ${SINDACI_IT.aggiornato} · ` : ""}
+              <a href={FONTE_SINDACI_IT.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">
+                {FONTE_SINDACI_IT.name}
+              </a>
+            </span>
+          </p>
+        )}
       </header>
 
       <div className="mt-5">
@@ -385,7 +432,7 @@ export default async function CityPage({ params }: Props) {
               </>
             ) : (
               <>
-                <p>Un Comune non deve guadagnare: incassa per offrire servizi. L'ideale è che ciò che entra e ciò che esce siano <span className="text-fg/80">in pareggio</span> (senza spendere troppo né troppo poco).</p>
+                <p>Un Comune non deve guadagnare: incassa per offrire servizi. L&apos;ideale è che ciò che entra e ciò che esce siano <span className="text-fg/80">in pareggio</span> (senza spendere troppo né troppo poco).</p>
                 <p>Il <span className="text-fg/80">debito</span> non è di per sé un male — è come un mutuo — finché il Comune riesce a restituirlo. Ogni cifra di questa pagina viene da una fonte ufficiale; apri le sezioni qui sotto per il dettaglio.</p>
               </>
             )
@@ -400,7 +447,7 @@ export default async function CityPage({ params }: Props) {
             <li>💶 <b>{es ? "Lo que entra" : "Ciò che entra"}</b>: {formatCompact(r.ingresos, pais)} {es ? "al año" : "all'anno"}</li>
             <li>💸 <b>{es ? "Lo que gasta" : "Ciò che spende"}</b>: {formatCompact(r.gastos, pais)} {es ? "al año" : "all'anno"}{r.poblacion && r.poblacion > 0 ? <span className="text-muted"> — {es ? "unos" : "circa"} {formatEuro(Math.round(r.gastos / r.poblacion))} {es ? "por habitante" : "per abitante"}</span> : null}</li>
             {r.debt ? (
-              <li>🏦 <b>{es ? "Lo que aún debe" : "Ciò che deve ancora"}</b> ({es ? "como una hipoteca" : "come un mutuo"}): {r.debt.amount > 0 ? formatCompact(r.debt.amount, pais) : es ? "nada, sin deuda" : "niente, nessun debito"}</li>
+              <li>🏦 <b>{es ? "Lo que aún debe" : "Ciò che deve ancora"}</b> ({es ? "como una hipoteca" : "come un mutuo"}): {r.debt.amount > 0 ? formatCompact(r.debt.amount, pais, { precise: true }) : es ? "nada, sin deuda" : "niente, nessun debito"}</li>
             ) : null}
             {r.mayorSalary ? (
               <li>👤 <b>{es ? "Lo que cobra quien lo dirige" : "Quanto guadagna chi lo amministra"}</b>: {formatEuro(r.mayorSalary.amount)}{es ? "/año" : "/anno"}</li>
@@ -408,16 +455,18 @@ export default async function CityPage({ params }: Props) {
           </ul>
         </SimpleExplainer>
       </div>
-      <section className="grid grid-cols-2 gap-3 mt-3">
-        <div className="glass p-4">
+      {/* Una colonna sul telefono: «6.551.092.864 €» in mezza larghezza a 375px
+          usciva dallo schermo. min-w-0 + break-words come rete di sicurezza. */}
+      <section className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+        <div className="glass p-4 min-w-0">
           <p className="text-xs text-muted">{es ? "Ingresos" : "Entrate"} {r.year}</p>
-          <p className="tabular text-2xl font-semibold text-green mt-1">{formatEuro(r.ingresos)}</p>
-          <p className="text-[11px] text-muted/70 mt-0.5">{es ? "el dinero que entra (impuestos, tasas, ayudas)" : "i soldi che entrano (tasse, tariffe, aiuti)"}</p>
+          <p className="tabular text-2xl font-semibold text-green mt-1 break-words">{formatEuro(r.ingresos)}</p>
+          <p className="text-xs text-muted mt-0.5">{es ? "el dinero que entra (impuestos, tasas, ayudas)" : "i soldi che entrano (tasse, tariffe, aiuti)"}</p>
         </div>
-        <div className="glass p-4">
+        <div className="glass p-4 min-w-0">
           <p className="text-xs text-muted">{es ? "Gastos" : "Spese"} {r.year}</p>
-          <p className="tabular text-2xl font-semibold text-magenta mt-1">{formatEuro(r.gastos)}</p>
-          <p className="text-[11px] text-muted/70 mt-0.5">{es ? "el dinero que gasta en servicios" : "i soldi che spende in servizi"}</p>
+          <p className="tabular text-2xl font-semibold text-magenta mt-1 break-words">{formatEuro(r.gastos)}</p>
+          <p className="text-xs text-muted mt-0.5">{es ? "el dinero que gasta en servicios" : "i soldi che spende in servizi"}</p>
         </div>
       </section>
 
@@ -431,14 +480,14 @@ export default async function CityPage({ params }: Props) {
                 {es ? `¿Cuánta deuda tiene ${r.name}?` : `Quanto debito ha ${r.name}?`}
                 <span className="opacity-90"> · 31/12/{r.debt.year}</span>
               </h2>
-              <p className="tabular text-2xl font-semibold text-[#fdba74] mt-1">
+              <p className="tabular text-2xl font-semibold text-[#fdba74] mt-1 break-words">
                 {r.debt.amount > 0 ? formatEuro(r.debt.amount) : es ? "Sin deuda" : "Nessun debito"}
               </p>
-              <p className="text-[11px] text-muted/70">
+              <p className="text-xs text-muted">
                 {es ? "lo que aún debe devolver (préstamos)" : "quello che deve ancora restituire (mutui)"}
                 {r.poblacion && r.debt.amount > 0 ? <span className="text-[#fdba74]"> · ≈ {formatEuro(Math.round(r.debt.amount / r.poblacion))} {es ? "por habitante" : "per abitante"}</span> : null}
               </p>
-              <a href={r.debt.source.url} target="_blank" rel="noopener noreferrer" className="text-[11px] text-muted underline hover:text-fg">
+              <a href={r.debt.source.url} target="_blank" rel="noopener noreferrer" className="text-xs text-muted underline hover:text-fg">
                 {r.debt.source.name}
               </a>
               <ShareFact
@@ -457,20 +506,33 @@ export default async function CityPage({ params }: Props) {
               <h2 className="text-xs text-muted font-normal">
                 {es
                   ? r.alcalde ? `¿Quién es ${elAlcalde(r.slug)} de ${r.name} y cuánto cobra?` : `¿Cuánto cobra ${elAlcalde(r.slug)} de ${r.name}?`
-                  : `Stipendio del sindaco di ${r.name}: quanto guadagna?`}
+                  : `Stipendio ${sit?.f ? "della" : "del"} ${sit?.f ? "sindaca" : "sindaco"} di ${r.name}: quanto guadagna?`}
                 <span className="opacity-90"> · {r.year}</span>
               </h2>
               {r.alcalde && (
                 <p className="text-lg font-semibold mt-1 leading-tight">
                   {r.alcalde.nombre}
                   {r.alcalde.desde && (
-                    <span className="block text-[11px] text-muted font-normal">
+                    <span className="block text-xs text-muted font-normal">
                       {es ? `en el cargo desde el ${r.alcalde.desde}` : `in carica dal ${r.alcalde.desde}`}
                     </span>
                   )}
                 </p>
               )}
-              <p className="tabular text-2xl font-semibold text-[#a5b4fc] mt-1">
+              {/* Italia: chi è, dal Viminale. Accanto allo stipendio perché chi
+                  cerca «stipendio sindaco X» spesso cerca anche il nome. */}
+              {sit && (
+                <p className="text-lg font-semibold mt-1 leading-tight">
+                  {IlSindaco} è {sit.full}
+                  <span className="block text-xs text-muted font-normal">
+                    {SINDACI_IT.aggiornato ? `aggiornato al ${SINDACI_IT.aggiornato} · ` : ""}
+                    <a href={FONTE_SINDACI_IT.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">
+                      {FONTE_SINDACI_IT.name}
+                    </a>
+                  </span>
+                </p>
+              )}
+              <p className="tabular text-2xl font-semibold text-[#a5b4fc] mt-1 break-words">
                 {formatEuro(r.mayorSalary.amount)}<span className="text-sm text-muted font-normal">{es ? "/año" : "/anno"}</span>
               </p>
               {/* Al mese: è il numero che la gente confronta col proprio stipendio.
@@ -480,7 +542,7 @@ export default async function CityPage({ params }: Props) {
                   ? `≈ ${formatEuro(monthly(r.mayorSalary.amount))} brutos al mes (si lo repartes en 12)`
                   : `${formatEuro(monthly(r.mayorSalary.amount))} lordi al mese`}
               </p>
-              <p className="text-[11px] text-muted">
+              <p className="text-xs text-muted">
                 {r.mayorSalary.dedicacion || (es ? "lo marca la ley, según el tamaño del municipio" : "lo fissa la legge, in base agli abitanti")} ·{" "}
                 <a href={r.mayorSalary.source.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">
                   {r.mayorSalary.source.name}
@@ -493,7 +555,7 @@ export default async function CityPage({ params }: Props) {
                 lang={es ? "es" : "it"}
                 text={es
                   ? `🏛️ ${ElAlcalde(r.slug)} de ${r.name} cobra ${formatEuro(r.mayorSalary.amount)} al año. Dato oficial 👀`
-                  : `🏛️ Il sindaco di ${r.name} guadagna ${formatEuro(r.mayorSalary.amount)} all'anno. Dato ufficiale 👀`}
+                  : `🏛️ ${IlSindaco} di ${r.name}${sit ? `, ${sit.full},` : ""} guadagna ${formatEuro(r.mayorSalary.amount)} all'anno. Dato ufficiale 👀`}
               />
             </div>
           )}
@@ -503,7 +565,7 @@ export default async function CityPage({ params }: Props) {
       <ShareBar
         className="mt-6"
         lang={es ? "es" : "it"}
-        text={`🏛️ ${r.name}: ${es ? "gasta" : "spende"} ${formatCompact(r.gastos, pais)}${r.mayorSalary ? ` · ${es ? `${elAlcalde(r.slug)} cobra` : "il sindaco guadagna"} ${formatEuro(r.mayorSalary.amount)}` : ""} 👀 ${es ? "datos oficiales" : "dati ufficiali"}`}
+        text={`🏛️ ${r.name}: ${es ? "gasta" : "spende"} ${formatCompact(r.gastos, pais)}${r.mayorSalary ? ` · ${es ? `${elAlcalde(r.slug)} cobra` : `${ilSindaco} guadagna`} ${formatEuro(r.mayorSalary.amount)}` : ""} 👀 ${es ? "datos oficiales" : "dati ufficiali"}`}
       />
 
       <details data-claro="detail" className="mt-8 glass p-4 sm:p-5 group">
@@ -531,7 +593,7 @@ export default async function CityPage({ params }: Props) {
                 sub={c.children && c.children.length > 1 ? (
                   <ul className="ml-5 mb-1 mt-1">
                     {[...c.children].sort((a, b) => b.amount - a.amount).slice(0, 6).map((sc) => (
-                      <li key={sc.key} className="flex justify-between text-[12px] text-muted py-0.5">
+                      <li key={sc.key} className="flex justify-between gap-3 text-xs text-muted py-0.5">
                         <span>· {sc.label}</span>
                         <span className="tabular">{formatEuro(sc.amount)}</span>
                       </li>

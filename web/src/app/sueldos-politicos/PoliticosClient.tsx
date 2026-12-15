@@ -112,7 +112,7 @@ function Inner({ faq, risposta }: { faq: Faq[]; risposta: string }) {
 
       <Section code="es" rows={POL_ES} />
       <p className="text-[11px] text-muted mt-3">{t("Fuente: ", "Fonte: ")}
-        <a href="https://transparencia.gob.es/transparencia/transparencia_Home/index/PublicidadActiva/PublicidadActivaporMaterias/Altos-cargos/RetribucionesAC.html" target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">{t("Portal de Transparencia (España), 2025", "Portale Trasparenza (Spagna), 2025")}</a>
+        <a href="https://transparencia.gob.es/publicidad-activa/por-materias/altos-cargos/retribuciones" target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">{t("Portal de Transparencia (España), 2025", "Portale Trasparenza (Spagna), 2025")}</a>
         {" / "}
         <a href="https://www.congreso.es/es/cem/regecodip" target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">{t("Congreso de los Diputados, 2026", "Congreso de los Diputados, 2026")}</a>.
       </p>

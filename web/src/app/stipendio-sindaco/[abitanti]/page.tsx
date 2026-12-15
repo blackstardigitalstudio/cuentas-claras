@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { COUNTRIES } from "@/lib/data";
 import {
   TAGLIE_IT,
+  TAGLIE_ES,
   fasciaPerAbitanti,
   lordoMensileIT,
   lordoAnnuoIT,
@@ -87,7 +88,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       "indennità di funzione sindaco",
       "tabella stipendi sindaci",
     ],
-    alternates: { canonical: `${SITE}/stipendio-sindaco/${ab}-abitanti/` },
+    // hreflang solo se la stessa fascia esiste anche in spagnolo (7.000, 15.000
+    // e 30.000 non ci sono: niente link verso una pagina che non esiste).
+    alternates: {
+      canonical: `${SITE}/stipendio-sindaco/${ab}-abitanti/`,
+      ...(TAGLIE_ES.includes(ab)
+        ? { languages: { "es-ES": `${SITE}/sueldo-alcalde/${ab}-habitantes/`, "it-IT": `${SITE}/stipendio-sindaco/${ab}-abitanti/` } }
+        : {}),
+    },
     openGraph: {
       title: `Sindaco di ${n} abitanti: quanto guadagna davvero?`,
       description: `${eur(mese)} lordi al mese per legge. Più la stima al netto e i comuni veri di questa dimensione.`,

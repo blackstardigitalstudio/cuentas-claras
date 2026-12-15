@@ -16,7 +16,10 @@ export const metadata: Metadata = {
   description:
     "¿Tu concejal cobra sueldo o solo por pleno? Hay tres casos y un tope legal según los habitantes. Mira cuánto puede cobrar en tu municipio.",
   keywords: ["cuánto cobra un concejal", "sueldo concejal", "retribuciones concejales", "dedicación exclusiva concejal", "dietas concejales"],
-  alternates: { canonical: `${SITE}/cuanto-cobra-un-concejal/` },
+  alternates: {
+    canonical: `${SITE}/cuanto-cobra-un-concejal/`,
+    languages: { "es-ES": `${SITE}/cuanto-cobra-un-concejal/`, "it-IT": `${SITE}/quanto-guadagna-un-consigliere-comunale/` },
+  },
   openGraph: { title: "¿Cuánto cobra un concejal?", description: "Cómo funciona el sueldo de los concejales, explicado fácil.", url: `${SITE}/cuanto-cobra-un-concejal/`, type: "article" },
 };
 

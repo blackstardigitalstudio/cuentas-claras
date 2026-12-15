@@ -38,7 +38,7 @@ export default function ConfrontaIndex() {
           <p className="text-[11px] md:text-xs uppercase tracking-[0.25em] text-cyan/80">🇮🇹 Confronti · dati ufficiali</p>
           <h1 className="text-2xl md:text-4xl font-bold mt-2">Confronta i <span className="neon-text">bilanci</span> dei comuni</h1>
           <p className="text-sm md:text-base text-muted mt-3 max-w-2xl">
-            Due città, i conti uno accanto all'altro: chi <span className="text-fg/90">incassa</span>, <span className="text-fg/90">spende</span> e <span className="text-fg/90">deve</span> di più, e quanto guadagna il sindaco. Tutto con dati ufficiali. Scegli un confronto:
+            Due città, i conti uno accanto all&apos;altro: chi <span className="text-fg/90">incassa</span>, <span className="text-fg/90">spende</span> e <span className="text-fg/90">deve</span> di più, e quanto guadagna il sindaco. Tutto con dati ufficiali. Scegli un confronto:
           </p>
 
           <section className="mt-6">

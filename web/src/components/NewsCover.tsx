@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 // Copertina della notizia: immagine AI ad alto impatto (generata con Pollinations,
 // self-hosted in /public/covers → servita da 'self', nessun problema di CSP né
 // dipendenza a runtime). Tema scelto dalle parole chiave del titolo; 3 varianti
@@ -32,16 +34,17 @@ export default function NewsCover({ title }: { title: string }) {
   const variant = (hashStr(title) % VARIANTS) + 1;
   return (
     <div className="relative w-full aspect-[16/9] overflow-hidden bg-gradient-to-br from-[#0a1024] via-[#0b1430] to-[#1a0e2a]">
-      <img
+      {/* next/image con `images.unoptimized` (export statico): stesso <img>, lazy di default. */}
+      <Image
         src={`/covers/${topic}-${variant}.jpg`}
         alt=""
         aria-hidden="true"
-        loading="lazy"
-        decoding="async"
+        fill
+        sizes="(max-width: 768px) 100vw, 400px"
         onError={(e) => {
           (e.currentTarget as HTMLImageElement).style.display = "none";
         }}
-        className="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+        className="object-cover transition duration-500 group-hover:scale-105"
       />
       {/* velo scuro in basso per la leggibilità di badge/fonte sovrapposti */}
       <div className="absolute inset-0 bg-gradient-to-t from-[#05070f]/85 via-[#05070f]/15 to-[#05070f]/25" />

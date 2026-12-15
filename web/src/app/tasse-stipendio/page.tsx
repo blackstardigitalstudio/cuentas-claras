@@ -38,7 +38,7 @@ export const metadata: Metadata = {
 const faqLd = {
   "@context": "https://schema.org", "@type": "FAQPage",
   mainEntity: [
-    { q: "Quante tasse ti tolgono dallo stipendio?", a: "Sommando IRPEF e contributi (i tuoi e quelli dell'azienda), in Italia lo Stato incassa il 47,1% del costo totale del lavoro: quarto Paese OCSE, contro una media del 34,9%. Fonte: OCSE, Taxing Wages 2024." },
+    { q: "Quante tasse ti tolgono dallo stipendio?", a: "Sommando IRPEF e contributi (i tuoi e quelli dell'azienda), in Italia lo Stato incassa il 47,1% del costo totale del lavoro: quarto Paese OCSE, contro una media del 34,9%. Fonte: OCSE, Taxing Wages 2025 (dati 2024)." },
     { q: "Come funzionano gli scaglioni IRPEF?", a: "A scaglioni: 23% fino a 28.000 €, 35% da 28.001 a 50.000 €, 43% oltre. Se guadagni 30.000 € non paghi il 35% su tutto: paghi il 23% sui primi 28.000 e il 35% solo sui 2.000 rimanenti." },
     { q: "Perché in busta paga non vedo tutte le tasse?", a: "Perché una parte grossa la paga l'azienda prima ancora di arrivare al tuo lordo, e in busta paga non compare." },
   ].map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),

@@ -6,7 +6,7 @@ import News from "@/components/News";
 import Scoop from "@/components/Scoop";
 import SiteNav from "@/components/SiteNav";
 import SiteSearch from "@/components/SiteSearch";
-import { PHOTO_SIZES, photoSrcSet } from "@/components/HeroBanner";
+import { PHOTO_SIZES, photoSources, photoSrcSet } from "@/components/HeroBanner";
 import { CLUBS, CLUB_PAGE_SLUGS } from "@/data/futbol";
 import { CountUp, Reveal } from "@/components/Motion";
 import { useLocale } from "@/i18n/LocaleProvider";
@@ -19,6 +19,13 @@ const realGastos = (["es", "it"] as CountryCode[]).reduce(
   0
 );
 const realCities = COUNTRIES.es.realNames.length + COUNTRIES.it.realNames.length;
+// Municipios con datos reales (no de ejemplo), contados una vez por slug: el
+// número del aviso de arriba sale de aquí y crece solo al añadir ciudades.
+const realMunicipios = (["es", "it"] as CountryCode[]).reduce(
+  (n, p) => n + new Set(Object.values(COUNTRIES[p].regions).filter((r) => !r.isSample).map((r) => r.slug)).size,
+  0
+);
+const realMunicipiosTxt = String(realMunicipios).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 const mappedProvinces = COUNTRIES.es.list.length + COUNTRIES.it.list.length;
 
 // Iconos en línea (estilo Lucide, sin emoji) para la franja de impacto.
@@ -46,13 +53,12 @@ export default function Home() {
     <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pb-24">
       <SiteNav />
 
-      {/* Aviso de integridad de datos */}
+      {/* Aviso de integridad de datos: cuántos municipios tienen cuentas reales. */}
       <div className="mt-5 flex justify-center">
-        <div className="text-center text-[12px] text-muted bg-[rgba(120,160,255,0.06)] border border-[var(--panel-border)] rounded-full px-4 py-1.5 inline-flex items-center gap-2">
-          <span className="text-green">● {m.banner.real}</span>
-          <span className="opacity-50">·</span>
-          <span className="text-amber/90">{m.banner.sample}</span>
-        </div>
+        <p className="text-center text-xs text-muted bg-[rgba(120,160,255,0.06)] border border-[var(--panel-border)] rounded-full px-4 py-1.5 inline-flex items-center gap-2">
+          <span className="text-green" aria-hidden="true">●</span>
+          <span>{m.banner.real.replace("{n}", realMunicipiosTxt)}</span>
+        </p>
       </div>
 
       {/* Hero: título corto + buscador (única CTA primaria). Sin muros de texto. */}
@@ -77,7 +83,7 @@ export default function Home() {
               { href: "/it/roma/", label: "Roma" },
               { href: "/it/milano/", label: "Milano" },
             ].map((c) => (
-              <Link key={c.href} href={c.href} className="px-3 py-1 rounded-full text-xs font-medium border border-[var(--panel-border)] text-muted hover:text-fg hover:border-cyan transition">
+              <Link key={c.href} href={c.href} className="inline-flex items-center px-3.5 py-2.5 min-h-[44px] rounded-full text-sm font-medium border border-[var(--panel-border)] text-muted hover:text-fg hover:border-cyan transition">
                 {c.label}
               </Link>
             ))}
@@ -89,13 +95,17 @@ export default function Home() {
       {/* Sin <Reveal>: es lo más grande de la pantalla (LCP) y tiene que verse ya, no tras la hidratación. */}
       <div>
         <Link href="/futbol/" className="block mt-8 group relative overflow-hidden rounded-2xl border border-[var(--panel-border)] aspect-[16/10] sm:aspect-[21/8]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/photos/spain-stadium.jpg" srcSet={photoSrcSet("/photos/spain-stadium.jpg")} sizes={PHOTO_SIZES} width={1600} height={900} alt="" aria-hidden="true" loading="eager" fetchPriority="high" decoding="async" className="absolute inset-0 w-full h-full object-cover transition duration-500 group-hover:scale-105" />
+          <picture>
+            {photoSources("/photos/spain-stadium.jpg").map((s) => (
+              <source key={s.type} type={s.type} srcSet={s.srcSet} sizes={PHOTO_SIZES} />
+            ))}
+            <img src="/photos/spain-stadium.jpg" srcSet={photoSrcSet("/photos/spain-stadium.jpg")} sizes={PHOTO_SIZES} width={1600} height={900} alt="" aria-hidden="true" loading="eager" fetchPriority="high" decoding="async" className="absolute inset-0 w-full h-full object-cover transition duration-500 group-hover:scale-105" />
+          </picture>
           <div className="absolute inset-0 bg-gradient-to-r from-[#05070f] via-[#05070f]/75 to-[#05070f]/10" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#05070f] via-transparent to-transparent" />
           <span className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-green via-cyan to-violet" />
           <div className="absolute inset-0 flex flex-col justify-center p-5 sm:p-8 max-w-[88%]">
-            <span className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-green mb-2">
+            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-green mb-2">
               ⚽ {locale === "it" ? "In primo piano" : "Destacado"}
             </span>
             <h2 className="font-black uppercase leading-[0.92] tracking-tight text-2xl sm:text-4xl md:text-5xl text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.6)]">
@@ -145,7 +155,7 @@ export default function Home() {
                 <span className="absolute inset-x-0 top-0 h-px" style={{ background: `linear-gradient(90deg, transparent, ${c.accent}, transparent)` }} />
                 <span className="text-2xl leading-none" aria-hidden="true">{c.emoji}</span>
                 <span className="font-semibold text-sm mt-1 group-hover:text-fg transition" style={{ color: c.accent }}>{locale === "it" ? c.it : c.es}</span>
-                <span className="text-[11px] text-muted">{locale === "it" ? c.subIt : c.subEs}</span>
+                <span className="text-xs text-muted">{locale === "it" ? c.subIt : c.subEs}</span>
               </Link>
             </Reveal>
           ))}
@@ -156,7 +166,7 @@ export default function Home() {
       <Reveal>
         <section className="glass relative overflow-hidden px-5 py-8 md:px-10 md:py-10 mb-12 text-center">
           <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[36rem] h-[36rem] max-w-full rounded-full bg-[radial-gradient(circle,rgba(34,211,238,0.12),transparent_60%)]" />
-          <p className="relative text-[11px] md:text-xs uppercase tracking-[0.25em] text-muted">{m.impact.lead}</p>
+          <p className="relative text-xs uppercase tracking-[0.25em] text-muted">{m.impact.lead}</p>
           <p className="relative mt-2 tabular font-bold neon-text leading-none text-5xl sm:text-6xl md:text-7xl">
             <CountUp value={realGastos} kind="compact" />
           </p>
@@ -176,12 +186,12 @@ export default function Home() {
                 <span className="absolute inset-x-0 top-0 h-px" style={{ background: `linear-gradient(90deg, transparent, ${s.accent}, transparent)` }} />
                 <s.Icon className="w-5 h-5" style={{ color: s.accent, filter: `drop-shadow(0 0 6px ${s.accent}99)` }} aria-hidden="true" />
                 <span className="tabular text-2xl md:text-3xl font-semibold text-fg leading-none">{s.value}</span>
-                <span className="text-[11px] md:text-xs text-muted leading-tight">{s.label}</span>
+                <span className="text-xs text-muted leading-tight">{s.label}</span>
               </div>
             ))}
           </div>
 
-          <p className="relative mt-6 inline-flex items-center gap-2 text-[11px] text-green">
+          <p className="relative mt-6 inline-flex items-center gap-2 text-xs text-green">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full rounded-full bg-green opacity-60 motion-safe:animate-ping" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-green" />
@@ -191,8 +201,9 @@ export default function Home() {
         </section>
       </Reveal>
 
-      {/* Explorador */}
+      {/* Explorador. Aviso pequeño y neutro: en el mapa hay provincias de ejemplo. */}
       <Explorer />
+      <p className="mt-3 text-xs text-muted text-center">{m.banner.sample}</p>
 
       {/* Más temas buscados: enlaces a guías y páginas pilar (evita huérfanas + SEO) */}
       <section className="mt-8">
@@ -315,19 +326,19 @@ export default function Home() {
             <p>
               <strong className="text-fg">Cuentas Claras</strong> mostra entrate e spese reali dei comuni di{" "}
               <strong className="text-fg">Spagna</strong> e <strong className="text-fg">Italia</strong> con dati ufficiali, in
-              linguaggio chiaro. Copre tutte le 50 province spagnole e città italiane come Milano e Bologna, con il dettaglio
-              della spesa pubblica per capitolo e per area/missione.
+              linguaggio chiaro. Oggi copre {realMunicipiosTxt} comuni, da Madrid e Barcellona a Roma e Milano, con il
+              dettaglio della spesa pubblica per capitolo e per area/missione.
             </p>
             <p>
-              <strong className="text-fg">Fonti ufficiali:</strong> Ministero delle Finanze spagnolo (via Gobierto/INE), portali
-              open data dei comuni (Barcellona, València, Vitoria, Comune di Milano, Comune di Bologna) e bilanci ufficiali. Ogni
-              città indica la fonte e l'anno.
+              <strong className="text-fg">Fonti ufficiali:</strong> Ministero delle Finanze spagnolo (via Gobierto/INE), SIOPE
+              della Ragioneria Generale dello Stato per i comuni italiani, portali open data dei comuni (Barcellona, València,
+              Vitoria, Comune di Milano, Comune di Bologna) e bilanci ufficiali. Ogni città indica la fonte e l&apos;anno.
             </p>
             <p>
               <strong className="text-fg">Veri e verificati:</strong> per ogni città controlliamo la quadratura (entrate ≈ uscite)
               e non pubblichiamo mai cifre non verificabili. <strong className="text-fg">Sempre aggiornati:</strong> il sito si
-              rigenera automaticamente ogni settimana con gli ultimi dati pubblicati. Non è "tempo reale" (i bilanci escono per
-              periodi), ma è sempre l'ultima pubblicazione ufficiale.
+              rigenera automaticamente ogni settimana con gli ultimi dati pubblicati. Non è «tempo reale» (i bilanci escono per
+              periodi), ma è sempre l&apos;ultima pubblicazione ufficiale.
             </p>
           </div>
         ) : (
@@ -335,18 +346,19 @@ export default function Home() {
             <p>
               <strong className="text-fg">Cuentas Claras</strong> muestra los ingresos y gastos reales de los ayuntamientos de{" "}
               <strong className="text-fg">España</strong> e <strong className="text-fg">Italia</strong> con datos oficiales, en
-              lenguaje claro. Cubre las 50 provincias españolas y ciudades italianas como Milán y Bolonia, con el desglose del
-              gasto público por capítulo y por área/misión.
+              lenguaje claro. Hoy cubre {realMunicipiosTxt} municipios, de Madrid y Barcelona a Roma y Milán, con el desglose
+              del gasto público por capítulo y por área/misión.
             </p>
             <p>
-              <strong className="text-fg">Fuentes oficiales:</strong> Ministerio de Hacienda (vía Gobierto/INE), portales de datos
-              abiertos de los ayuntamientos (Barcelona, València, Vitoria-Gasteiz, Comune di Milano, Comune di Bologna) y
-              presupuestos oficiales. Cada ciudad indica su fuente y año.
+              <strong className="text-fg">Fuentes oficiales:</strong> Ministerio de Hacienda (vía Gobierto/INE), SIOPE de la
+              Ragioneria Generale dello Stato para los municipios italianos, portales de datos abiertos de los ayuntamientos
+              (Barcelona, València, Vitoria-Gasteiz, Comune di Milano, Comune di Bologna) y presupuestos oficiales. Cada ciudad
+              indica su fuente y año.
             </p>
             <p>
               <strong className="text-fg">Veraces y verificados:</strong> en cada ciudad comprobamos el cuadre (ingresos ≈ gastos)
               y nunca publicamos cifras no verificables. <strong className="text-fg">Siempre actualizados:</strong> el sitio se
-              regenera automáticamente cada semana con los últimos datos publicados. No es "tiempo real" (los presupuestos se
+              regenera automáticamente cada semana con los últimos datos publicados. No es «tiempo real» (los presupuestos se
               publican por periodos), pero siempre es la última publicación oficial.
             </p>
           </div>
@@ -362,14 +374,14 @@ export default function Home() {
                 { q: "Da dove arrivano i dati e sono affidabili?", a: "Da fonti ufficiali: Ministero delle Finanze spagnolo (via Gobierto/INE) e portali open data comunali. Verifichiamo che entrate e spese quadrino e non inventiamo mai cifre." },
                 { q: "Ogni quanto si aggiornano?", a: "I bilanci escono per periodi; il sito si rigenera automaticamente e le notizie si aggiornano ogni poche ore." },
                 { q: "È gratis?", a: "Sì, totalmente gratis e senza registrazione." },
-                { q: "Quali città posso consultare?", a: "Le 50 province spagnole e città italiane come Milano e Bologna, e continuiamo ad aggiungerne." },
+                { q: "Quali città posso consultare?", a: `${realMunicipiosTxt} comuni di Spagna e Italia, da Madrid e Barcellona a Roma e Milano. E continuiamo ad aggiungerne.` },
               ]
             : [
                 { q: "¿A dónde va el dinero público de mi ciudad?", a: "Cada ayuntamiento recauda (impuestos, tasas, transferencias) y gasta en áreas como servicios básicos, social, educación o administración. En Cuentas Claras buscas tu ciudad en el mapa y ves el desglose completo, hasta el detalle por programa." },
                 { q: "¿De dónde salen los datos y son fiables?", a: "De fuentes oficiales: Ministerio de Hacienda (vía Gobierto/INE) y portales de datos abiertos municipales. Verificamos que ingresos y gastos cuadren y nunca inventamos cifras." },
                 { q: "¿Cada cuánto se actualizan?", a: "Los presupuestos se publican por periodos; el sitio se regenera automáticamente y las noticias se refrescan cada pocas horas." },
                 { q: "¿Es gratis?", a: "Sí, totalmente gratis y sin registro." },
-                { q: "¿Qué ciudades puedo consultar?", a: "Las 50 provincias españolas y ciudades italianas como Milán y Bolonia, y seguimos añadiendo." },
+                { q: "¿Qué ciudades puedo consultar?", a: `${realMunicipiosTxt} municipios de España e Italia, de Madrid y Barcelona a Roma y Milán. Y seguimos añadiendo.` },
               ];
         const faqLd = {
           "@context": "https://schema.org",
@@ -382,9 +394,12 @@ export default function Home() {
             <h2 className="text-xl md:text-2xl font-semibold">{locale === "it" ? "Domande frequenti" : "Preguntas frecuentes"}</h2>
             <div className="mt-5 space-y-2.5 max-w-3xl">
               {faqs.map((f, i) => (
-                <details key={i} className="glass p-4" {...(i === 0 ? { open: true } : {})}>
-                  <summary className="font-medium cursor-pointer marker:text-cyan">{f.q}</summary>
-                  <p className="text-sm text-muted mt-2">{f.a}</p>
+                <details key={i} className="glass px-4 py-1 group" {...(i === 0 ? { open: true } : {})}>
+                  <summary className="block py-3 font-medium cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                    <span className="inline-block w-4 text-cyan transition-transform group-open:rotate-90" aria-hidden="true">›</span>
+                    {f.q}
+                  </summary>
+                  <p className="text-sm text-muted pb-3">{f.a}</p>
                 </details>
               ))}
             </div>
@@ -442,6 +457,7 @@ export default function Home() {
               {locale === "it" ? "Chi lo fa" : "Quién lo hace"}
             </Link>{" "}
             ·{" "}
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- file statico in public/widget, non è una rotta di Next */}
             <a href="/widget/crea/" className="underline hover:text-fg">
               {locale === "it" ? "Widget per giornalisti" : "Widget para periodistas"}
             </a>{" "}
@@ -449,7 +465,7 @@ export default function Home() {
           </p>
         </div>
         {/* Disclaimer legal (texto pequeño) */}
-        <p className="mt-6 text-[11px] leading-relaxed text-muted max-w-4xl">{m.footer.disclaimer}</p>
+        <p className="mt-6 text-xs leading-relaxed text-muted max-w-4xl">{m.footer.disclaimer}</p>
       </footer>
     </main>
   );

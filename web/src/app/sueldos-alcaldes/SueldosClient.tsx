@@ -29,9 +29,15 @@ const TOPES = [
 ];
 
 function CityName({ name }: { name: string }) {
-  const slug = slugify(name);
-  if (esSlugs.has(slug)) return <Link href={`/es/${slug}/`} className="font-medium hover:text-cyan">{name}</Link>;
   return <span className="font-medium">{name}</span>;
+}
+
+// Toda la fila es el enlace (un blanco grande para el dedo), si la ciudad tiene ficha.
+function Row({ name, children }: { name: string; children: React.ReactNode }) {
+  const slug = slugify(name);
+  const cls = "glass flex items-center gap-3 px-3 py-3";
+  if (esSlugs.has(slug)) return <Link href={`/es/${slug}/`} className={`${cls} hover:border-cyan hover:text-cyan transition`}>{children}</Link>;
+  return <div className={cls}>{children}</div>;
 }
 
 function Inner() {
@@ -96,7 +102,7 @@ function Inner() {
           moreLabel={it ? "Spiegamelo un po' meglio" : "Explícamelo un poco mejor"}
           more={
             it ? (
-              <p>Nei paesi piccoli molti sindaci prendono poco o nulla (lavorano senza incarico esclusivo). Nelle grandi città lo stipendio è più alto. È un dato ufficiale, comunicato all'ISPA del Ministero delle Finanze spagnolo.</p>
+              <p>Nei paesi piccoli molti sindaci prendono poco o nulla (lavorano senza incarico esclusivo). Nelle grandi città lo stipendio è più alto. È un dato ufficiale, comunicato all&apos;ISPA del Ministero delle Finanze spagnolo.</p>
             ) : (
               <p>En los pueblos pequeños muchos alcaldes cobran poco o nada: siguen con su trabajo de siempre y solo les pagan por ir a los plenos. En las grandes ciudades sí es un sueldo completo. Son datos oficiales, los que cada ayuntamiento declara al Ministerio de Hacienda.</p>
             )
@@ -116,7 +122,7 @@ function Inner() {
         ].map((k) => (
           <div key={k.l} className="glass p-4 text-center">
             <p className="tabular text-lg md:text-2xl font-semibold" style={{ color: k.c }}>{k.v}</p>
-            <p className="text-[11px] text-muted mt-1">{k.l}</p>
+            <p className="text-xs text-muted mt-1">{k.l}</p>
           </div>
         ))}
       </div>
@@ -125,20 +131,22 @@ function Inner() {
         <h2 className="text-lg md:text-xl font-semibold mb-4">{it ? `I ${top.length} sindaci più pagati` : `Los ${top.length} alcaldes que más cobran`}</h2>
         <ol className="space-y-1.5">
           {top.map((s, i) => (
-            <li key={`${s.name}-${i}`} className="glass flex items-center gap-3 px-3 py-2.5">
-              <span className="tabular text-sm text-muted w-7 shrink-0 text-right">{i + 1}</span>
-              <span className="flex-1 min-w-0">
-                <span className="block truncate"><CityName name={s.name} /></span>
-                <span className="mt-1 block h-1.5 rounded-full bg-white/5 overflow-hidden">
-                  <span className="block h-full rounded-full bg-gradient-to-r from-cyan to-violet" style={{ width: `${Math.max(6, (s.amount / max) * 100)}%` }} />
+            <li key={`${s.name}-${i}`}>
+              <Row name={s.name}>
+                <span className="tabular text-sm text-muted w-7 shrink-0 text-right">{i + 1}</span>
+                <span className="flex-1 min-w-0">
+                  <span className="block truncate"><CityName name={s.name} /></span>
+                  <span className="mt-1 block h-1.5 rounded-full bg-white/5 overflow-hidden">
+                    <span className="block h-full rounded-full bg-gradient-to-r from-cyan to-violet" style={{ width: `${Math.max(6, (s.amount / max) * 100)}%` }} />
+                  </span>
+                  {s.prov && <span className="text-xs text-muted">{s.prov}{s.dedic ? ` · ${s.dedic}` : ""}</span>}
                 </span>
-                {s.prov && <span className="text-[10px] text-muted">{s.prov}{s.dedic ? ` · ${s.dedic}` : ""}</span>}
-              </span>
-              <span className="tabular text-sm font-semibold text-[#a5b4fc] shrink-0">{formatEuro(s.amount)}</span>
+                <span className="tabular text-sm font-semibold text-[#a5b4fc] shrink-0">{formatEuro(s.amount)}</span>
+              </Row>
             </li>
           ))}
         </ol>
-        <p className="text-[11px] text-muted mt-3">
+        <p className="text-xs text-muted mt-3">
           {it ? "Fonte: " : "Fuente: "}
           <a href={ranks.salarySource.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">{ranks.salarySource.name}</a>
         </p>
@@ -151,7 +159,7 @@ function Inner() {
         <h2 className="text-lg md:text-xl font-semibold">
           📊 {it ? "Quanto può guadagnare, secondo gli abitanti" : "Cuánto puede cobrar, según los habitantes"}
         </h2>
-        <p className="text-[11px] text-cyan/70 mb-4">
+        <p className="text-xs text-cyan/80 mb-4">
           {it
             ? "Il massimo che la legge permette. Non è quello che prende: è il tetto che non può superare."
             : "El máximo que permite la ley. No es lo que cobra: es el techo que no puede pasar."}
@@ -169,7 +177,7 @@ function Inner() {
             </li>
           ))}
         </ol>
-        <p className="text-[11px] text-muted mt-3">
+        <p className="text-xs text-muted mt-3">
           {it
             ? "Fonte: Ley 31/2022 (Presupuestos Generales del Estado 2023), gli ultimi approvati. Nei comuni sotto i 1.000 abitanti il sindaco non può avere l'incarico esclusivo: al massimo parziale, con tetti più bassi."
             : "Fuente: Ley 31/2022 (Presupuestos Generales del Estado 2023), los últimos aprobados. En municipios de menos de 1.000 habitantes el alcalde no puede tener dedicación exclusiva: como mucho parcial, con topes más bajos."}
@@ -182,7 +190,7 @@ function Inner() {
           <p className="text-sm font-medium mb-1">
             {it ? "Quanti abitanti ha il tuo comune?" : "¿Cuántos habitantes tiene tu pueblo?"}
           </p>
-          <p className="text-[11px] text-cyan/70 mb-3">
+          <p className="text-xs text-cyan/80 mb-3">
             {it
               ? "Scegli la dimensione: ti diciamo il tetto di legge e quanto prendono davvero i sindaci di quella taglia."
               : "Elige el tamaño: te decimos el tope legal y lo que cobran de verdad los alcaldes de ese tamaño."}
@@ -192,7 +200,7 @@ function Inner() {
               <Link
                 key={t2}
                 href={`/sueldo-alcalde/${t2}-habitantes/`}
-                className="px-3.5 py-2 rounded-full text-sm border border-[var(--panel-border)] text-muted hover:text-fg hover:border-cyan transition"
+                className="inline-flex items-center px-3.5 py-2.5 min-h-[44px] rounded-full text-sm border border-[var(--panel-border)] text-muted hover:text-fg hover:border-cyan transition"
               >
                 {nEu(t2)} {it ? "abitanti" : "habitantes"}
               </Link>

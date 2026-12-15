@@ -91,10 +91,22 @@ SENZA_CITAZIONE = {
 
 # Pagine che esistono in UNA lingua sola, per motivi scritti in AGENTS.md §2-bis
 # (dati che mancano o che cambiano ogni mese). Non sono un errore.
-SENZA_COPPIA = {"/tasse-benzina/", "/deuda-municipios/", "/gasto-por-habitante/", "/stipendi-sindaci/",
-                "/sueldos-alcaldes/", "/cuanto-cobra-un-concejal/", "/quanto-guadagna-un-consigliere-comunale/",
+# (Dicembre 2026: sueldos-alcaldes ↔ stipendi-sindaci e cuanto-cobra-un-concejal ↔
+# quanto-guadagna-un-consigliere-comunale ora hanno l'hreflang: tolte da qui, cosi'
+# se un giorno lo perdono il dottore se ne accorge.)
+SENZA_COPPIA = {"/tasse-benzina/", "/deuda-municipios/", "/gasto-por-habitante/",
                 "/en-que-se-gasta-el-dinero-publico/", "/dove-vanno-i-soldi-pubblici/", "/ranking/",
                 "/spesa-comuni/", "/italia/", "/records/", "/record-soldi-pubblici/"}
+
+# Pagine di servizio: chi siamo e i widget da incorporare. Non sono articoli con
+# dati: niente FAQ, niente citazione Article, e l'hreflang non serve (o sta gia'
+# nel sitemap). Segnalarle era un falso allarme dello script (AGENTS.md §10):
+# NON si aggiungono FAQ o citazioni finte per far tacere il controllo.
+PAGINE_SERVIZIO = {"/chi-lo-fa/", "/quien-lo-hace/"}
+
+
+def e_servizio(url):
+    return url in PAGINE_SERVIZIO or url.startswith("/widget/")
 
 # Parole che tradiscono un testo scritto da una macchina. Non c'e' mai un buon
 # motivo per lasciarle: si riscrive la frase.
@@ -239,7 +251,7 @@ def visita_pagina(url, risultati_leggibilita):
         segna(CURARE, url, f"titolo di {len(titolo)} caratteri: Google lo taglia", "accorciare sotto i 58")
     if not titolo:
         segna(GRAVI, url, "senza titolo")
-    temi = not re.match(r"^/(es|it|comparar|confronta)/", url) and url != "/"
+    temi = not re.match(r"^/(es|it|comparar|confronta)/", url) and url != "/" and not e_servizio(url)
     if temi and '"@type":"FAQPage"' not in h and url not in {"/escandalos/", "/scandali-soldi-pubblici/"}:
         segna(CURARE, url, "senza FAQ nei dati strutturati", "aggiungere FAQPage dalle domande vere")
     if temi and url not in SENZA_CITAZIONE and not url.startswith("/futbol/") \
@@ -283,49 +295,116 @@ def visita_pagina(url, risultati_leggibilita):
             segna(NOTE, url, "palabras de oficina: " + ", ".join(buro), "ok si se explican justo después")
 
 
+def _link_esterni():
+    """Tutti gli URL esterni scritti nel codice del sito (web/src, .ts e .tsx),
+    con i file dove compaiono. Fuori: link costruiti a runtime (${...}), i link
+    di condivisione social, schema.org e il nostro dominio."""
+    base = os.path.join(ROOT, "web", "src")
+    trovati = {}
+    patt = re.compile(r"https?://[^\s\"'`<>()\[\]{}\\|^]+")
+    for cart, _, files in os.walk(base):
+        for nome in files:
+            if not nome.endswith((".ts", ".tsx")):
+                continue
+            percorso = os.path.join(cart, nome)
+            try:
+                testo = open(percorso, encoding="utf-8").read()
+            except Exception:
+                continue
+            for m in patt.finditer(testo):
+                u = m.group(0).rstrip(".,;:!?*")
+                fine = m.end()
+                if testo[fine:fine + 2] == "${" or "${" in u:
+                    continue  # URL costruito a runtime: non e' un link fisso
+                host = re.sub(r"^https?://", "", u).split("/")[0].lower()
+                if not host or "." not in host or host.startswith(("localhost", "127.")):
+                    continue
+                if any(host.endswith(h) for h in LINK_IGNORATI):
+                    continue
+                trovati.setdefault(u, set()).add(os.path.relpath(percorso, ROOT).replace("\\", "/"))
+    return trovati
+
+
+# Host che non sono fonti: condivisione social, vocabolari, il nostro sito.
+LINK_IGNORATI = (
+    "cuentas-clara.com", "schema.org", "www.w3.org", "w3.org", "wa.me", "t.me",
+    "twitter.com", "x.com", "facebook.com", "api.whatsapp.com", "telegram.me",
+    "fonts.googleapis.com", "fonts.gstatic.com", "api.indexnow.org",
+)
+
+# User-agent da browser vero: diversi siti pubblici (ministeri, UEFA) rifiutano
+# i programmi che non si presentano come un browser.
+UA_BROWSER = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+              "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
+
+
+def _prova_link(u):
+    """Una prova: HEAD e, se il sito non lo accetta, GET. Ritorna (esito, dettaglio).
+    esito: "viva" | "morta" | "muta" (nessuna risposta utile)."""
+    ultimo = "nessuna risposta"
+    for metodo in ("HEAD", "GET"):
+        try:
+            req = urllib.request.Request(u, method=metodo, headers={
+                "User-Agent": UA_BROWSER,
+                "Accept": "text/html,application/xhtml+xml,application/pdf,*/*;q=0.8",
+                "Accept-Language": "es-ES,es;q=0.9,it;q=0.8,en;q=0.7",
+            })
+            with urllib.request.urlopen(req, timeout=20) as r:
+                if r.status < 400:
+                    return "viva", str(r.status)
+                ultimo = str(r.status)
+        except urllib.error.HTTPError as e:
+            if e.code in (401, 403, 405, 429, 999):
+                return "viva", str(e.code)  # blocca i robot, ma la pagina esiste
+            ultimo = str(e.code)
+            if e.code in (404, 410) and metodo == "GET":
+                return "morta", ultimo
+        except Exception as e:
+            ultimo = type(e).__name__
+    return "muta", ultimo
+
+
+def _controlla_link(u):
+    """Due tentativi a distanza di qualche secondo: un 404 o un timeout al volo
+    non bastano (a ottobre 2026 il file ISPA ha dato 404 e un secondo dopo si
+    apriva). Solo se fallisce DUE volte lo segnaliamo."""
+    esito, det = _prova_link(u)
+    if esito == "viva":
+        return u, esito, det
+    time.sleep(4)
+    esito2, det2 = _prova_link(u)
+    if esito2 == "viva":
+        return u, esito2, det2
+    return u, ("morta" if "morta" in (esito, esito2) else "muta"), det2
+
+
 # --------------------------------------------------------- C. fonti vive
 def fonti_vive():
-    """Le fonti ufficiali dichiarate in src/lib/jsonld.ts devono rispondere.
-    Ad agosto 2026 la pagina OCSE era morta (404) e nessuno se n'era accorto."""
-    f = os.path.join(ROOT, "web", "src", "lib", "jsonld.ts")
-    if not os.path.isfile(f):
-        segna(NOTE, "fonti", "src/lib/jsonld.ts non trovato")
+    """Tutti i link esterni del sito (fonti ufficiali, giornali, documenti)
+    devono rispondere. Ad agosto 2026 la pagina OCSE era morta (404) e nessuno
+    se n'era accorto. Un link che fallisce due volte va in DA CURARE, non nei
+    gravi: il sito resta in piedi, va solo aggiornato l'indirizzo."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    link = _link_esterni()
+    if not link:
+        segna(NOTE, "fonti", "nessun link esterno trovato in web/src")
         return
-    urls = sorted(set(re.findall(r'url:\s*"(https?://[^"]+)"', open(f, encoding="utf-8").read())))
-    morte, dubbie = [], []
-    for u in urls:
-        esito = "dubbia"  # finche' non abbiamo una risposta chiara, non giudichiamo
-        for metodo in ("HEAD", "GET"):
-            try:
-                req = urllib.request.Request(u, method=metodo, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0) Chrome/126"})
-                with urllib.request.urlopen(req, timeout=20) as r:
-                    esito = "viva" if r.status < 400 else "dubbia"
-                    break
-            except urllib.error.HTTPError as e:
-                if e.code in (404, 410):
-                    esito = "morta"   # l'unica prova vera che la pagina non c'e' piu'
-                    # Ma solo se lo dice anche il GET: a ottobre 2026 il file ISPA ha
-                    # dato un 404 al volo e un secondo dopo si apriva (falso allarme).
-                    if metodo == "HEAD":
-                        time.sleep(2)
-                        continue
-                    break
-                if e.code in (403, 405, 429):
-                    esito = "viva"    # il sito blocca i robot, ma la pagina esiste
-                    break
-            except Exception:
-                continue  # connessione rifiutata o lenta: NON e' una prova di morte
-        if esito == "morta":
-            morte.append(u)
-        elif esito == "dubbia":
-            dubbie.append(u)
-    for u in morte:
-        segna(GRAVI, "fonte morta", u, "trovare il nuovo indirizzo ufficiale e correggerlo in jsonld.ts")
-    for u in dubbie:
-        # Alcuni siti (UEFA) rifiutano la connessione ai programmi: da un browser
-        # funzionano. Lo diciamo invece di inventare un "morta".
-        segna(NOTE, "fonte non verificabile da qui", u, "aprila dal browser: se si apre e' tutto a posto")
-    print(f"   fonti ufficiali controllate: {len(urls)} · morte: {len(morte)} · non verificabili: {len(dubbie)}")
+    urls = sorted(link)
+    print(f"   link esterni da controllare: {len(urls)} (può volerci qualche minuto)")
+    with ThreadPoolExecutor(max_workers=12) as ex:
+        risultati = list(ex.map(_controlla_link, urls))
+    morte = [(u, d) for u, e, d in risultati if e == "morta"]
+    mute = [(u, d) for u, e, d in risultati if e == "muta"]
+    for u, d in morte:
+        dove = ", ".join(sorted(link[u])[:3])
+        segna(CURARE, f"link morto ({d})", u, f"trovare il nuovo indirizzo ufficiale · in {dove}")
+    for u, d in mute:
+        dove = ", ".join(sorted(link[u])[:3])
+        # Alcuni siti rifiutano la connessione ai programmi ma dal browser si aprono:
+        # prima di cambiare il link, aprilo a mano.
+        segna(CURARE, f"link che non risponde ({d})", u, f"aprilo dal browser: se si apre è un falso allarme · in {dove}")
+    print(f"   link esterni controllati: {len(urls)} · morti: {len(morte)} · senza risposta: {len(mute)}")
 
 
 # --------------------------------------------------------- F. dati freschi

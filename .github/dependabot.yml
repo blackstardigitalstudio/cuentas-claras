@@ -7,9 +7,30 @@ updates:
       interval: "weekly"
     open-pull-requests-limit: 5
     labels: ["dependencies"]
+    # Una sola PR semanal con todos los cambios menores y parches.
+    # Las versiones mayores siguen llegando una a una (pueden romper algo).
+    groups:
+      web-minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+  # Dependencias npm de los vídeos (Remotion)
+  - package-ecosystem: "npm"
+    directory: "/video"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 3
+    labels: ["dependencies"]
+    groups:
+      video-minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
   # Acciones de GitHub usadas en los workflows
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
     labels: ["ci"]
+    groups:
+      actions-minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]

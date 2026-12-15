@@ -8,7 +8,7 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com"
 export const metadata: Metadata = {
   title: "PNRR: 194,4 miliardi all'Italia, dove sono finiti?",
   description:
-    "Quanti soldi riceve l'Italia con il PNRR? 194,4 miliardi di euro: 71,8 a fondo perduto e 122,6 in prestiti. A oggi ne è arrivato circa l'85%. Vanno spesi entro fine 2026. Cifre ufficiali di Italia Domani e del MEF.",
+    "Quanti soldi riceve l'Italia con il PNRR? 194,4 miliardi di euro: 71,8 a fondo perduto e 122,6 in prestiti. Prima dell'ultima rata ne era arrivato circa l'85%. Il 30 novembre 2026 Bruxelles ha detto sì, in via preliminare, agli ultimi 28,4 miliardi. Cifre ufficiali della Commissione europea.",
   keywords: [
     "PNRR quanti soldi",
     "PNRR miliardi Italia",
@@ -37,9 +37,9 @@ export const metadata: Metadata = {
 const faqLd = {
   "@context": "https://schema.org", "@type": "FAQPage",
   mainEntity: [
-    { q: "Quanti soldi riceve l'Italia con il PNRR?", a: "194,4 miliardi di euro: 71,8 a fondo perduto (regalati) e 122,6 in prestiti a basso costo. A oggi l'Italia ha ricevuto circa l'85% delle risorse. Fonte: Italia Domani / MEF." },
-    { q: "Questi soldi vanno restituiti?", a: "Una parte no (le sovvenzioni «a fondo perduto»); l'altra sì (i prestiti, ma a condizioni vantaggiose)." },
-    { q: "Entro quando vanno spesi i soldi del PNRR?", a: "Il fondo europeo si chiude a fine 2026: bisogna completare i progetti e presentare le ultime richieste di pagamento entro l'autunno 2026." },
+    { q: "Quanti soldi riceve l'Italia con il PNRR?", a: "194,4 miliardi di euro: 71,8 a fondo perduto (regalati) e 122,6 in prestiti a basso costo. Prima dell'ultima rata l'Italia aveva ricevuto circa l'85%. Il 30 novembre 2026 la Commissione europea ha detto sì, in via preliminare, agli ultimi 28,4 miliardi. Fonte: Commissione europea." },
+    { q: "Questi soldi vanno restituiti?", a: "Una parte no (le sovvenzioni «a fondo perduto»); l'altra sì (i prestiti, ma a condizioni vantaggiose). Dipende da quanto ogni Paese chiede come prestito." },
+    { q: "Entro quando andavano spesi i soldi del PNRR?", a: "Il fondo europeo si chiude a fine 2026. I traguardi andavano raggiunti entro il 31 agosto 2026 e le ultime richieste di pagamento andavano presentate entro fine settembre 2026. L'Europa fa gli ultimi pagamenti entro il 31 dicembre 2026." },
   ].map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 };
 const breadcrumbLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Cuentas Claras", item: `${SITE}/` }, { "@type": "ListItem", position: 2, name: "Italia", item: `${SITE}/italia/` }, { "@type": "ListItem", position: 3, name: "Fondi europei e PNRR", item: `${SITE}/fondi-europei-pnrr/` }] };

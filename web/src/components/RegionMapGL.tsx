@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { scaleLinear } from "d3-scale";
@@ -122,7 +122,11 @@ export default function RegionMapGL({
   const mapRef = useRef<maplibregl.Map | null>(null);
   const markersRef = useRef<maplibregl.Marker[]>([]);
   const onSelectRef = useRef(onSelect);
-  onSelectRef.current = onSelect;
+  // Il ref si aggiorna dopo il render (non durante): i listener della mappa
+  // chiamano sempre l'ultimo onSelect senza ricreare la mappa.
+  useLayoutEffect(() => {
+    onSelectRef.current = onSelect;
+  }, [onSelect]);
 
   // init once
   useEffect(() => {

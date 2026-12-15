@@ -14,9 +14,15 @@ const pct = Math.round((ranks.debtFree / ranks.debtCount) * 100);
 const esSlugs = new Set(Object.values(COUNTRIES.es.regions).filter((r) => !r.isSample).map((r) => r.slug));
 
 function CityName({ name }: { name: string }) {
-  const slug = slugify(name);
-  if (esSlugs.has(slug)) return <Link href={`/es/${slug}/`} className="font-medium hover:text-cyan">{name}</Link>;
   return <span className="font-medium">{name}</span>;
+}
+
+// Toda la fila es el enlace (un blanco grande para el dedo), si la ciudad tiene ficha.
+function Row({ name, children }: { name: string; children: React.ReactNode }) {
+  const slug = slugify(name);
+  const cls = "glass flex items-center gap-3 px-3 py-3";
+  if (esSlugs.has(slug)) return <Link href={`/es/${slug}/`} className={`${cls} hover:border-cyan hover:text-cyan transition`}>{children}</Link>;
+  return <div className={cls}>{children}</div>;
 }
 
 function Inner() {
@@ -37,7 +43,7 @@ function Inner() {
           as="h1"
           src="/photos/money.jpg"
           alt={it ? "Moneta da 2 euro" : "Moneda de 2 euros"}
-          kicker={it ? `🇪🇸 Spagna · dati ufficiali · ${ranks.year}` : `🇪🇸 España · datos oficiales · ${ranks.year}`}
+          kicker={it ? `🇪🇸 Spagna · dati ufficiali · ${ranks.debtYear}` : `🇪🇸 España · datos oficiales · ${ranks.debtYear}`}
           title={it ? "QUALI COMUNI HANNO PIÙ" : "¿QUÉ MUNICIPIOS TIENEN MÁS"}
           highlight={it ? "DEBITO?" : "DEUDA?"}
           stat={formatCompact(top[0].amount, locale)}
@@ -81,7 +87,7 @@ function Inner() {
         ].map((k) => (
           <div key={k.l} className="glass p-4 text-center">
             <p className="tabular text-lg md:text-2xl font-semibold" style={{ color: k.c }}>{k.v}</p>
-            <p className="text-[11px] text-muted mt-1">{k.l}</p>
+            <p className="text-xs text-muted mt-1">{k.l}</p>
           </div>
         ))}
       </div>
@@ -90,19 +96,21 @@ function Inner() {
         <h2 className="text-lg md:text-xl font-semibold mb-4">{it ? `I ${top.length} comuni più indebitati` : `Los ${top.length} municipios más endeudados`}</h2>
         <ol className="space-y-1.5">
           {top.map((d, i) => (
-            <li key={`${d.name}-${i}`} className="glass flex items-center gap-3 px-3 py-2.5">
-              <span className="tabular text-sm text-muted w-7 shrink-0 text-right">{i + 1}</span>
-              <span className="flex-1 min-w-0">
-                <span className="block truncate"><CityName name={d.name} /></span>
-                <span className="mt-1 block h-1.5 rounded-full bg-white/5 overflow-hidden">
-                  <span className="block h-full rounded-full bg-gradient-to-r from-amber to-magenta" style={{ width: `${Math.max(6, (d.amount / max) * 100)}%` }} />
+            <li key={`${d.name}-${i}`}>
+              <Row name={d.name}>
+                <span className="tabular text-sm text-muted w-7 shrink-0 text-right">{i + 1}</span>
+                <span className="flex-1 min-w-0">
+                  <span className="block truncate"><CityName name={d.name} /></span>
+                  <span className="mt-1 block h-1.5 rounded-full bg-white/5 overflow-hidden">
+                    <span className="block h-full rounded-full bg-gradient-to-r from-amber to-magenta" style={{ width: `${Math.max(6, (d.amount / max) * 100)}%` }} />
+                  </span>
                 </span>
-              </span>
-              <span className="tabular text-sm font-semibold text-[#fdba74] shrink-0">{formatEuro(d.amount)}</span>
+                <span className="tabular text-sm font-semibold text-[#fdba74] shrink-0">{formatEuro(d.amount)}</span>
+              </Row>
             </li>
           ))}
         </ol>
-        <p className="text-[11px] text-muted mt-3">
+        <p className="text-xs text-muted mt-3">
           {it ? "Fonte: " : "Fuente: "}
           <a href={ranks.debtSource.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">{ranks.debtSource.name}</a>
         </p>
@@ -111,23 +119,25 @@ function Inner() {
       {ranks.debtPerCapita && ranks.debtPerCapita.length > 0 && (
         <section className="mt-12">
           <h2 className="text-lg md:text-xl font-semibold mb-1">{it ? "Chi deve di più per abitante" : "Los que más deben por habitante"}</h2>
-          <p className="text-[11px] text-cyan/70 mb-4">{it ? `Il debito diviso tra i cittadini — più giusto per confrontare città grandi e piccole (comuni oltre ${nf(ranks.debtPerCapitaMinPop)} abitanti).` : `La deuda repartida entre los vecinos — más justo para comparar ciudades grandes y pequeñas (municipios de más de ${nf(ranks.debtPerCapitaMinPop)} habitantes).`}</p>
+          <p className="text-xs text-cyan/80 mb-4">{it ? `Il debito diviso tra i cittadini — più giusto per confrontare città grandi e piccole (comuni oltre ${nf(ranks.debtPerCapitaMinPop)} abitanti).` : `La deuda repartida entre los vecinos — más justo para comparar ciudades grandes y pequeñas (municipios de más de ${nf(ranks.debtPerCapitaMinPop)} habitantes).`}</p>
           <ol className="space-y-1.5">
             {ranks.debtPerCapita.slice(0, 20).map((d, i) => (
-              <li key={d.name} className="glass flex items-center gap-3 px-3 py-2.5">
-                <span className="tabular text-sm text-muted w-7 shrink-0 text-right">{i + 1}</span>
-                <span className="flex-1 min-w-0">
-                  <span className="block truncate font-medium"><CityName name={d.name} /></span>
-                  <span className="text-[10px] text-muted">{formatCompact(d.debt, locale)} · {nf(d.pop)} {it ? "ab." : "hab."}</span>
-                </span>
-                <span className="tabular text-right shrink-0">
-                  <span className="block text-sm font-semibold text-[#fdba74]">{formatEuro(d.perCapita)}</span>
-                  <span className="block text-[10px] text-muted">{it ? "per abitante" : "por habitante"}</span>
-                </span>
+              <li key={d.name}>
+                <Row name={d.name}>
+                  <span className="tabular text-sm text-muted w-7 shrink-0 text-right">{i + 1}</span>
+                  <span className="flex-1 min-w-0">
+                    <span className="block truncate font-medium"><CityName name={d.name} /></span>
+                    <span className="text-xs text-muted">{formatCompact(d.debt, locale)} · {nf(d.pop)} {it ? "ab." : "hab."}</span>
+                  </span>
+                  <span className="tabular text-right shrink-0">
+                    <span className="block text-sm font-semibold text-[#fdba74]">{formatEuro(d.perCapita)}</span>
+                    <span className="block text-xs text-muted">{it ? "per abitante" : "por habitante"}</span>
+                  </span>
+                </Row>
               </li>
             ))}
           </ol>
-          <p className="text-[11px] text-muted mt-3">{it ? "Debito: " : "Deuda: "}{ranks.debtSource.name}. {it ? "Popolazione: INE, censimento al 1/1/2025." : "Población: INE, padrón a 1/1/2025."}</p>
+          <p className="text-xs text-muted mt-3">{it ? "Debito: " : "Deuda: "}{ranks.debtSource.name}. {it ? "Popolazione: INE, censimento al 1/1/2025." : "Población: INE, padrón a 1/1/2025."}</p>
         </section>
       )}
 

@@ -17,7 +17,10 @@ export const metadata: Metadata = {
     "retribuciones alcaldes",
     "cuánto gana un alcalde",
   ],
-  alternates: { canonical: `${SITE}/sueldos-alcaldes/` },
+  alternates: {
+    canonical: `${SITE}/sueldos-alcaldes/`,
+    languages: { "es-ES": `${SITE}/sueldos-alcaldes/`, "it-IT": `${SITE}/stipendi-sindaci/` },
+  },
   openGraph: {
     title: `¿Cuánto cobra un alcalde en España? Sueldos ${ranks.year}`,
     description: `Ranking oficial de los alcaldes que más cobran. Media: ${formatEuro(ranks.salaryAvg)}/año.`,

@@ -193,8 +193,20 @@ cambiato il formato.
 Il **partito NON si salva**, per scelta: è un dato ufficiale ma sposterebbe il sito sul
 terreno politico, e le ricerche sono sul nome della persona, non sul partito.
 
-**Manca l'Italia:** non abbiamo una fonte per i nomi dei sindaci italiani. È il prossimo
-buco da chiudere su questo fronte.
+**Italia (dal 14/12/2026).** Fonte: Ministero dell'Interno, Anagrafe degli amministratori
+locali (art. 76 TUEL), open data «Amministratori locali in carica»
+(https://dait.interno.gov.it/elezioni/open-data/amministratori-locali-in-carica, file
+`ammcom.csv`). Script: `data/etl-sindaci-it.mjs` → scrive `src/data/sindaci-it.json`.
+Aggiornamento: `cd web && npm run etl:sindaci-it`. Il match è sul nome del comune
+normalizzato + sigla di provincia (la sigla viene dall'elenco comuni ISTAT), **non** sul
+codice. Se aggancia meno del 90% delle città italiane reali, lo script fallisce apposta e
+stampa quelle mancanti. Al primo giro: 190/198 (le 8 mancanti sono commissariate o assenti
+dal file del Viminale: niente nome, niente invenzioni).
+**Si salvano solo nome, cognome e sesso** (il sesso serve per scrivere «la sindaca»).
+Niente partito, lista, data di nascita, professione: stessa scelta della Spagna.
+Sulla scheda il nome compare accanto allo stipendio con «aggiornato al <data>» e la fonte,
+nella description e nelle FAQ. Il title non cambia formula: dove dice già «sindaco» diventa
+«sindaca» se a guidare il comune è una donna (es. Genova, Silvia Salis).
 
 ## 4. Immagini
 - CSP `img-src 'self' data: blob:` → le immagini devono essere **self-hosted** in

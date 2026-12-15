@@ -106,7 +106,7 @@ function Inner() {
 
       <Section code="es" rows={PRO_ES} />
       <p className="text-[11px] text-muted mt-3">{t("Fuente: ", "Fonte: ")}
-        <a href="https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736177025" target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">{t("INE (Encuesta de Estructura Salarial) y tablas oficiales", "INE (Indagine sulle retribuzioni) e tabelle ufficiali")}</a>.
+        <a href="https://www.ine.es/dyngs/INEbase/operacion.htm?c=Estadistica_C&cid=1254736177025&menu=ultiDatos&idp=1254735976596" target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">{t("INE (Encuesta de Estructura Salarial) y tablas oficiales", "INE (Indagine sulle retribuzioni) e tabelle ufficiali")}</a>.
       </p>
 
       <Section code="it" rows={PRO_IT} />
@@ -143,10 +143,10 @@ function Inner() {
       </section>
 
       <nav className="mt-10 flex flex-wrap gap-3">
-        <Link href="/sueldos-politicos/" className="px-5 py-2.5 rounded-full font-medium text-[#05070f] bg-gradient-to-r from-cyan to-violet hover:brightness-110 transition inline-block">
+        <Link href={it ? "/stipendi-politici/" : "/sueldos-politicos/"} className="px-5 py-2.5 rounded-full font-medium text-[#05070f] bg-gradient-to-r from-cyan to-violet hover:brightness-110 transition inline-block">
           {t("¿Cuánto cobra un político? →", "Quanto guadagna un politico? →")}
         </Link>
-        <Link href="/sueldos-alcaldes/" className="px-5 py-2.5 rounded-full font-medium border border-[var(--panel-border)] hover:border-cyan transition inline-block">
+        <Link href={it ? "/stipendi-sindaci/" : "/sueldos-alcaldes/"} className="px-5 py-2.5 rounded-full font-medium border border-[var(--panel-border)] hover:border-cyan transition inline-block">
           {t("Los sueldos de los alcaldes", "Gli stipendi dei sindaci")}
         </Link>
       </nav>

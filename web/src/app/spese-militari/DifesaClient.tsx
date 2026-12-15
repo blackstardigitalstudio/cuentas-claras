@@ -10,8 +10,9 @@ import ShareFact from "@/components/ShareFact";
 import ScoopSection from "@/components/ScoopSection";
 import { FONTI } from "@/lib/jsonld";
 import {
-  ANNI, IT_SERIE, ES_SERIE, PIL, MILITARI, ABITANTI, VOCI, PIANO_ES, PIANO_ES_TOTALE, SIPRI, OBIETTIVO,
-  FAQ_IT, FAQ_ES, STIPENDI_IT, STIPENDI_ES, ultimo, penultimo, aTesta, type Voci,
+  ANNI, STIME, IT_SERIE, ES_SERIE, PIL, MILITARI, VOCI, PIANO_ES, PIANO_ES_TOTALE, SIPRI, OBIETTIVO,
+  FAQ_IT, FAQ_ES, STIPENDI_IT, STIPENDI_ES, IT_TOT, ES_TOT, IT_TESTA, ES_TESTA, IT_SALTO, ES_SALTO, IT_VOLTE, ES_VOLTE,
+  anno, mldIt, numEs, numIt, type Voci,
 } from "./dati";
 
 // Spesa militare (difesa, armi, soldati) di Italia e Spagna. Cifre NATO, SIPRI e
@@ -21,11 +22,18 @@ const mld = (milioni: number, it: boolean) =>
   it ? `${(milioni / 1000).toLocaleString("it", { maximumFractionDigits: 1 })} miliardi €` : `${milioni.toLocaleString("es", { maximumFractionDigits: 0 })} M€`;
 const eur = (n: number, it: boolean) => `${n.toLocaleString(it ? "it" : "es")} €`;
 
-const IT_TOT = ultimo(IT_SERIE);
-const ES_TOT = ultimo(ES_SERIE);
-const IT_SALTO = IT_TOT - penultimo(IT_SERIE);
-const ES_SALTO = ES_TOT - penultimo(ES_SERIE);
 const MAX = Math.max(...IT_SERIE, ...ES_SERIE);
+
+// Italia: quale voce è cresciuta di più dal 2024 al 2025 (calcolato dalle tabelle NATO 8a/8b).
+const CRESCITA_IT = (["persone", "armi", "altro", "infra"] as const)
+  .map((k) => ({ k, da: (anno(2024, IT_SERIE) * VOCI.it[2024][k]) / 100, a: (anno(2025, IT_SERIE) * VOCI.it[2025][k]) / 100 }))
+  .sort((x, y) => y.a - y.da - (x.a - x.da));
+const NOME_VOCE = {
+  persone: { es: "personas (sueldos y pensiones)", it: "persone (stipendi e pensioni)" },
+  armi: { es: "armas y equipo", it: "armi e mezzi" },
+  altro: { es: "funcionamiento y lo no desglosado", it: "funzionamento e non dettagliato" },
+  infra: { es: "cuarteles y bases", it: "caserme e basi" },
+};
 
 function Fonte({ f, label }: { f: { url: string }; label: string }) {
   return <a href={f.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">{label}</a>;
@@ -45,8 +53,8 @@ function Inner() {
   ];
 
   const paesi = [
-    { cls: "country-es", flag: "🇪🇸", name: t("España", "Spagna"), tot: ES_TOT, pil: PIL.es[2025], testa: aTesta(ES_TOT, ABITANTI.es), mil: MILITARI.es, accent: "#fbbf24" },
-    { cls: "country-it", flag: "🇮🇹", name: "Italia", tot: IT_TOT, pil: PIL.it[2025], testa: aTesta(IT_TOT, ABITANTI.it), mil: MILITARI.it, accent: "#f43f5e" },
+    { cls: "country-es", flag: "🇪🇸", name: t("España", "Spagna"), tot: ES_TOT, pil: PIL.es[2026], testa: ES_TESTA, mil: MILITARI.es[2026], accent: "#fbbf24" },
+    { cls: "country-it", flag: "🇮🇹", name: "Italia", tot: IT_TOT, pil: PIL.it[2026], testa: IT_TESTA, mil: MILITARI.it[2026], accent: "#f43f5e" },
   ];
 
   const faq = it ? FAQ_IT : FAQ_ES;
@@ -64,7 +72,7 @@ function Inner() {
           title={t("EL GASTO MILITAR:", "LE SPESE MILITARI:")}
           highlight={t("¿ADÓNDE VA EL DINERO?", "DOVE FINISCONO I SOLDI?")}
           stat={it ? mld(IT_TOT, true) : mld(ES_TOT, false)}
-          statLabel={t("en defensa en 2025", "per la difesa nel 2025")}
+          statLabel={t("en defensa en 2026 (estimación OTAN)", "per la difesa nel 2026 (stima NATO)")}
           accent="#f43f5e"
           accent2="#fbbf24"
         />
@@ -88,6 +96,10 @@ function Inner() {
             "Luego están las armas, el combustible, el mantenimiento y las misiones en el extranjero. La OTAN lo suma todo con la misma regla para todos los países. Por eso sus cifras son más altas que el presupuesto del Ministerio de Defensa.",
             "Poi ci sono le armi, il carburante, la manutenzione e le missioni all'estero. La NATO somma tutto con la stessa regola per tutti i Paesi. Per questo i suoi numeri sono più alti del bilancio del Ministero della Difesa.",
           )}</p>
+          <p>{t(
+            "La OTAN llama a esta cifra «gasto en defensa básica» (core defence). Es la que cuenta para la meta del 3,5% del PIB.",
+            "La NATO chiama questa cifra «spesa per la difesa di base» (core defence). È quella che conta per l'obiettivo del 3,5% del PIL.",
+          )}</p>
         </SimpleExplainer>
       </div>
 
@@ -96,21 +108,21 @@ function Inner() {
         {paesi.map((c) => (
           <div key={c.name} className={`${c.cls} glass p-5 relative overflow-hidden`}>
             <span className="absolute inset-x-0 top-0 h-px" style={{ background: `linear-gradient(90deg,transparent,${c.accent},transparent)` }} />
-            <p className="text-sm font-semibold">{c.flag} {c.name} <span className="text-muted font-normal">· 2025</span></p>
+            <p className="text-sm font-semibold">{c.flag} {c.name} <span className="text-muted font-normal">· 2026</span></p>
             <p className="tabular text-2xl font-bold mt-2" style={{ color: c.accent }}>{mld(c.tot, it)}</p>
-            <p className="text-[11px] text-muted">{t("de gasto en defensa (estimación OTAN)", "di spesa per la difesa (stima NATO)")}</p>
+            <p className="text-xs text-muted">{t("de gasto en defensa (estimación OTAN)", "di spesa per la difesa (stima NATO)")}</p>
             <div className="mt-3 grid grid-cols-3 gap-2 text-center">
               <div className="rounded-xl bg-white/5 py-2">
                 <p className="tabular font-semibold" style={{ color: c.accent }}>{c.pil}</p>
-                <p className="text-[10px] text-muted">{t("del PIB", "del PIL")}</p>
+                <p className="text-xs text-muted">{t("del PIB", "del PIL")}</p>
               </div>
               <div className="rounded-xl bg-white/5 py-2">
                 <p className="tabular font-semibold" style={{ color: c.accent }}>~{eur(c.testa, it)}</p>
-                <p className="text-[10px] text-muted">{t("por habitante", "a testa")}</p>
+                <p className="text-xs text-muted">{t("por habitante", "a testa")}</p>
               </div>
               <div className="rounded-xl bg-white/5 py-2">
                 <p className="tabular font-semibold" style={{ color: c.accent }}>{Math.round(c.mil * 1000).toLocaleString(it ? "it" : "es")}</p>
-                <p className="text-[10px] text-muted">{t("militares", "militari")}</p>
+                <p className="text-xs text-muted">{t("militares", "militari")}</p>
               </div>
             </div>
           </div>
@@ -121,16 +133,16 @@ function Inner() {
       <div className="glass p-4 mt-3 border border-rose-400/25">
         <p className="text-sm">
           {t(
-            `En un solo año, de 2024 a 2025, España sumó ${mld(ES_SALTO, false)} más en defensa. Italia, ${mld(IT_SALTO, false)} más. Nunca habían subido tanto de golpe.`,
-            `In un anno solo, dal 2024 al 2025, l'Italia ha messo ${mld(IT_SALTO, true)} in più nella difesa. La Spagna ${mld(ES_SALTO, true)} in più. Non erano mai saliti così tanto di colpo.`,
+            `En un solo año, de 2024 a 2025, España sumó ${mld(ES_SALTO, false)} más en defensa (estimación OTAN). Italia, ${mld(IT_SALTO, false)} más. Nunca habían subido tanto de golpe.`,
+            `In un anno solo, dal 2024 al 2025, l'Italia ha messo ${mld(IT_SALTO, true)} in più nella difesa (stima NATO). La Spagna ${mld(ES_SALTO, true)} in più. Non erano mai saliti così tanto di colpo.`,
           )}
         </p>
         <ShareFact
           className="mt-2"
           lang={it ? "it" : "es"}
           text={t(
-            `🪖 España gastó ${ES_TOT.toLocaleString("es")} M€ en defensa en 2025: ${ES_SALTO.toLocaleString("es")} M€ más que el año anterior. En 2014 eran ${ES_SERIE[0].toLocaleString("es")} M€. 👀 Datos OTAN`,
-            `🪖 L'Italia ha speso 45,3 miliardi € per la difesa nel 2025: 12,6 miliardi in più dell'anno prima. Nel 2014 erano 18,4. 👀 Dati NATO`,
+            `🪖 España gastó ${numEs(anno(2025, ES_SERIE))} M€ en defensa en 2025 (estimación OTAN): ${numEs(ES_SALTO)} M€ más que el año anterior. En 2014 eran ${numEs(ES_SERIE[0])} M€. 👀 Datos OTAN`,
+            `🪖 L'Italia ha speso ${mldIt(anno(2025, IT_SERIE))} miliardi € per la difesa nel 2025 (stima NATO): ${mldIt(IT_SALTO)} miliardi in più dell'anno prima. Nel 2014 erano ${mldIt(IT_SERIE[0])}. 👀 Dati NATO`,
           )}
         />
       </div>
@@ -138,47 +150,47 @@ function Inner() {
       {/* Anno per anno: la gente cerca "ultimi 10 anni" / "por años" */}
       <section className="mt-10">
         <h2 className="text-lg md:text-xl font-semibold">📈 {t("Año a año, desde 2014", "Anno per anno, dal 2014")}</h2>
-        <p className="text-[11px] text-cyan/70 mb-4">
+        <p className="text-xs text-cyan/70 mb-4">
           {t(
             `Millones de euros de cada año. En 2014 España gastaba el ${PIL.es[2014]} del PIB e Italia el ${PIL.it[2014]}. Hoy, las dos rondan el 2%.`,
             `Miliardi di euro di ogni anno. Nel 2014 l'Italia spendeva l'${PIL.it[2014]} del PIL e la Spagna lo ${PIL.es[2014]}. Oggi tutte e due sono intorno al 2%.`,
           )}
         </p>
-        <div className="flex gap-4 text-[11px] text-muted mb-2">
+        <div className="flex gap-4 text-xs text-muted mb-2">
           <span className="flex items-center gap-1.5"><span className="inline-block h-2 w-4 rounded-full bg-[#f43f5e]" /> Italia</span>
           <span className="flex items-center gap-1.5"><span className="inline-block h-2 w-4 rounded-full bg-[#fbbf24]" /> {t("España", "Spagna")}</span>
         </div>
         <ol className="space-y-1.5">
-          {ANNI.map((anno, i) => (
-            <li key={anno} className="glass flex items-center gap-3 px-3 py-2">
-              <span className="tabular text-sm text-muted w-10 shrink-0">{anno}</span>
+          {ANNI.map((a, i) => (
+            <li key={a} className="glass flex items-center gap-3 px-3 py-2">
+              <span className="tabular text-sm text-muted w-12 shrink-0">{a}{STIME.includes(a) ? "*" : ""}</span>
               <span className="flex-1 min-w-0 space-y-1">
                 <span className="flex items-center gap-2">
                   <span className="block h-2 rounded-full bg-[#f43f5e]" style={{ width: `${(IT_SERIE[i] / MAX) * 100}%` }} />
-                  <span className="tabular text-[11px] text-muted shrink-0">{mld(IT_SERIE[i], it)}</span>
+                  <span className="tabular text-xs text-muted shrink-0">{mld(IT_SERIE[i], it)}</span>
                 </span>
                 <span className="flex items-center gap-2">
                   <span className="block h-2 rounded-full bg-[#fbbf24]" style={{ width: `${(ES_SERIE[i] / MAX) * 100}%` }} />
-                  <span className="tabular text-[11px] text-muted shrink-0">{mld(ES_SERIE[i], it)}</span>
+                  <span className="tabular text-xs text-muted shrink-0">{mld(ES_SERIE[i], it)}</span>
                 </span>
               </span>
             </li>
           ))}
         </ol>
-        <p className="text-[11px] text-muted mt-3">
-          {t("Fuente: ", "Fonte: ")}<Fonte f={FONTI.nato} label={t("OTAN, Defence Expenditure of NATO Countries (2014-2025)", "NATO, Defence Expenditure of NATO Countries (2014-2025)")} />
-          {t(". Precios de cada año. 2024 y 2025 son estimaciones de la OTAN.", ". Prezzi di ogni anno. 2024 e 2025 sono stime della NATO.")}
+        <p className="text-xs text-muted mt-3">
+          {t("Fuente: ", "Fonte: ")}<Fonte f={FONTI.nato} label={t("OTAN, Defence Investment of NATO Countries (2014-2026)", "NATO, Defence Investment of NATO Countries (2014-2026)")} />
+          {t(". Precios de cada año. * 2025 y 2026 son estimaciones de la OTAN.", ". Prezzi di ogni anno. * 2025 e 2026 sono stime della NATO.")}
         </p>
       </section>
 
       {/* Dove vanno i soldi */}
       <section className="mt-10">
         <h2 className="text-lg md:text-xl font-semibold">🧾 {t("¿En qué se gasta?", "Per cosa si spende?")}</h2>
-        <p className="text-[11px] text-cyan/70 mb-4">{t("Reparto del gasto de 2025, según la OTAN.", "Come si divide la spesa del 2025, secondo la NATO.")}</p>
+        <p className="text-xs text-cyan/70 mb-4">{t("Reparto del gasto de 2026 (estimación OTAN).", "Come si divide la spesa del 2026 (stima NATO).")}</p>
         <div className="country-flip gap-4 sm:grid sm:grid-cols-2">
           {[
-            { cls: "country-es", flag: "🇪🇸", name: t("España", "Spagna"), rows: voci(VOCI.es[2025], ES_TOT) },
-            { cls: "country-it", flag: "🇮🇹", name: "Italia", rows: voci(VOCI.it[2025], IT_TOT) },
+            { cls: "country-es", flag: "🇪🇸", name: t("España", "Spagna"), rows: voci(VOCI.es[2026], ES_TOT) },
+            { cls: "country-it", flag: "🇮🇹", name: "Italia", rows: voci(VOCI.it[2026], IT_TOT) },
           ].map((p) => (
             <div key={p.name} className={`${p.cls} glass p-4`}>
               <p className="text-sm font-semibold mb-3">{p.flag} {p.name}</p>
@@ -192,7 +204,7 @@ function Inner() {
                     <span className="mt-1 block h-1.5 rounded-full bg-white/5 overflow-hidden">
                       <span className="block h-full rounded-full" style={{ width: `${r.p}%`, background: r.c }} />
                     </span>
-                    <span className="text-[11px] text-muted">{r.sub} · {r.p.toLocaleString(it ? "it" : "es")}%</span>
+                    <span className="text-xs text-muted">{r.sub} · {r.p.toLocaleString(it ? "it" : "es")}%</span>
                   </li>
                 ))}
               </ul>
@@ -223,8 +235,8 @@ function Inner() {
           <div className="country-it text-sm text-muted space-y-2">
             <p className="font-semibold text-fg">🇮🇹 Italia</p>
             <p>{t(
-              `De 2024 a 2025 la partida «funcionamiento y lo no desglosado» pasó de ${mld(Math.round((IT_SERIE[10] * VOCI.it[2024].altro) / 100), false)} a ${mld(Math.round((IT_TOT * VOCI.it[2025].altro) / 100), false)}. Es el cajón más grande del aumento, y la OTAN no explica qué hay dentro.`,
-              `Dal 2024 al 2025 il cassetto «funzionamento e non dettagliato» è passato da ${mld(Math.round((IT_SERIE[10] * VOCI.it[2024].altro) / 100), true)} a ${mld(Math.round((IT_TOT * VOCI.it[2025].altro) / 100), true)}. È il pezzo più grosso dell'aumento, e la NATO non dice cosa c'è dentro.`,
+              `De 2024 a 2025 Italia sumó ${mld(IT_SALTO, false)}. La partida que más creció es «${NOME_VOCE[CRESCITA_IT[0].k].es}»: de ${mld(Math.round(CRESCITA_IT[0].da), false)} a ${mld(Math.round(CRESCITA_IT[0].a), false)}. Después viene «${NOME_VOCE[CRESCITA_IT[1].k].es}»: de ${mld(Math.round(CRESCITA_IT[1].da), false)} a ${mld(Math.round(CRESCITA_IT[1].a), false)}. Las cifras de 2025 son estimaciones de la OTAN.`,
+              `Dal 2024 al 2025 l'Italia ha messo ${mld(IT_SALTO, true)} in più. La voce cresciuta di più è «${NOME_VOCE[CRESCITA_IT[0].k].it}»: da ${mld(Math.round(CRESCITA_IT[0].da), true)} a ${mld(Math.round(CRESCITA_IT[0].a), true)}. Poi viene «${NOME_VOCE[CRESCITA_IT[1].k].it}»: da ${mld(Math.round(CRESCITA_IT[1].da), true)} a ${mld(Math.round(CRESCITA_IT[1].a), true)}. Le cifre del 2025 sono stime NATO.`,
             )}</p>
             <p>{t(
               "El Gobierno anunció que contaría como defensa gastos que antes no lo eran. Y el SIPRI cuenta que Italia intentó meter en la cuenta hasta el puente sobre el estrecho de Mesina.",
@@ -232,7 +244,7 @@ function Inner() {
             )}</p>
           </div>
         </div>
-        <p className="text-[11px] text-muted mt-3">
+        <p className="text-xs text-muted mt-3">
           {t("Fuentes: ", "Fonti: ")}<Fonte f={FONTI.nato} label={t("OTAN (tablas 8a y 8b)", "NATO (tabelle 8a e 8b)")} />, <Fonte f={FONTI.sipri} label="SIPRI 2025" />, <Fonte f={FONTI.moncloaDefensa} label={t("La Moncloa, Plan de Seguridad y Defensa", "La Moncloa, Piano per la sicurezza e la difesa")} />, <a href="https://www.ilpost.it/2025/04/17/italia-spesa-militare-2-per-cento-pil/" target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">Il Post</a>.
           {t(" El cuadro del plan no suma 100%: incluye un ajuste negativo del 5% sobre programas anteriores.", " Le voci del piano non fanno 100%: c'è un taglio del 5% su programmi già avviati.")}
         </p>
@@ -257,34 +269,34 @@ function Inner() {
             <p className="text-sm text-muted">{t("Con el 5%:", "Con il 5%:")} <span className="tabular font-semibold text-fg">~{mld(OBIETTIVO.it.tot, it)}</span></p>
           </div>
         </div>
-        <p className="text-[11px] text-muted mt-3">{t(
-          "Cálculo nuestro: el PIB de 2025 que se deduce de los datos OTAN, por el porcentaje. Sirve para hacerse una idea, no es una cifra oficial.",
-          "Calcolo nostro: il PIL 2025 che si ricava dai dati NATO, per la percentuale. Serve a farsi un'idea, non è una cifra ufficiale.",
+        <p className="text-xs text-muted mt-3">{t(
+          "Cálculo nuestro: el PIB de 2026 que se deduce de las estimaciones OTAN, por el porcentaje. Sirve para hacerse una idea, no es una cifra oficial.",
+          "Calcolo nostro: il PIL 2026 che si ricava dalle stime NATO, per la percentuale. Serve a farsi un'idea, non è una cifra ufficiale.",
         )}</p>
       </section>
 
       {/* Quanto guadagna un militare: la gente lo cerca tantissimo */}
       <section className="mt-10">
         <h2 className="text-lg md:text-xl font-semibold">💶 {t("¿Cuánto cobra un militar?", "Quanto guadagna un militare?")}</h2>
-        <p className="text-[11px] text-cyan/70 mb-4">{t(
+        <p className="text-xs text-cyan/70 mb-4">{t(
           "La parte fija, antes de impuestos, igual para todos los del mismo empleo. Luego cada uno suma trienios, destino, misiones y guardias.",
           "La parte fissa, prima delle tasse, uguale per tutti quelli dello stesso grado. Poi ognuno aggiunge anzianità, indennità, missioni e straordinari.",
         )}</p>
         <div className="country-flip gap-4 sm:grid sm:grid-cols-2">
           <div className="country-es glass p-4">
-            <p className="text-sm font-semibold mb-3">🇪🇸 {t("España", "Spagna")} <span className="text-muted font-normal">· 2025</span></p>
+            <p className="text-sm font-semibold mb-3">🇪🇸 {t("España", "Spagna")} <span className="text-muted font-normal">· 2026</span></p>
             <ul className="space-y-2">
               {STIPENDI_ES.map((r) => (
                 <li key={r.grado} className="flex items-baseline justify-between gap-2">
                   <span className="text-sm">{it ? r.gradoIt : r.grado}</span>
                   <span className="text-right shrink-0">
                     <span className="tabular text-sm font-semibold text-amber-300">{eur(r.mese, it)}</span>
-                    <span className="text-[11px] text-muted"> {t("/mes", "/mese")}</span>
+                    <span className="text-xs text-muted"> {t("/mes", "/mese")}</span>
                   </span>
                 </li>
               ))}
             </ul>
-            <p className="text-[11px] text-muted mt-3">{t(
+            <p className="text-xs text-muted mt-3">{t(
               `Brutos al mes. Con las dos pagas extra, un soldado llega a unos ${eur(Math.round(STIPENDI_ES[0].anno / 100) * 100, false)} al año.`,
               `Lordi al mese. Con le due mensilità extra, un soldato arriva a circa ${eur(Math.round(STIPENDI_ES[0].anno / 100) * 100, true)} l'anno.`,
             )}</p>
@@ -297,22 +309,22 @@ function Inner() {
                   <span className="text-sm">{it ? r.grado : r.gradoEs}</span>
                   <span className="text-right shrink-0">
                     <span className="tabular text-sm font-semibold text-rose-300">{eur(r.mese, it)}</span>
-                    <span className="text-[11px] text-muted"> {t("/mes", "/mese")}</span>
+                    <span className="text-xs text-muted"> {t("/mes", "/mese")}</span>
                   </span>
                 </li>
               ))}
             </ul>
-            <p className="text-[11px] text-muted mt-3">{t(
+            <p className="text-xs text-muted mt-3">{t(
               `Brutos al mes, más la paga extra de Navidad («tredicesima»). Un graduado suma unos ${eur(Math.round(STIPENDI_IT[0].anno / 100) * 100, false)} al año sin contarla.`,
               `Lordi al mese, più la tredicesima. Un graduato fa circa ${eur(Math.round(STIPENDI_IT[0].anno / 100) * 100, true)} l'anno senza contarla.`,
             )}</p>
           </div>
         </div>
-        <p className="text-[11px] text-muted mt-3">
-          {t("Fuentes: ", "Fonti: ")}<Fonte f={FONTI.difesaStipendi} label={t("Ministerio de Defensa italiano, tablas del DPR 52/2025", "Ministero della Difesa, tabelle del DPR 52/2025")} />, <Fonte f={FONTI.sepg2025} label={t("Hacienda, retribuciones 2025", "Hacienda (Spagna), stipendi pubblici 2025")} />, <Fonte f={FONTI.rd248} label={t("BOE, Real Decreto 248/2025", "BOE, Real Decreto 248/2025")} />.
+        <p className="text-xs text-muted mt-3">
+          {t("Fuentes: ", "Fonti: ")}<Fonte f={FONTI.difesaStipendi} label={t("Ministerio de Defensa italiano, tablas del DPR 52/2025", "Ministero della Difesa, tabelle del DPR 52/2025")} />, <Fonte f={FONTI.sepg2026} label={t("Hacienda, retribuciones 2026", "Hacienda (Spagna), stipendi pubblici 2026")} />, <Fonte f={FONTI.rd248} label={t("BOE, Real Decreto 248/2025", "BOE, Real Decreto 248/2025")} />.
           {t(
-            " Cálculo nuestro con esas tablas. Los soldados recién entrados en Italia (voluntarios en el primer contrato) cobran según otra tabla y no salen aquí.",
-            " Calcolo nostro su quelle tabelle. In Spagna è la somma di stipendio del gruppo, quota per il grado e parte fissa del complemento specifico. I volontari appena arruolati in Italia hanno un'altra tabella e qui non ci sono.",
+            " Cálculo nuestro con esas tablas. En España es la suma del sueldo del grupo, el complemento de empleo y la parte fija del complemento específico. Esa parte fija la subimos un 1,5% en 2026 por analogía: Hacienda no publica la tabla de 2026 para los militares. El soldado está en el grupo C2 porque su contrato es temporal; con una relación permanente pasaría al C1, como el cabo mayor. Los soldados recién entrados en Italia (voluntarios en el primer contrato) cobran según otra tabla y no salen aquí.",
+            " Calcolo nostro su quelle tabelle. In Spagna è la somma di stipendio del gruppo, quota per il grado e parte fissa del complemento specifico. Quella parte fissa l'abbiamo alzata dell'1,5% nel 2026 per analogia: Hacienda non pubblica la tabella 2026 per i militari. Il soldato spagnolo è nel gruppo C2 perché ha un contratto a tempo; da permanente passerebbe al C1, come il cabo mayor. I volontari appena arruolati in Italia hanno un'altra tabella e qui non ci sono.",
           )}
         </p>
       </section>
@@ -329,17 +341,17 @@ function Inner() {
             {`¿Y Marruecos? Según el SIPRI gastó ${SIPRI.maroccoMld.toLocaleString("es")} mil millones de dólares en 2025. España, ${SIPRI.esMld.toLocaleString("es")} mil millones: unas seis veces más.`}
           </p>
         )}
-        <p className="text-[11px] text-muted mt-2">{t("Fuente: ", "Fonte: ")}<Fonte f={FONTI.sipri} label="SIPRI, Trends in World Military Expenditure 2025" />{t(". El SIPRI cuenta con un método propio: sus cifras no coinciden del todo con las de la OTAN.", ". Il SIPRI usa un metodo suo: i suoi numeri non coincidono del tutto con quelli NATO.")}</p>
+        <p className="text-xs text-muted mt-2">{t("Fuente: ", "Fonte: ")}<Fonte f={FONTI.sipri} label="SIPRI, Trends in World Military Expenditure 2025" />{t(". El SIPRI cuenta con un método propio: sus cifras no coinciden del todo con las de la OTAN.", ". Il SIPRI usa un metodo suo: i suoi numeri non coincidono del tutto con quelli NATO.")}</p>
       </section>
 
       <ShareBar className="mt-8" lang={it ? "it" : "es"} text={t(
-        `🪖 España gastó ${ES_TOT.toLocaleString("es")} M€ en defensa en 2025, el triple que en 2014. Y solo uno de cada cinco euros del nuevo plan va a armas. 👀 Datos oficiales`,
-        "🪖 L'Italia ha speso 45,3 miliardi per la difesa nel 2025: due volte e mezzo il 2014. E 12,6 miliardi in più in un anno solo. 👀 Dati ufficiali",
+        `🪖 España gastará ${numEs(ES_TOT)} M€ en defensa en 2026 (estimación OTAN): ${numEs(ES_VOLTE, 1)} veces lo de 2014. Y solo uno de cada cinco euros del nuevo plan va a armas. 👀 Datos oficiales`,
+        `🪖 L'Italia spenderà ${mldIt(IT_TOT)} miliardi per la difesa nel 2026 (stima NATO): ${numIt(IT_VOLTE, 1)} volte il 2014. Solo tra il 2024 e il 2025, ${mldIt(IT_SALTO)} miliardi in più. 👀 Dati ufficiali`,
       )} />
 
       {/* Le notizie su guerra e armi (titoli dei giornali, aggiornati ogni 2 ore) */}
       <ScoopSection theme="defense" max={4} badge={t("Noticia", "Notizia")} />
-      <p className="text-[11px] text-muted mt-2">{t(
+      <p className="text-xs text-muted mt-2">{t(
         "Titulares de los medios, con el enlace a la fuente. Se actualizan solos varias veces al día.",
         "Titoli dei giornali, con il link alla fonte. Si aggiornano da soli più volte al giorno.",
       )}</p>

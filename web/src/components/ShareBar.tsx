@@ -1,29 +1,36 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
+
+// Idioma de <html lang> y URL de la página, leídos con useSyncExternalStore:
+// en el servidor (y al hidratar) valen "es" y la home, así SSR y primer render
+// coinciden (sin hydration mismatch); justo después apuntan a la página concreta.
+const subscribeLang = (cb: () => void) => {
+  const obs = new MutationObserver(cb);
+  obs.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  return () => obs.disconnect();
+};
+const readLang = (): "es" | "it" => (document.documentElement.lang === "it" ? "it" : "es");
+const serverLang = (): "es" | "it" => "es";
+const noSubscribe = () => () => {};
+const readUrl = () => window.location.href.split("?")[0];
+const HOME = "https://www.cuentas-clara.com/";
+const serverUrl = () => HOME;
 
 // Barra de compartir: convierte a cada usuario en publicidad gratis. Mensaje
 // pre-rellenado con el dato concreto + enlace. "Compartir" nativo (Web Share)
 // abre en móvil todas las apps, Instagram incluida. Independiente del contexto:
 // lee el idioma de <html lang> (o del prop), así funciona en cualquier página.
 export default function ShareBar({ text, url, lang: langProp, className = "" }: { text: string; url?: string; lang?: "es" | "it"; className?: string }) {
-  const [lang, setLang] = useState<"es" | "it">(langProp || "es");
-  useEffect(() => {
-    if (langProp) return;
-    if (typeof document !== "undefined") setLang(document.documentElement.lang === "it" ? "it" : "es");
-  }, [langProp]);
+  const htmlLang = useSyncExternalStore(subscribeLang, readLang, serverLang);
+  const lang = langProp || htmlLang;
   const it = lang === "it";
   const [copied, setCopied] = useState(false);
   const [canNative, setCanNative] = useState(true);
 
-  // URL de la página: se resuelve tras el montaje (window solo existe en cliente).
-  // Así SSR y primer render de cliente coinciden (sin hydration mismatch) y, una
-  // vez montado, el enlace apunta a la página concreta y no a la home.
-  const [shareUrl, setShareUrl] = useState(url || "https://www.cuentas-clara.com/");
-  useEffect(() => {
-    if (url) return;
-    if (typeof window !== "undefined") setShareUrl(window.location.href.split("?")[0]);
-  }, [url]);
+  // URL de la página concreta (no la home), resuelta tras hidratar.
+  const pageUrl = useSyncExternalStore(noSubscribe, readUrl, serverUrl);
+  const shareUrl = url || pageUrl;
   const enc = encodeURIComponent;
   const msg = text;
 
@@ -36,7 +43,7 @@ export default function ShareBar({ text, url, lang: langProp, className = "" }: 
     try { await navigator.clipboard.writeText(`${msg} ${shareUrl}`); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { /* noop */ }
   };
 
-  const btn = "inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-full text-xs font-semibold border border-[var(--panel-border)] hover:border-cyan hover:text-fg transition text-muted";
+  const btn = "inline-flex items-center justify-center gap-1.5 h-11 px-3.5rounded-full text-xs font-semibold border border-[var(--panel-border)] hover:border-cyan hover:text-fg transition text-muted";
   const links: { name: string; href: string; bg: string }[] = [
     { name: "X", href: `https://twitter.com/intent/tweet?text=${enc(msg)}&url=${enc(shareUrl)}`, bg: "#000" },
     { name: "WhatsApp", href: `https://wa.me/?text=${enc(msg + " " + shareUrl)}`, bg: "#25D366" },
@@ -46,12 +53,12 @@ export default function ShareBar({ text, url, lang: langProp, className = "" }: 
 
   return (
     <div className={`glass p-3.5 sm:p-4 ${className}`}>
-      <p className="text-[11px] uppercase tracking-widest text-cyan/80 font-semibold mb-2.5">
+      <p className="text-xs uppercase tracking-widest text-cyan/80 font-semibold mb-2.5">
         📣 {it ? "Condividi questo dato" : "Comparte este dato"}
       </p>
       <div className="flex flex-wrap items-center gap-2">
         {canNative && (
-          <button onClick={native} className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full text-xs font-semibold text-[#05070f] bg-gradient-to-r from-cyan to-violet hover:brightness-110 transition">
+          <button onClick={native} className="inline-flex items-center gap-1.5 h-11 px-4 rounded-full text-xs font-semibold text-[#05070f] bg-gradient-to-r from-cyan to-violet hover:brightness-110 transition">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" /></svg>
             {it ? "Condividi" : "Compartir"}
           </button>

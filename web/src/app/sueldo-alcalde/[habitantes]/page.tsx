@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { COUNTRIES } from "@/lib/data";
-import { TAGLIE_ES, tramoPorHabitantes, FUENTE_ES, nEu } from "@/data/fasce-sindaci";
+import { TAGLIE_ES, TAGLIE_IT, tramoPorHabitantes, FUENTE_ES, nEu } from "@/data/fasce-sindaci";
 import TramoClient, { type Municipio, type Real } from "./TramoClient";
 import { faqTramo, lugar } from "./faq";
 
@@ -109,7 +109,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       "dedicación exclusiva alcalde",
       "cuanto cobra un concejal en un pueblo",
     ],
-    alternates: { canonical: `${SITE}/sueldo-alcalde/${hab}-habitantes/` },
+    // hreflang solo si existe la misma franja en italiano (1.000 … 100.000):
+    // por debajo de 1.000 no hay página gemela y apuntar a una 404 lo rompe.
+    alternates: {
+      canonical: `${SITE}/sueldo-alcalde/${hab}-habitantes/`,
+      ...(TAGLIE_IT.includes(hab)
+        ? { languages: { "es-ES": `${SITE}/sueldo-alcalde/${hab}-habitantes/`, "it-IT": `${SITE}/stipendio-sindaco/${hab}-abitanti/` } }
+        : {}),
+    },
     openGraph: {
       title: t.tope === null ? `Alcalde de ${n} habitantes: ¿puede cobrar?` : `Alcalde de ${n} habitantes: ¿cuánto cobra de verdad?`,
       description: t.tope === null

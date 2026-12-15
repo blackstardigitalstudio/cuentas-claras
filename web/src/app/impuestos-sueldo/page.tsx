@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 const faqLd = {
   "@context": "https://schema.org", "@type": "FAQPage",
   mainEntity: [
-    { q: "¿Cuánto se queda el Estado de mi sueldo?", a: "El 40,6% de lo que le cuestas a tu empresa, sumando IRPF y cotizaciones (las tuyas y las suyas). La media de la OCDE es el 34,9%. Fuente: OCDE, Taxing Wages 2024." },
+    { q: "¿Cuánto se queda el Estado de mi sueldo?", a: "El 40,6% de lo que le cuestas a tu empresa, sumando IRPF y cotizaciones (las tuyas y las suyas). La media de la OCDE es el 34,9%. Fuente: OCDE, Taxing Wages 2025 (datos 2024)." },
     { q: "¿Por qué en mi nómina no lo veo todo?", a: "Porque la parte más grande la paga la empresa antes de llegar a tu bruto: el 23,4% del coste laboral. Tú ves el IRPF (12,3%) y tus cotizaciones (5%), pero no esa parte." },
     { q: "¿España está por encima de la media?", a: "Sí: 40,6% frente al 34,9% de la OCDE. Aun así, por debajo de Italia (47,1%), Francia (47,2%), Alemania (47,9%) y Bélgica (52,6%)." },
   ].map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),

@@ -7,8 +7,9 @@ import HeroBanner from "@/components/HeroBanner";
 import SimpleExplainer from "@/components/SimpleExplainer";
 import ShareBar from "@/components/ShareBar";
 import ShareFact from "@/components/ShareFact";
+import { FONTI } from "@/lib/jsonld";
 
-// Dati UFFICIALI OCSE — rapporto "Taxing Wages", anno 2024, lavoratore single
+// Dati UFFICIALI OCSE — rapporto "Taxing Wages 2025" (dati dell'anno 2024), lavoratore single
 // senza figli con salario medio. Il "cuneo fiscale" è la quota del COSTO DEL
 // LAVORO che finisce allo Stato (imposte + contributi di azienda e lavoratore).
 const CUNEO = [
@@ -106,7 +107,7 @@ function Inner() {
           ))}
         </ol>
         <p className="text-[11px] text-muted mt-3">
-          {t("Fuente: ", "Fonte: ")}<a href="https://www.oecd.org/en/publications/taxing-wages-2026_3a5169ef-en.html" target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">{t("OCDE, informe «Taxing Wages» (edición 2024; la OCDE lo actualiza cada año)", "OCSE, rapporto «Taxing Wages» (edizione 2024; l'OCSE lo aggiorna ogni anno)")}</a>{t(". Italia es el cuarto país de la OCDE con más carga.", ". L'Italia è il quarto Paese OCSE per carico fiscale sul lavoro.")}
+          {t("Fuente: ", "Fonte: ")}<a href={FONTI.ocse.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">{t("OCDE · Taxing Wages 2025 (datos 2024)", "OCSE · Taxing Wages 2025 (dati 2024)")}</a>{t(". Italia es el cuarto país de la OCDE con más carga.", ". L'Italia è il quarto Paese OCSE per carico fiscale sul lavoro.")}
         </p>
       </section>
 
@@ -188,15 +189,15 @@ function Inner() {
         <div className="space-y-2.5">
           {(it
             ? [
-                { q: "Quante tasse ti tolgono dallo stipendio?", a: "Molte più di quelle che vedi. Sommando IRPEF e contributi (i tuoi e quelli dell'azienda), in Italia lo Stato incassa il 47,1% del costo totale del tuo lavoro: siamo il quarto Paese OCSE, contro una media del 34,9%. Fonte: OCSE, Taxing Wages 2024." },
+                { q: "Quante tasse ti tolgono dallo stipendio?", a: "Molte più di quelle che vedi. Sommando IRPEF e contributi (i tuoi e quelli dell'azienda), in Italia lo Stato incassa il 47,1% del costo totale del tuo lavoro: siamo il quarto Paese OCSE, contro una media del 34,9%. Fonte: OCSE, Taxing Wages 2025 (dati 2024)." },
                 { q: "Che percentuale di tasse si paga sullo stipendio?", a: "Dipende da cosa conti. Sul lordo in busta paga ti tolgono i contributi (circa il 9%) e poi l'IRPEF (23%, 35% o 43% a scaglioni). Ma sul costo totale del lavoro, contando anche la parte pagata dall'azienda, si arriva al 47,1%." },
                 { q: "Quanto è il netto di 1.500 euro lordi?", a: "Non esiste una risposta valida per tutti, e diffida di chi te la dà secca: il netto cambia secondo detrazioni, figli a carico e addizionali regionali e comunali, che variano da comune a comune. Per una stima precisa serve un calcolo sulla tua situazione." },
                 { q: "Perché in busta paga non vedo tutto?", a: "Perché una parte grossa la paga l'azienda prima ancora di arrivare al tuo lordo, e in busta paga non compare. In Spagna, dove l'OCSE dà il dettaglio, è il 23,4% del costo del lavoro: più del doppio di quello che paga il lavoratore." },
                 { q: "Come funzionano gli scaglioni IRPEF?", a: "A scaglioni, non tutto insieme: 23% fino a 28.000 €, 35% da 28.001 a 50.000 €, 43% oltre. Se guadagni 30.000 € non paghi il 35% su tutto: paghi il 23% sui primi 28.000 e il 35% solo sui 2.000 rimanenti." },
               ]
             : [
-                { q: "¿Cuánto se queda el Estado de mi sueldo?", a: "El 40,6% de lo que le cuestas a tu empresa, sumando IRPF y cotizaciones (las tuyas y las suyas). La media de la OCDE es el 34,9%. Fuente: OCDE, Taxing Wages 2024." },
-                { q: "¿Por qué en mi nómina no lo veo todo?", a: "Porque la parte más grande la paga la empresa antes de llegar a tu bruto: el 23,4% del coste laboral. Tú ves el IRPF (12,3%) y tus cotizaciones (5%), pero no esa parte. Datos OCDE 2024." },
+                { q: "¿Cuánto se queda el Estado de mi sueldo?", a: "El 40,6% de lo que le cuestas a tu empresa, sumando IRPF y cotizaciones (las tuyas y las suyas). La media de la OCDE es el 34,9%. Fuente: OCDE, Taxing Wages 2025 (datos 2024)." },
+                { q: "¿Por qué en mi nómina no lo veo todo?", a: "Porque la parte más grande la paga la empresa antes de llegar a tu bruto: el 23,4% del coste laboral. Tú ves el IRPF (12,3%) y tus cotizaciones (5%), pero no esa parte. Datos OCDE 2024 (Taxing Wages 2025)." },
                 { q: "¿Cuánto me van a quitar de 1.500 € brutos?", a: "No hay una respuesta válida para todos, y desconfía de quien te la dé cerrada: el neto cambia según deducciones, hijos y el tramo autonómico de tu comunidad. Para una cifra exacta hace falta calcularlo sobre tu caso." },
                 { q: "¿España está por encima o por debajo de la media?", a: "Por encima: 40,6% frente al 34,9% de media en la OCDE. Aun así, por debajo de Italia (47,1%), Francia (47,2%), Alemania (47,9%) y Bélgica (52,6%)." },
                 { q: "¿Adónde va ese dinero?", a: "Al bote común del Estado: pensiones (la mayor partida), sanidad, educación, y los intereses de la deuda. Las cotizaciones sociales financian sobre todo las pensiones de quienes ya están jubilados." },

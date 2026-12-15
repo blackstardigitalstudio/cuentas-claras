@@ -99,8 +99,9 @@ function Inner({ data }: Props) {
 
         <nav className="mt-10 pt-6 border-t border-[var(--panel-border)] flex flex-wrap gap-2">
           {[
-            { href: "/sueldos-alcaldes/", t: it ? "Stipendi dei sindaci" : "Sueldos de alcaldes" },
-            { href: "/deuda-municipios/", t: it ? "Debito dei comuni" : "Deuda municipal" },
+            { href: it ? "/stipendi-sindaci/" : "/sueldos-alcaldes/", t: it ? "Stipendi dei sindaci" : "Sueldos de alcaldes" },
+            // Il debito dei comuni italiani non lo abbiamo: in italiano si va alla spesa dei comuni.
+            { href: it ? "/spesa-comuni/" : "/deuda-municipios/", t: it ? "Spesa dei comuni" : "Deuda municipal" },
             { href: "/ranking/", t: it ? "Classifica di spesa" : "Ranking de gasto" },
             { href: it ? "/confronta/" : "/comparar/", t: it ? "Confronta comuni" : "Comparar ciudades" },
           ].map((p) => (

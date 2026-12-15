@@ -224,9 +224,13 @@ select {
 }
 
 /* Orden por país según el idioma: para usuarios italianos, Italia va primero.
-   El bloque .country-es/.country-it son hermanos flex; con lang="it" invertimos. */
-.country-flip { display: flex; flex-direction: column; }
-html[lang="it"] .country-flip .country-it { order: -1; }
+   El bloque .country-es/.country-it son hermanos flex; con lang="it" invertimos.
+   Dentro @layer components: así las utilidades de Tailwind (grid, sm:grid-cols-2)
+   ganan y el reparto a dos columnas funciona en escritorio. */
+@layer components {
+  .country-flip { display: flex; flex-direction: column; }
+  html[lang="it"] .country-flip .country-it { order: -1; }
+}
 
 /* Mascota "Claro": flotación suave + aparición del bocadillo. */
 @keyframes mascotBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }

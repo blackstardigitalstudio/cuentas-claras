@@ -5,11 +5,13 @@ import { articleLd, FONTI } from "@/lib/jsonld";
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com";
 
 export const metadata: Metadata = {
-  title: "Mundial 2026: 50 mln $ al campeón. ¿Y los demás?",
+  title: "Mundial 2026: España campeona, ¿cuánto cobra de la FIFA?",
   description:
-    "¿Cuánto gana el que gana el Mundial 2026? El campeón se lleva 50 millones de dólares de la FIFA, sobre un total de 655 millones repartidos entre las 48 selecciones. Cifras oficiales. Montepremi Mondiali 2026: quanto guadagna chi vince.",
+    "España ganó el Mundial 2026: 1-0 a Argentina en la prórroga, el 19 de julio. ¿Cuánto le pagó la FIFA? El campeón se llevó 50 millones de dólares, de un total de 655 millones para las 48 selecciones. Los cobra la federación, no los jugadores. Cifras oficiales.",
   keywords: [
     "premios Mundial 2026",
+    "cuánto cobra España por ganar el Mundial",
+    "premio España campeona del mundo",
     "cuánto gana el ganador del Mundial",
     "premio campeón Mundial FIFA",
     "montante Mundial 2026",
@@ -23,20 +25,22 @@ export const metadata: Metadata = {
     languages: { "es-ES": `${SITE}/mundial-2026/`, "it-IT": `${SITE}/premi-mondiali-2026/` },
   },
   openGraph: {
-    title: "Premios del Mundial 2026: cuánto gana el campeón (FIFA)",
-    description: "El campeón se lleva 50 mln $; total 655 mln $ entre 48 selecciones. Cifras oficiales de la FIFA.",
+    title: "España campeona del Mundial 2026: ¿cuánto cobra de la FIFA?",
+    description: "El campeón se llevó 50 mln $; total 655 mln $ entre 48 selecciones. Lo cobra la RFEF, no los jugadores. Cifras oficiales de la FIFA.",
     url: `${SITE}/mundial-2026/`,
     type: "article",
     images: [{ url: "/og-futbol.png", width: 1200, height: 630, alt: "Premios del Mundial 2026" }],
   },
-  twitter: { card: "summary_large_image", title: "Premios del Mundial 2026", description: "Cuánto gana el campeón y cada selección, con cifras oficiales de la FIFA.", images: ["/og-futbol.png"] },
+  twitter: { card: "summary_large_image", title: "Mundial 2026: España campeona, ¿cuánto cobra de la FIFA?", description: "Cuánto se llevó España y cada selección, con cifras oficiales de la FIFA.", images: ["/og-futbol.png"] },
 };
 
 const faqLd = {
   "@context": "https://schema.org", "@type": "FAQPage",
   mainEntity: [
-    { q: "¿Cuánto gana el que gana el Mundial 2026?", a: "La federación campeona recibe 50 millones de dólares de la FIFA, el premio más alto de la historia (42 mln $ en 2022)." },
-    { q: "¿Cuál es el montante total del Mundial 2026?", a: "655 millones de dólares en premios, más 72 millones para preparación: en total 727 millones, repartidos entre las 48 selecciones." },
+    { q: "¿Cuánto cobra España por ganar el Mundial 2026?", a: "España ganó la final el 19 de julio de 2026: 1-0 a Argentina en la prórroga. Como campeona, la FIFA le paga 50 millones de dólares, el premio más alto de la historia (fueron 42 mln $ para Argentina en 2022). Ese dinero lo cobra la RFEF, la federación, no los jugadores." },
+    { q: "¿Cuál fue el montante total del Mundial 2026?", a: "655 millones de dólares en premios, más 72 millones (1,5 mln por equipo) para gastos de preparación: en total 727 millones de dólares, repartidos entre las 48 selecciones." },
+    { q: "¿Cuánto cobró una selección eliminada pronto?", a: "Al menos 10,5 millones de dólares: 9 millones de premio (puesto 33º-48º) más 1,5 millones para la preparación." },
+    { q: "¿La FIFA paga a los jugadores?", a: "No: la FIFA paga a las federaciones. Luego cada federación decide cuánto da a jugadores y cuerpo técnico." },
   ].map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 };
 const breadcrumbLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Cuentas Claras", item: `${SITE}/` }, { "@type": "ListItem", position: 2, name: "Fútbol", item: `${SITE}/futbol/` }, { "@type": "ListItem", position: 3, name: "Mundial 2026", item: `${SITE}/mundial-2026/` }] };

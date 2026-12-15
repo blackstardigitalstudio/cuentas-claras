@@ -1,16 +1,15 @@
-import { COUNTRIES, type CountryCode } from "./data";
+import type { CountryCode } from "./data";
+// Indice minimo (nome, slug, paese) generato da scripts/city-index.ts in
+// prebuild/predev: così chi usa cityLink non carica tutto lib/data.
+import CITY_INDEX from "@/data/city-index.json";
 
 // Índice de ciudades reales (las que tienen página con desglose) por país.
 // Lo usamos para enlazar un titular a la ficha de su ciudad ("clicca e torni
 // al desglose total"). Se prueban los nombres más largos primero.
 type Entry = { name: string; slug: string; pais: CountryCode };
 
-const ENTRIES: Entry[] = (["es", "it"] as CountryCode[])
-  .flatMap((p) =>
-    Object.values(COUNTRIES[p].regions)
-      .filter((r) => !r.isSample)
-      .map((r) => ({ name: r.name, slug: r.slug, pais: p }))
-  )
+const ENTRIES: Entry[] = (CITY_INDEX as Entry[])
+  .slice()
   .sort((a, b) => b.name.length - a.name.length);
 
 const norm = (s: string) =>

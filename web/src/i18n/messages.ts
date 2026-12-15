@@ -57,8 +57,11 @@ export type Messages = {
 const es: Messages = {
   langName: "Español",
   banner: {
-    real: "Datos reales en 50 ciudades de España + Italia",
-    sample: "otras provincias: cifras de ejemplo",
+    // {n} = municipios con datos reales, calculado en Home.tsx. «Reales» y no
+    // «oficiales»: 401 ciudades españolas llegan vía Gobierto (reelabora los datos
+    // de Hacienda), que no es una fuente oficial en sí.
+    real: "Datos reales de {n} municipios de España e Italia",
+    sample: "En el mapa, algunas provincias aún no tienen datos reales: ahí las cifras son de ejemplo.",
   },
   hero: {
     eyebrow: "Transparencia · Datos públicos · España e Italia",
@@ -161,8 +164,8 @@ const es: Messages = {
 const it: Messages = {
   langName: "Italiano",
   banner: {
-    real: "Dati reali in 50 città di Spagna + Italia",
-    sample: "altre province: dati di esempio",
+    real: "Dati reali di {n} comuni di Spagna e Italia",
+    sample: "Sulla mappa, alcune province non hanno ancora dati reali: lì le cifre sono di esempio.",
   },
   hero: {
     eyebrow: "Trasparenza · Dati pubblici · Spagna e Italia",

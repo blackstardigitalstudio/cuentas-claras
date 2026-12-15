@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
 import DifesaClient from "./DifesaClient";
-import { FAQ_IT } from "./dati";
+import { FAQ_IT, IT_TOT, IT_TESTA, IT_SERIE, IT_SALTO, PIL, mldIt, numIt } from "./dati";
 import { articleLd, FONTI } from "@/lib/jsonld";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com";
+
+// Cifre calcolate da ./dati.ts (NATO 2026, stima): mai scritte a mano.
+const TITLE = `Spese militari Italia: ${Math.round(IT_TOT / 1000)} miliardi. Dove vanno?`;
 
 // Versione ITALIANA. Le ricerche vere (suggerimenti di Google, ottobre 2026):
 // "spese militari italia 2026", "spesa militare italia pil", "ultimi 10 anni",
 // "quanto spende l'italia per la difesa all'anno", "5% pil difesa italia".
 export const metadata: Metadata = {
-  title: "Spese militari Italia: 45 miliardi. Dove vanno?",
+  title: TITLE,
   description:
-    "Quanto spende l'Italia per la difesa? 45,3 miliardi di euro nel 2025, il 2,01% del PIL: circa 770 € a testa. Nel 2014 erano 18,4 miliardi. Anno per anno, per cosa si spende e cosa vuol dire il 5% della NATO. Dati ufficiali NATO e SIPRI.",
+    `Quanto spende l'Italia per la difesa? ${mldIt(IT_TOT)} miliardi di euro nel 2026 (stima NATO), il ${PIL.it[2026]} del PIL: circa ${numIt(IT_TESTA)} € a testa. Nel 2014 erano ${mldIt(IT_SERIE[0])} miliardi. Anno per anno, per cosa si spende e cosa vuol dire il 5% della NATO. Dati ufficiali NATO e SIPRI.`,
   keywords: [
     "quanto guadagna un soldato italiano",
     "spese militari italia",
@@ -29,14 +32,14 @@ export const metadata: Metadata = {
     languages: { "it-IT": `${SITE}/spese-militari/`, "es-ES": `${SITE}/gasto-militar/` },
   },
   openGraph: {
-    title: "Spese militari Italia: 45 miliardi. Dove vanno?",
-    description: "Il 2,01% del PIL, circa 770 € a testa, 12,6 miliardi in più in un anno. Dati ufficiali NATO.",
+    title: TITLE,
+    description: `Il ${PIL.it[2026]} del PIL nel 2026 (stima NATO), circa ${numIt(IT_TESTA)} € a testa. Tra il 2024 e il 2025, ${mldIt(IT_SALTO)} miliardi in più in un anno. Dati ufficiali NATO.`,
     url: `${SITE}/spese-militari/`,
     type: "article",
     locale: "it_IT",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "Le spese militari di Italia e Spagna" }],
   },
-  twitter: { card: "summary_large_image", title: "Spese militari Italia: 45 miliardi", description: "Dove finiscono i soldi della difesa, con dati ufficiali.", images: ["/og.png"] },
+  twitter: { card: "summary_large_image", title: `Spese militari Italia: ${mldIt(IT_TOT)} miliardi (stima NATO)`, description: "Dove finiscono i soldi della difesa, con dati ufficiali.", images: ["/og.png"] },
 };
 
 const faqLd = {

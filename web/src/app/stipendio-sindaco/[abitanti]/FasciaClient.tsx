@@ -6,7 +6,7 @@ import SiteNav from "@/components/SiteNav";
 import SimpleExplainer from "@/components/SimpleExplainer";
 import ShareBar from "@/components/ShareBar";
 import ShareFact from "@/components/ShareFact";
-import { FONTE_IT, FONTE_IRPEF, TAGLIE_IT, euro, nEu } from "@/data/fasce-sindaci";
+import { BASE_IT, FONTE_IT, FONTE_IRPEF, TAGLIE_IT, euro, nEu } from "@/data/fasce-sindaci";
 
 export type Comune = { name: string; slug: string; poblacion: number; annuo: number };
 
@@ -47,8 +47,14 @@ export default function FasciaClient(p: Props) {
               <b className="text-fg">{eur(p.lordoAnno)} lordi all&apos;anno</b>.
             </p>
             <p className="text-sm text-muted mt-2">
-              È l&apos;indennità di funzione fissata per legge: il {p.pct}% del trattamento dei Presidenti di Regione
-              (13.800 € al mese). Vale per tutti i comuni {p.fasciaLabel}.
+              Lo decide la legge: prende il {p.pct}% di quello che guadagna un Presidente di Regione
+              ({eur(BASE_IT)} al mese). Si chiama indennità di funzione e vale per tutti i comuni {p.fasciaLabel}.
+            </p>
+            {/* Il netto non è un dato di legge: è un nostro conto. Lo diciamo
+                subito, e il link porta al calcolo passo per passo. */}
+            <p className="text-sm mt-2">
+              Al netto: circa <b className="text-green">{eur(Math.round(p.nettoStimato / 12))} al mese</b>{" "}
+              <a href="#netto" className="text-xs text-amber-300 underline hover:text-fg">stima, vedi il calcolo</a>
             </p>
             <ShareFact
               className="mt-3"
@@ -96,7 +102,7 @@ export default function FasciaClient(p: Props) {
 
         {/* Netto: la domanda piu' cercata dopo il lordo, e quella a cui quasi
             nessuno risponde. Va data come CALCOLO, col metodo in chiaro. */}
-        <section className="mt-8">
+        <section id="netto" className="mt-8 scroll-mt-20">
           <h2 className="text-lg md:text-xl font-semibold">💶 E al netto, quanto resta?</h2>
           <p className="text-[11px] text-amber-300/80 mb-3">
             Stima nostra, non un dato ufficiale: il netto vero dipende dalla persona. Qui sotto trovi il conto passo

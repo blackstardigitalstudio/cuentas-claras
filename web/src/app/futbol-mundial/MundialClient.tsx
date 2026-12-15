@@ -45,7 +45,7 @@ function Inner() {
         </p>
       </header>
 
-      <Link href="/mundial-2026/" className="mt-4 glass p-4 flex items-center justify-between gap-3 group hover:border-cyan transition">
+      <Link href={it ? "/premi-mondiali-2026/" : "/mundial-2026/"} className="mt-4 glass p-4 flex items-center justify-between gap-3 group hover:border-cyan transition">
         <span>
           <span className="block font-semibold">🏆 {it ? "I premi dei Mondiali 2026" : "Los premios del Mundial 2026"}</span>
           <span className="block text-xs text-muted">{it ? "Quanto guadagna chi vince e ogni nazionale · cifre FIFA" : "Cuánto gana el campeón y cada selección · cifras FIFA"}</span>
@@ -146,7 +146,7 @@ function Inner() {
       </section>
 
       <nav className="mt-10 flex flex-wrap gap-3">
-        <Link href="/futbol/" className="px-5 py-2.5 rounded-full font-medium text-[#05070f] bg-gradient-to-r from-cyan to-violet hover:brightness-110 transition inline-block">
+        <Link href={it ? "/calcio/" : "/futbol/"} className="px-5 py-2.5 rounded-full font-medium text-[#05070f] bg-gradient-to-r from-cyan to-violet hover:brightness-110 transition inline-block">
           {it ? "🇪🇸🇮🇹 Spagna e Italia nel dettaglio →" : "🇪🇸🇮🇹 España e Italia en detalle →"}
         </Link>
       </nav>

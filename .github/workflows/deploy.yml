@@ -1,11 +1,13 @@
 name: Build & Deploy (Cloudflare Pages)
 
 # Despliegue gratuito en Cloudflare Pages (ancho de banda ilimitado).
-# - En cada push a main
-# - Manualmente (workflow_dispatch)
-# - Día 3 de cada mes (cron): reconstruye con los datos más recientes.
-#   Es la "actualización automática" honesta: no es tiempo real, sino una
-#   reconstrucción periódica con la última publicación oficial.
+# Cuándo corre:
+# - Cada 2 horas (cron, minuto 23): refresca solo las NOTICIAS y vuelve a publicar.
+#   No es tiempo real: es una reconstrucción periódica con lo último publicado.
+# - Manualmente (workflow_dispatch): mismo proceso, y el aviso a buscadores
+#   manda el sitemap entero (modo "full").
+# El ETL completo de datos (presupuestos, alcaldes…) NO corre aquí: se lanza
+# a mano en local y se sube con el código.
 #
 # Requiere 2 secrets en el repo (Settings → Secrets and variables → Actions):
 #   CLOUDFLARE_API_TOKEN   (token con permiso "Cloudflare Pages: Edit")
@@ -13,10 +15,14 @@ name: Build & Deploy (Cloudflare Pages)
 
 on:
   workflow_dispatch:
-  # Refresco automático de NOTICIAS en el sitio Cloudflare en vivo, cada 2 horas.
-  # (Secrets CLOUDFLARE_API_TOKEN y CLOUDFLARE_ACCOUNT_ID ya configurados.)
   schedule:
-    - cron: "0 */2 * * *" # cada 2 horas
+    # Minuto 23 y no 0: GitHub retrasa o se salta los cron en punto (hora punta).
+    - cron: "23 */2 * * *" # cada 2 horas
+
+# Nunca dos despliegues a la vez: el segundo espera a que acabe el primero.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -25,9 +31,9 @@ jobs:
       run:
         working-directory: web
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -35,9 +41,8 @@ jobs:
 
       - run: npm ci
 
-      # Refresco horario: solo NOTICIAS (rápido y sin martillear los portales de
-      # presupuestos, que cambian poco). El ETL completo de datos corre en el cron
-      # de pages.yml y en ejecuciones manuales.
+      # Refresco: solo NOTICIAS (rápido y sin martillear los portales de
+      # presupuestos, que cambian poco).
       - name: Actualizar noticias (ETL)
         run: npm run etl:news || echo "ETL noticias falló; se usa el dataset existente."
 
@@ -45,14 +50,18 @@ jobs:
         run: npm run build
 
       - name: Deploy a Cloudflare Pages
-        uses: cloudflare/wrangler-action@v3
+        uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: web
           command: pages deploy out --project-name=cuentas-claras --branch=main
 
-      # Avisa a los buscadores (IndexNow: Bing/Yandex, cada vez más Google) del
-      # contenido fresco en cada refresco de 2 h → indexación más rápida.
+      # Avisa a los buscadores (IndexNow: Bing, Yandex, Seznam…).
+      # En el cron solo las páginas que cambian de verdad (portada, noticias,
+      # escándalos, RSS): mandar 1.300 URLs iguales cada 2 h es ruido.
+      # A mano, el sitemap entero.
       - name: Avisar a buscadores (IndexNow)
         run: sleep 15 && node ../data/ping-indexnow.mjs || echo "IndexNow ping falló (no crítico)."
+        env:
+          INDEXNOW_MODE: ${{ github.event_name == 'schedule' && 'fresh' || 'full' }}

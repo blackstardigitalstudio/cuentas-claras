@@ -9,13 +9,15 @@ import ShareBar from "@/components/ShareBar";
 import ShareFact from "@/components/ShareFact";
 
 // Cifre UFFICIALI.
-// 🇮🇹 Istat: spesa per pensioni 2024 = 364.132 milioni € (+4,9% sul 2023).
-//    Inps: 17,7 milioni di pensionati; pensione media di vecchiaia 1.359,53 €/mese.
+// 🇮🇹 INPS, Osservatorio su prestazioni pensionistiche e beneficiari, dati 2025
+//    (Casellario centrale dei pensionati, pubblicato il 15/10/2026): 372.450 milioni €
+//    (+2,3% sul 2024), 16.405.073 beneficiari, 23.181.898 prestazioni al 31/12/2025.
+//    Pensione media di vecchiaia 1.359,53 €/mese (Inps).
 // 🇪🇸 Seguridad Social / Moncloa: gasto en pensiones 2025 = 189.598 M€ (nómina
 //    mensual + due mensilità extra); 10,4 mln di pensioni a 9,4 mln di persone;
 //    pensione media di sistema 1.317,7 €/mese, di vecchiaia 1.512,7 €.
-const IT_TOT = 364132; // milioni €
-const ES_TOT = 189598; // milioni €
+const INPS_2025 = "https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.10.osservatorio-su-prestazioni-pensionistiche-e-beneficiari-i-dati-2025.html";
+const IT_TOT = 372450; // milioni €
 const IT_SANITA = 148522; // per il confronto: quanto costa la sanità in Italia
 
 function Inner() {
@@ -36,7 +38,7 @@ function Inner() {
           kicker={t("👴 Pensiones · la mayor factura pública", "👴 Pensioni · la spesa pubblica più grande")}
           title={t("PENSIONES:", "PENSIONI:")}
           highlight={t("¿QUIÉN LAS PAGA?", "CHI LE PAGA?")}
-          stat={t("189.598 M€", "364 miliardi €")}
+          stat={t("189.598 M€", "372 miliardi €")}
           statLabel={t("al año, solo en pensiones", "all'anno, solo di pensioni")}
           accent="#fbbf24"
           accent2="#f43f5e"
@@ -68,11 +70,11 @@ function Inner() {
       <div className="grid sm:grid-cols-2 gap-3 mt-6">
         {[
           {
-            flag: "🇮🇹", name: "Italia", year: "2024",
-            tot: t("364.132 M€", "364,1 miliardi €"),
-            people: t("17,7 millones de pensionistas", "17,7 milioni di pensionati"),
+            flag: "🇮🇹", name: "Italia", year: "2025",
+            tot: t("372.450 M€", "372,5 miliardi €"),
+            people: t("16,4 millones de pensionistas", "16,4 milioni di pensionati"),
             media: "1.359,53 €", mediaLab: t("pensión media de jubilación (al mes)", "pensione media di vecchiaia (al mese)"),
-            src: "Istat / Inps", srcUrl: "https://www.istat.it/statistiche-per-tema/settori/assistenza-e-previdenza/", accent: "#34d399",
+            src: "INPS", srcUrl: INPS_2025, accent: "#34d399",
           },
           {
             flag: "🇪🇸", name: t("España", "Spagna"), year: "2025",
@@ -107,23 +109,23 @@ function Inner() {
         <h2 className="text-lg font-semibold mb-2">😮 {t("Para que te hagas una idea", "Per farti un'idea")}</h2>
         <p className="text-sm text-muted">
           {t(
-            `En Italia las pensiones cuestan ${volte} veces más que toda la sanidad pública: 364.132 M€ frente a 148.522 M€. Es, con diferencia, la mayor partida de gasto público del país.`,
-            `In Italia le pensioni costano ${volte} volte tutta la sanità pubblica: 364,1 miliardi contro 148,5. È di gran lunga la voce di spesa pubblica più grande del Paese.`,
+            `En Italia las pensiones cuestan ${volte} veces más que toda la sanidad pública: 372.450 M€ frente a 148.522 M€. Es, con diferencia, la mayor partida de gasto público del país.`,
+            `In Italia le pensioni costano ${volte} volte tutta la sanità pubblica: 372,5 miliardi contro 148,5. È di gran lunga la voce di spesa pubblica più grande del Paese.`,
           )}
         </p>
         <ShareFact
           className="mt-2"
           lang={it ? "it" : "es"}
           text={t(
-            "👴 Italia se gasta 364.132 M€ al año en pensiones: 2,5 veces todo el gasto sanitario público. Es la mayor factura del Estado. 👀 Datos oficiales",
-            "👴 L'Italia spende 364 miliardi l'anno di pensioni: 2,5 volte tutta la sanità pubblica. È la voce più grande del bilancio dello Stato. 👀 Dati ufficiali",
+            "👴 Italia se gasta 372.450 M€ al año en pensiones: 2,5 veces todo el gasto sanitario público. Es la mayor factura del Estado. 👀 Datos oficiales",
+            "👴 L'Italia spende 372 miliardi l'anno di pensioni: 2,5 volte tutta la sanità pubblica. È la voce più grande del bilancio dello Stato. 👀 Dati ufficiali",
           )}
         />
       </section>
 
       <ShareBar className="mt-8" lang={it ? "it" : "es"} text={t(
-        "👴 Las pensiones son la mayor factura pública: 189.598 M€ al año en España, 364.132 M€ en Italia. Y tus cotizaciones no están en una hucha: pagan las pensiones de hoy. 👀",
-        "👴 Le pensioni sono la spesa pubblica più grande: 364 miliardi l'anno in Italia, 189,6 in Spagna. E i tuoi contributi non sono in un salvadanaio: pagano le pensioni di oggi. 👀",
+        "👴 Las pensiones son la mayor factura pública: 189.598 M€ al año en España, 372.450 M€ en Italia. Y tus cotizaciones no están en una hucha: pagan las pensiones de hoy. 👀",
+        "👴 Le pensioni sono la spesa pubblica più grande: 372 miliardi l'anno in Italia, 189,6 in Spagna. E i tuoi contributi non sono in un salvadanaio: pagano le pensioni di oggi. 👀",
       )} />
 
       {/* FAQ dalle domande PAA reali */}
@@ -132,8 +134,8 @@ function Inner() {
         <div className="space-y-2.5">
           {(it
             ? [
-                { q: "Quanto spende l'Italia ogni anno per le pensioni?", a: "364.132 milioni di euro nel 2024, cioè oltre 364 miliardi, in crescita del 4,9% sull'anno prima. È la voce di spesa pubblica più grande che c'è: più del doppio della sanità. Fonte: Istat." },
-                { q: "Quanti sono i pensionati in Italia?", a: "Circa 17,7 milioni di persone. La pensione media di vecchiaia è di 1.359,53 € lordi al mese, con importi più alti al Nord. Fonte: Inps." },
+                { q: "Quanto spende l'Italia ogni anno per le pensioni?", a: "372.450 milioni di euro nel 2025, cioè quasi 372 miliardi e mezzo, il 2,3% in più del 2024. È la voce di spesa pubblica più grande che c'è: più del doppio della sanità. Fonte: INPS." },
+                { q: "Quanti sono i pensionati in Italia?", a: "16,4 milioni di persone a fine 2025. Prendono in tutto 23,2 milioni di pensioni: in media 1,4 a testa, perché c'è chi ne ha più di una. La pensione media di vecchiaia è di 1.359,53 € lordi al mese. Fonte: INPS." },
                 { q: "Che percentuale del PIL spendiamo per le pensioni?", a: "Intorno al 15-16% del PIL, a seconda di come si contano le voci: è la percentuale più alta tra i Paesi OCSE. Pesano l'età media alta e il numero di pensionati rispetto a chi lavora." },
                 { q: "Chi paga le pensioni?", a: "Chi lavora oggi. I contributi che ti tolgono dalla busta paga non finiscono in un salvadanaio con il tuo nome: pagano le pensioni di chi è già in pensione adesso. La tua la pagherà chi lavorerà quando toccherà a te." },
                 { q: "Quanto si prende di pensione in media?", a: "In Italia la pensione media di vecchiaia è 1.359,53 € lordi al mese (Inps). In Spagna è 1.512,7 € al mese, e la media di tutte le pensioni è 1.317,7 € (Seguridad Social)." },

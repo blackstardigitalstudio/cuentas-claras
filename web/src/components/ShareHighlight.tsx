@@ -1,6 +1,16 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+
+// Lingua letta DAL VIVO da <html lang> (MutationObserver): se l'utente cambia
+// lingua dopo il caricamento, il fumetto segue. Sul server vale "es".
+const subscribeLang = (cb: () => void) => {
+  const obs = new MutationObserver(cb);
+  obs.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  return () => obs.disconnect();
+};
+const readIt = () => document.documentElement.lang === "it";
+const serverIt = () => false;
 
 // Condivisione "a evidenziazione": l'utente seleziona una frase che gli piace
 // e appare un pulsante flottante per postarla sui suoi social, con la citazione
@@ -27,14 +37,13 @@ function insideShareable(node: Node | null): boolean {
 }
 
 export default function ShareHighlight() {
-  const [it, setIt] = useState(false);
+  const it = useSyncExternalStore(subscribeLang, readIt, serverIt);
   const [quote, setQuote] = useState("");
   const [pos, setPos] = useState<Pos | null>(null);
   const [hint, setHint] = useState(false);
   const barRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    setIt(document.documentElement.lang === "it");
     // Su touch la funzione è disattivata (vedi sotto): niente suggerimento.
     if (window.matchMedia?.("(pointer: coarse)").matches) return;
     // Suggerimento una tantum per far scoprire la funzione (chiave del backlink).
@@ -116,7 +125,7 @@ export default function ShareHighlight() {
   const enc = encodeURIComponent;
   // Messaggio: la citazione tra virgolette + firma. Il link lo aggiunge la rete
   // (parametro url) così l'anteprima con la nostra OG image resta pulita.
-  const msg = `«${quote}» — ${it ? "vía Cuentas Claras" : "vía Cuentas Claras"}`;
+  const msg = `«${quote}» — ${it ? "via Cuentas Claras" : "vía Cuentas Claras"}`;
 
   const links: { name: string; label: string; href: string; bg: string }[] = [
     { name: "X", label: "X", href: `https://twitter.com/intent/tweet?text=${enc(msg)}&url=${enc(url)}`, bg: "#000" },
@@ -145,7 +154,7 @@ export default function ShareHighlight() {
       style={{ left: pos.x, top: pos.y - 10 }}
     >
       <div className="flex items-center gap-1 rounded-full border border-[var(--panel-border)] bg-[#0b1020]/95 backdrop-blur px-1.5 py-1 shadow-[0_8px_30px_rgba(0,0,0,.5)]">
-        <span className="pl-2 pr-1 text-[10px] font-semibold uppercase tracking-widest text-cyan/80 hidden sm:inline">
+        <span className="pl-2 pr-1 text-xs font-semibold uppercase tracking-widest text-cyan/80 hidden sm:inline">
           {it ? "Condividi" : "Compartir"}
         </span>
         {canNative && (
@@ -166,7 +175,7 @@ export default function ShareHighlight() {
             onClick={() => setTimeout(hide, 0)}
             aria-label={l.label}
             title={l.label}
-            className="inline-flex items-center justify-center w-8 h-8 rounded-full text-white text-[11px] font-bold hover:brightness-125 transition"
+            className="inline-flex items-center justify-center w-8 h-8 rounded-full text-white text-xs font-bold hover:brightness-125 transition"
             style={{ background: l.bg }}
           >
             {l.name === "X" ? "𝕏" : l.name[0]}

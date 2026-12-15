@@ -35,11 +35,11 @@ function Inner() {
           as="h1"
           src="/photos/spain-stadium.jpg"
           alt={t("Estadio del Mundial", "Stadio dei Mondiali")}
-          kicker={t("🏆 Mundial 2026 · cifras oficiales FIFA", "🏆 Mondiali 2026 · cifre ufficiali FIFA")}
+          kicker={t("🏆 España, campeona del mundo · cifras oficiales FIFA", "🏆 Spagna campione del mondo · cifre ufficiali FIFA")}
           title={t("EL MUNDIAL 2026:", "I MONDIALI 2026:")}
           highlight={t("CUÁNTO SE GANA", "QUANTO SI GUADAGNA")}
           stat="50 mln $"
-          statLabel={t("para el campeón (récord histórico)", "per chi vince (record storico)")}
+          statLabel={t("para España, la campeona (récord histórico)", "alla Spagna campione (record storico)")}
           accent="#fdd663"
           accent2="#34d399"
         />
@@ -47,17 +47,21 @@ function Inner() {
       <header className="pt-5">
         <p className="text-sm md:text-base text-muted max-w-2xl">
           {t(
-            "Cuánto reparte la FIFA en el Mundial 2026: el premio para el campeón, para cada selección y el montante total. Solo cifras oficiales de la FIFA (en dólares, como las publica).",
-            "Quanto distribuisce la FIFA ai Mondiali 2026: il premio per chi vince, per ogni nazionale e il montepremi totale. Solo cifre ufficiali FIFA (in dollari, come le pubblica).",
+            "España ganó el Mundial 2026: 1-0 a Argentina en la prórroga, el 19 de julio, en Nueva York Nueva Jersey. ¿Cuánto le paga la FIFA? Aquí tienes el premio del campeón, el de cada selección y el montante total. Solo cifras oficiales de la FIFA (en dólares, como las publica).",
+            "La Spagna ha vinto i Mondiali 2026: 1-0 all'Argentina ai supplementari, il 19 luglio, a New York New Jersey. Quanto le paga la FIFA? Qui trovi il premio del campione, quello di ogni nazionale e il montepremi totale. Solo cifre ufficiali FIFA (in dollari, come le pubblica).",
           )}
+        </p>
+        <p className="text-[11px] text-muted mt-2">
+          {t("Fuente del resultado: ", "Fonte del risultato: ")}
+          <a href="https://inside.fifa.com/es/news/espana-campeona-mundial-2026-nueva-york-nueva-jersey" target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">FIFA</a>.
         </p>
       </header>
 
       <div className="mt-5">
         <SimpleExplainer title={t("En cristiano", "In parole semplici")} by={t("te lo explica Claro", "te lo spiega Claro")}>
           <p>{t(
-            "La FIFA paga a las federaciones (no a los jugadores). Cada selección que llega al Mundial cobra un mínimo por participar; cuanto más lejos llega, más gana. El campeón se lleva el premio gordo.",
-            "La FIFA paga alle federazioni (non ai giocatori). Ogni nazionale che arriva al Mondiale prende un minimo per partecipare; più va avanti, più guadagna. Chi vince si prende il premio grosso.",
+            "La FIFA paga a las federaciones, no a los jugadores. Cada selección que llega al Mundial cobra un mínimo por participar. Cuanto más lejos llega, más gana. El premio gordo, 50 millones de dólares, va a la RFEF, la federación española. Lo que reciben los jugadores lo decide luego la federación.",
+            "La FIFA paga le federazioni, non i giocatori. Ogni nazionale che arriva al Mondiale prende un minimo per partecipare. Più va avanti, più guadagna. Il premio grosso, 50 milioni di dollari, va alla RFEF, la federazione spagnola. Quanto arriva ai giocatori lo decide poi la federazione.",
           )}</p>
         </SimpleExplainer>
       </div>
@@ -99,7 +103,7 @@ function Inner() {
         </p>
       </section>
 
-      <ShareBar className="mt-6" text={t("🏆 El campeón del Mundial 2026 gana 50 millones de $ de la FIFA (total 655 mln). 👀 Cifras oficiales", "🏆 Chi vince i Mondiali 2026 guadagna 50 milioni di $ dalla FIFA (totale 655 mln). 👀 Cifre ufficiali")} />
+      <ShareBar className="mt-6" text={t("🏆 España, campeona del Mundial 2026: la FIFA le paga 50 millones de $ (total 655 mln). Los cobra la federación, no los jugadores. 👀 Cifras oficiales", "🏆 La Spagna campione del mondo 2026: la FIFA le paga 50 milioni di $ (totale 655 mln). Li incassa la federazione, non i giocatori. 👀 Cifre ufficiali")} />
 
       {/* vs 2022 */}
       <section className="mt-10 glass p-5">
@@ -118,15 +122,15 @@ function Inner() {
         <div className="space-y-2.5">
           {(it
             ? [
-                { q: "Quanto guadagna chi vince il Mondiale 2026?", a: "La federazione campione riceve 50 milioni di dollari dalla FIFA, il premio più alto di sempre (era 42 mln $ per l'Argentina nel 2022)." },
-                { q: "Qual è il montepremi totale dei Mondiali 2026?", a: "655 milioni di dollari di premi, più 72 milioni (1,5 mln a squadra) per le spese di preparazione: in tutto 727 milioni di dollari, ripartiti tra le 48 nazionali." },
-                { q: "Quanto prende una squadra eliminata subito?", a: "Almeno 10,5 milioni di dollari: 9 milioni di premio (33º-48º posto) più 1,5 milioni per la preparazione." },
+                { q: "Quanto incassa la Spagna per aver vinto il Mondiale 2026?", a: "La Spagna ha vinto la finale il 19 luglio 2026: 1-0 all'Argentina ai supplementari. Da campione, la FIFA le paga 50 milioni di dollari, il premio più alto di sempre (erano 42 mln $ per l'Argentina nel 2022). Quei soldi li incassa la RFEF, la federazione spagnola, non i giocatori." },
+                { q: "Qual è stato il montepremi totale dei Mondiali 2026?", a: "655 milioni di dollari di premi, più 72 milioni (1,5 mln a squadra) per le spese di preparazione: in tutto 727 milioni di dollari, ripartiti tra le 48 nazionali." },
+                { q: "Quanto ha preso una squadra eliminata subito?", a: "Almeno 10,5 milioni di dollari: 9 milioni di premio (33º-48º posto) più 1,5 milioni per la preparazione." },
                 { q: "La FIFA paga i giocatori?", a: "No: la FIFA paga le federazioni. Poi ogni federazione decide quanto girare a giocatori e staff." },
               ]
             : [
-                { q: "¿Cuánto gana el que gana el Mundial 2026?", a: "La federación campeona recibe 50 millones de dólares de la FIFA, el premio más alto de la historia (fueron 42 mln $ para Argentina en 2022)." },
-                { q: "¿Cuál es el montante total del Mundial 2026?", a: "655 millones de dólares en premios, más 72 millones (1,5 mln por equipo) para gastos de preparación: en total 727 millones de dólares, repartidos entre las 48 selecciones." },
-                { q: "¿Cuánto cobra una selección eliminada pronto?", a: "Al menos 10,5 millones de dólares: 9 millones de premio (puesto 33º-48º) más 1,5 millones para la preparación." },
+                { q: "¿Cuánto cobra España por ganar el Mundial 2026?", a: "España ganó la final el 19 de julio de 2026: 1-0 a Argentina en la prórroga. Como campeona, la FIFA le paga 50 millones de dólares, el premio más alto de la historia (fueron 42 mln $ para Argentina en 2022). Ese dinero lo cobra la RFEF, la federación, no los jugadores." },
+                { q: "¿Cuál fue el montante total del Mundial 2026?", a: "655 millones de dólares en premios, más 72 millones (1,5 mln por equipo) para gastos de preparación: en total 727 millones de dólares, repartidos entre las 48 selecciones." },
+                { q: "¿Cuánto cobró una selección eliminada pronto?", a: "Al menos 10,5 millones de dólares: 9 millones de premio (puesto 33º-48º) más 1,5 millones para la preparación." },
                 { q: "¿La FIFA paga a los jugadores?", a: "No: la FIFA paga a las federaciones. Luego cada federación decide cuánto da a jugadores y cuerpo técnico." },
               ]
           ).map((f, i) => (
@@ -139,13 +143,13 @@ function Inner() {
       </section>
 
       <nav className="mt-10 flex flex-wrap gap-3">
-        <Link href="/champions-league/" className="px-5 py-2.5 rounded-full font-medium text-[#05070f] bg-gradient-to-r from-cyan to-violet hover:brightness-110 transition inline-block">
+        <Link href={it ? "/premi-champions-league/" : "/champions-league/"} className="px-5 py-2.5 rounded-full font-medium text-[#05070f] bg-gradient-to-r from-cyan to-violet hover:brightness-110 transition inline-block">
           {t("🏆 Los premios de la Champions →", "🏆 I premi della Champions →")}
         </Link>
-        <Link href="/eurocopa/" className="px-5 py-2.5 rounded-full font-medium border border-[var(--panel-border)] hover:border-cyan transition inline-block">
+        <Link href={it ? "/premi-europei/" : "/eurocopa/"} className="px-5 py-2.5 rounded-full font-medium border border-[var(--panel-border)] hover:border-cyan transition inline-block">
           {t("Los premios de la Eurocopa", "I premi degli Europei")}
         </Link>
-        <Link href="/futbol/" className="px-5 py-2.5 rounded-full font-medium border border-[var(--panel-border)] hover:border-cyan transition inline-block">
+        <Link href={it ? "/calcio/" : "/futbol/"} className="px-5 py-2.5 rounded-full font-medium border border-[var(--panel-border)] hover:border-cyan transition inline-block">
           {t("Los clubes (LaLiga, Serie A)", "I club (LaLiga, Serie A)")}
         </Link>
       </nav>

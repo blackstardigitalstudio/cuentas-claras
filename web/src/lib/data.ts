@@ -38,7 +38,9 @@ const ES_POP = esPopulation as Record<string, number>;
 export const DATA_YEAR = 2024;
 export const DATA_IS_SAMPLE = true;
 export const DATA_SOURCE_URL =
-  "https://datos.gob.es/es/catalogo/e05188501-presupuestos-y-liquidaciones-de-las-entidades-locales-datos-individuales";
+  // Stesso dataset di Hacienda: l'editore su datos.gob.es ha cambiato codice
+  // (e05188501 → e05250001) e il vecchio indirizzo dava 404. Verificato 200 il 14/12/2026.
+  "https://datos.gob.es/es/catalogo/e05250001-presupuestos-y-liquidaciones-de-las-entidades-locales-datos-individuales";
 
 export type CategoryDatum = {
   key: string;

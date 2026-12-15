@@ -38,7 +38,7 @@ export default function ShareFact({ text, lang = "it", className = "" }: { text:
       type="button"
       onClick={share}
       aria-label={it ? "Condividi questo dato" : "Compartir este dato"}
-      className={`inline-flex items-center gap-1.5 h-8 px-2.5 rounded-full text-[11px] font-semibold border border-[var(--panel-border)] text-muted hover:text-fg hover:border-cyan transition cursor-pointer ${className}`}
+      className={`inline-flex items-center gap-1.5 h-11 px-3 rounded-full text-xs font-semibold border border-[var(--panel-border)] text-muted hover:text-fg hover:border-cyan transition cursor-pointer ${className}`}
     >
       {done ? (
         <>✓ {it ? "Copiato" : "Copiado"}</>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Mascot from "./Mascot";
 
@@ -26,42 +26,75 @@ const TOUR: Record<Lang, string[]> = {
   ],
 };
 
+// Estado del navegador leído con useSyncExternalStore: en el servidor (y al
+// hidratar) Claro está oculto y en español, igual que el HTML estático; justo
+// después React lo pinta con el valor real. Sin setState dentro de efectos.
+const offListeners = new Set<() => void>();
+const subscribeOff = (cb: () => void) => {
+  offListeners.add(cb);
+  window.addEventListener("storage", cb);
+  return () => { offListeners.delete(cb); window.removeEventListener("storage", cb); };
+};
+const readOff = () => { try { return window.localStorage.getItem("cc-mascot-off") === "1"; } catch { return false; } };
+const subscribeLang = (cb: () => void) => {
+  const obs = new MutationObserver(cb);
+  obs.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  return () => obs.disconnect();
+};
+const readLang = (): Lang => (document.documentElement.lang === "it" ? "it" : "es");
+const MOBILE_Q = "(max-width: 640px)";
+const yes = () => true;
+const esLang = (): Lang => "es";
+
 export default function MascotGuide() {
   const pathname = usePathname() || "/";
   const router = useRouter();
-  const [lang, setLang] = useState<Lang>("es");
-  const [open, setOpen] = useState(false);
-  const [hidden, setHidden] = useState(true);
+  const lang = useSyncExternalStore(subscribeLang, readLang, esLang);
+  const hidden = useSyncExternalStore(subscribeOff, readOff, yes);
+  // El panel recuerda en qué página se abrió: al cambiar de página se cierra solo.
+  const [openAt, setOpenAt] = useState<string | null>(null);
+  const open = openAt === pathname;
+  const setOpen = (v: boolean) => setOpenAt(v ? pathname : null);
+  // Móvil, home, primera visita: una burbuja pequeña sobre Claro (nunca el tour
+  // entero encima de los contenidos).
+  const [peekAt, setPeekAt] = useState<string | null>(null);
+  const peek = peekAt === pathname && !open;
   const [hop, setHop] = useState(false);
   const [tourStep, setTourStep] = useState(-1);
   const [ans, setAns] = useState(-1);
 
+  // El panel se abre solo ÚNICAMENTE en la home y en pantallas grandes (el tour,
+  // la primera vez). En el móvil o en otras páginas Claro espera a que lo toques.
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    if (window.localStorage.getItem("cc-mascot-off") === "1") { setHidden(true); return; }
-    setHidden(false);
-    const read = () => setLang(document.documentElement.lang === "it" ? "it" : "es");
-    read();
-    const obs = new MutationObserver(read);
-    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
-    const tourDone = window.localStorage.getItem("cc-mascot-tour-done") === "1";
+    if (hidden) return;
+    let tourDone = false;
+    try { tourDone = window.localStorage.getItem("cc-mascot-tour-done") === "1"; } catch {}
     const onHome = window.location.pathname === "/" || window.location.pathname === "";
-    const greeted = window.sessionStorage.getItem("cc-mascot-greeted") === "1";
-    const t = setTimeout(() => {
-      if (!tourDone && onHome) { setTourStep(0); setOpen(true); }
-      else if (!greeted) { setOpen(true); try { window.sessionStorage.setItem("cc-mascot-greeted", "1"); } catch {} }
-    }, 1600);
-    return () => { obs.disconnect(); clearTimeout(t); };
-  }, []);
-
-  // Cierra el panel al cambiar de página.
-  useEffect(() => { setOpen(false); setAns(-1); }, [pathname]);
+    if (tourDone || !onHome) return;
+    const home = window.location.pathname || "/";
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    timers.push(setTimeout(() => {
+      if (window.matchMedia(MOBILE_Q).matches) {
+        setPeekAt(home);
+        try { window.localStorage.setItem("cc-mascot-tour-done", "1"); } catch {}
+        timers.push(setTimeout(() => setPeekAt(null), 7000));
+      } else {
+        setTourStep(0);
+        setOpenAt(home);
+      }
+    }, 1600));
+    return () => timers.forEach(clearTimeout);
+  }, [hidden]);
 
   const doHop = () => { setHop(true); setTimeout(() => setHop(false), 620); };
-  const toggle = () => { setOpen((o) => !o); setAns(-1); doHop(); };
+  const toggle = () => { setOpen(!open); setPeekAt(null); setAns(-1); doHop(); };
   const endTour = () => { setTourStep(-1); try { window.localStorage.setItem("cc-mascot-tour-done", "1"); } catch {} };
   const nextTour = () => { doHop(); if (tourStep + 1 < TOUR[lang].length) setTourStep((s) => s + 1); else endTour(); };
-  const turnOff = () => { setOpen(false); setHidden(true); try { window.localStorage.setItem("cc-mascot-off", "1"); } catch {} };
+  const turnOff = () => {
+    setOpen(false);
+    try { window.localStorage.setItem("cc-mascot-off", "1"); } catch {}
+    offListeners.forEach((cb) => cb());
+  };
 
   // --- acciones que HACEN cosas ---
   const flash = (el: Element | null) => {
@@ -183,7 +216,7 @@ export default function MascotGuide() {
     <div className="fixed z-[60] right-3 bottom-3 sm:right-5 sm:bottom-5 flex flex-col items-end gap-2 pointer-events-none">
       {open && (
         <div className="mascot-bubble-in pointer-events-auto absolute bottom-full right-0 mb-2 w-[86vw] max-w-[20rem] glass px-4 py-3.5 rounded-2xl rounded-br-sm shadow-[0_18px_50px_-18px_rgba(0,0,0,0.75)]">
-          <button onClick={() => (inTour ? endTour() : setOpen(false))} aria-label={it ? "Chiudi" : "Cerrar"} className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-[#0b1226] border border-[var(--panel-border)] text-muted hover:text-fg text-sm leading-none">×</button>
+          <button onClick={() => (inTour ? endTour() : setOpen(false))} aria-label={it ? "Chiudi" : "Cerrar"} className="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-[#0b1226] border border-[var(--panel-border)] text-muted hover:text-fg text-sm leading-none">×</button>
 
           {inTour ? (
             <>
@@ -196,7 +229,7 @@ export default function MascotGuide() {
                   {tourStep + 1 < steps.length ? (it ? "Avanti →" : "Siguiente →") : (it ? "Iniziamo!" : "¡Vamos!")}
                 </button>
               </div>
-              <button onClick={endTour} className="mt-1.5 text-[11px] text-muted/70 hover:text-muted underline">{it ? "salta il tour" : "saltar el tour"}</button>
+              <button onClick={endTour} className="mt-1 py-2 text-xs text-muted hover:text-fg underline">{it ? "salta il tour" : "saltar el tour"}</button>
             </>
           ) : (
             <>
@@ -216,16 +249,29 @@ export default function MascotGuide() {
                   </li>
                 ))}
               </ul>
-              <button onClick={turnOff} className="mt-1.5 text-[11px] text-muted/70 hover:text-muted underline">{it ? "non mostrarmi più" : "no mostrar más"}</button>
+              <button onClick={turnOff} className="mt-1 py-2 text-xs text-muted hover:text-fg underline">{it ? "non mostrarmi più" : "no mostrar más"}</button>
             </>
           )}
         </div>
       )}
 
-      <button onClick={toggle} aria-label={it ? "Claro, il tuo aiutante" : "Claro, tu ayudante"} className="pointer-events-auto mascot-bob rounded-full drop-shadow-[0_8px_24px_rgba(34,211,238,0.35)]">
-        <span className={`inline-block ${hop ? "mascot-hop" : ""}`}>
+      {peek && (
+        <button
+          onClick={toggle}
+          className="mascot-bubble-in pointer-events-auto absolute bottom-full right-0 mb-1 max-w-[11rem] glass px-3 py-2 rounded-2xl rounded-br-sm text-xs text-fg/90 text-left leading-snug shadow-[0_12px_30px_-12px_rgba(0,0,0,0.75)]"
+        >
+          {T("Ciao! Se un numero non ti è chiaro, toccami.", "¡Hola! Si un número no se entiende, tócame.")}
+        </button>
+      )}
+
+      {/* En el móvil Claro es más pequeño (no tapa el contenido) y lleva un «?». */}
+      <button onClick={toggle} aria-label={it ? "Claro, il tuo aiutante" : "Claro, tu ayudante"} aria-expanded={open} className="pointer-events-auto mascot-bob relative rounded-full drop-shadow-[0_8px_24px_rgba(34,211,238,0.35)]">
+        <span className={`inline-block origin-bottom-right scale-[0.7] sm:scale-100 -mt-[22px] -ml-[22px] sm:m-0 ${hop ? "mascot-hop" : ""}`}>
           <Mascot size={72} wave={open && !inTour && pathname === "/"} />
         </span>
+        {!open && (
+          <span aria-hidden="true" className="sm:hidden absolute top-0 left-0 w-5 h-5 rounded-full bg-cyan text-[#05070f] text-xs font-bold leading-5 text-center shadow">?</span>
+        )}
       </button>
     </div>
   );

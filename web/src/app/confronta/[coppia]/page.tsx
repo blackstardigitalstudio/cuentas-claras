@@ -83,7 +83,7 @@ export default async function ConfrontaPage({ params }: Props) {
         <h1 className="text-2xl md:text-4xl font-bold mt-1">
           <span className="neon-text">{a.name}</span> vs <span className="neon-text">{b.name}</span>
         </h1>
-        <p className="text-sm text-muted mt-2">Entrate, spese, spesa per abitante e stipendio del sindaco, uno accanto all'altro. In parole semplici: chi incassa e spende di più.</p>
+        <p className="text-sm text-muted mt-2">Entrate, spese, spesa per abitante e stipendio del sindaco, uno accanto all&apos;altro. In parole semplici: chi incassa e spende di più.</p>
       </header>
 
       <div className="glass mt-6 overflow-hidden">
@@ -104,7 +104,7 @@ export default async function ConfrontaPage({ params }: Props) {
       <div className="mt-6 flex flex-wrap gap-3">
         <Link href={`/it/${a.slug}/`} className="px-4 py-2 rounded-full text-sm font-medium border border-[var(--panel-border)] hover:border-cyan transition">Scheda di {a.name}</Link>
         <Link href={`/it/${b.slug}/`} className="px-4 py-2 rounded-full text-sm font-medium border border-[var(--panel-border)] hover:border-cyan transition">Scheda di {b.name}</Link>
-        <Link href="/confronta/" className="px-4 py-2 rounded-full text-sm font-medium text-[#05070f] bg-gradient-to-r from-cyan to-violet hover:brightness-110 transition">Confronta un'altra città →</Link>
+        <Link href="/confronta/" className="px-4 py-2 rounded-full text-sm font-medium text-[#05070f] bg-gradient-to-r from-cyan to-violet hover:brightness-110 transition">Confronta un&apos;altra città →</Link>
       </div>
 
       <p className="text-[11px] text-muted mt-8">Dati ufficiali (SIOPE · Ragioneria dello Stato; stipendio sindaco per legge; popolazione ISTAT). Ogni cifra rimanda alla fonte nella scheda della città.</p>

@@ -14,9 +14,10 @@ export default function LangSwitch() {
       {LOCALES.map((l) => (
         <button
           key={l}
+          type="button"
           onClick={() => setLocale(l)}
           aria-pressed={locale === l}
-          className={`px-3 py-1.5 transition ${
+          className={`px-3 min-h-[44px] transition ${
             locale === l ? "bg-[rgba(34,211,238,0.15)] text-fg" : "text-muted hover:text-fg"
           }`}
         >

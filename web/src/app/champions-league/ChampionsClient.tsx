@@ -151,10 +151,10 @@ function Inner() {
       </section>
 
       <nav className="mt-10 flex flex-wrap gap-3">
-        <Link href="/eurocopa/" className="px-5 py-2.5 rounded-full font-medium text-[#05070f] bg-gradient-to-r from-cyan to-violet hover:brightness-110 transition inline-block">
+        <Link href={it ? "/premi-europei/" : "/eurocopa/"} className="px-5 py-2.5 rounded-full font-medium text-[#05070f] bg-gradient-to-r from-cyan to-violet hover:brightness-110 transition inline-block">
           {t("🏆 Los premios de la Eurocopa →", "🏆 I premi degli Europei →")}
         </Link>
-        <Link href="/futbol/" className="px-5 py-2.5 rounded-full font-medium border border-[var(--panel-border)] hover:border-cyan transition inline-block">
+        <Link href={it ? "/calcio/" : "/futbol/"} className="px-5 py-2.5 rounded-full font-medium border border-[var(--panel-border)] hover:border-cyan transition inline-block">
           {t("Los clubes (LaLiga, Serie A)", "I club (LaLiga, Serie A)")}
         </Link>
       </nav>

@@ -9,98 +9,210 @@ export const dynamic = "force-static";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com";
 
+// ─── lastmod: la fecha en que la página cambió DE VERDAD ────────────────────
+// Antes todas las URLs llevaban la fecha del build (cada 2 h): Google aprende
+// que nuestro lastmod miente y deja de hacerle caso. Ahora:
+// - portada, escándalos y scandali → fecha del build (cambian con las noticias);
+// - el resto → fecha fija del último cambio real de su página o de sus datos.
+// NO se usa la fecha de los ficheros (en CI el checkout pone a todos la de hoy)
+// ni git a la hora del build.
+//
+// Cómo se sacaron (14/12/2026): `git log -1 --format=%cs -- <carpeta o fichero>`.
+// En las parejas ES↔IT que comparten el mismo *Client.tsx vale la más reciente
+// de las dos. "2026-12-14" = página cuyo contenido se ha tocado en la tanda de
+// mejoras de diciembre (aún sin commit al escribir esto).
+// ⚠️ Cuando cambies una página o sus datos, cambia aquí su fecha.
+// Sin fecha segura → sin lastmod (mejor nada que una fecha falsa).
+const HOY_LOTE = "2026-12-14";
+
+const DATA = {
+  // Fichas de ciudad ES/IT: plantilla [pais]/[ciudad] tocada en la tanda de
+  // diciembre (antes: city-extras.ts y rankings-es.json, 2026-11-12).
+  ciudades: HOY_LOTE,
+  // Comparaciones "A vs B": datos de ciudad (city-extras.ts, rankings-es.json).
+  comparaciones: "2026-11-12",
+  // Sueldo del alcalde por tamaño (ES): sueldo-alcalde/ y fasce-sindaci.ts.
+  tramosEs: "2026-10-21",
+  // Stipendio del sindaco per fascia (IT): FasciaClient.tsx toccato a dicembre.
+  fasceIt: HOY_LOTE,
+  // Partidos y clubes (/futbol/<par>/, /calcio/<par>/): ParClient.tsx tocado a diciembre.
+  futbolPares: HOY_LOTE,
+} as const;
+
+// Páginas temáticas: { ruta: fecha }. Si una ruta no está aquí, va sin lastmod.
+const PAGINAS: Record<string, string> = {
+  "/italia/": HOY_LOTE,
+  "/ranking/": "2026-11-12", // usa rankings-es.json
+  "/sueldos-alcaldes/": HOY_LOTE,
+  "/stipendi-sindaci/": "2026-12-15",
+  "/sueldos-politicos/": "2026-12-15",
+  "/stipendi-politici/": "2026-10-21",
+  "/sueldos-profesiones/": HOY_LOTE,
+  "/stipendi-professioni/": HOY_LOTE,
+  "/deuda-municipios/": HOY_LOTE,
+  "/deuda-nacional/": HOY_LOTE,
+  "/debito-pubblico/": HOY_LOTE,
+  "/fondos-europeos/": HOY_LOTE,
+  "/fondi-europei-pnrr/": HOY_LOTE,
+  "/spesa-comuni/": HOY_LOTE,
+  "/gasto-por-habitante/": "2026-11-12", // usa rankings-es.json
+  "/en-que-se-gasta-el-dinero-publico/": "2026-10-21",
+  "/dove-vanno-i-soldi-pubblici/": "2026-10-21",
+  "/cuanto-cobra-un-concejal/": "2026-10-21",
+  "/quanto-guadagna-un-consigliere-comunale/": "2026-11-05",
+  "/records/": HOY_LOTE,
+  "/record-soldi-pubblici/": HOY_LOTE,
+  "/comparar/": "2026-10-04",
+  "/confronta/": "2026-10-21",
+  "/bulos/": "2026-10-21", // bulos.json
+  "/bufale-soldi-pubblici/": "2026-10-21",
+  "/quien-lo-hace/": "2026-11-05",
+  "/chi-lo-fa/": "2026-11-05",
+  // /widget/crea/: sin historial en git todavía → sin lastmod.
+  "/futbol/": "2026-10-24",
+  "/calcio/": "2026-10-24",
+  "/futbol-mundial/": HOY_LOTE,
+  "/calcio-mondiale/": HOY_LOTE,
+  "/deuda-clubes-futbol/": "2026-10-21",
+  "/debito-club-calcio/": "2026-10-21",
+  "/mundial-2026/": HOY_LOTE,
+  "/premi-mondiali-2026/": HOY_LOTE,
+  "/champions-league/": HOY_LOTE,
+  "/premi-champions-league/": HOY_LOTE,
+  "/eurocopa/": HOY_LOTE,
+  "/premi-europei/": HOY_LOTE,
+  "/jugadores/": HOY_LOTE,
+  "/soldi-giocatori/": HOY_LOTE,
+  "/sueldos-motogp/": "2026-08-26",
+  "/stipendi-motogp/": "2026-08-26",
+  "/tasse-benzina/": "2026-08-26",
+  "/spesa-sanita/": "2026-10-04",
+  "/gasto-sanidad/": "2026-10-04",
+  "/spese-militari/": HOY_LOTE,
+  "/gasto-militar/": HOY_LOTE,
+  "/spesa-pensioni/": HOY_LOTE,
+  "/gasto-pensiones/": HOY_LOTE,
+  "/tasse-stipendio/": HOY_LOTE,
+  "/impuestos-sueldo/": HOY_LOTE,
+};
+
+// Las que cambian con cada refresco de noticias (cron cada 2 h).
+const VIVAS = new Set(["/", "/escandalos/", "/scandali-soldi-pubblici/"]);
+
+const d = (s: string) => new Date(`${s}T00:00:00Z`);
+
+/** lastmod de una página temática: build si es viva, fecha fija si la sabemos, nada si no. */
+function lm(path: string): { lastModified?: Date } {
+  if (VIVAS.has(path)) return { lastModified: new Date() };
+  const f = PAGINAS[path];
+  return f ? { lastModified: d(f) } : {};
+}
+
+type Freq = NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]>;
+
 export default function sitemap(): MetadataRoute.Sitemap {
   // El sitio usa trailingSlash:true → las URLs servidas terminan en "/".
   // El sitemap debe listar EXACTAMENTE esas (sin "/" haría un redirect 308 que
   // Google tiene que seguir; con "/" lo indexa directo).
-  const lastModified = new Date();
+  const page = (path: string, changeFrequency: Freq, priority: number, extra: Partial<MetadataRoute.Sitemap[number]> = {}) => ({
+    url: `${SITE}${path}`,
+    ...lm(path),
+    changeFrequency,
+    priority,
+    ...extra,
+  });
+  const quienLangs = { alternates: { languages: { "es-ES": `${SITE}/quien-lo-hace/`, "it-IT": `${SITE}/chi-lo-fa/` } } };
+
   const urls: MetadataRoute.Sitemap = [
-    { url: `${SITE}/`, lastModified, changeFrequency: "daily", priority: 1 },
-    { url: `${SITE}/italia/`, lastModified, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${SITE}/ranking/`, lastModified, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${SITE}/sueldos-alcaldes/`, lastModified, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${SITE}/sueldos-politicos/`, lastModified, changeFrequency: "weekly", priority: 0.85 },
-    { url: `${SITE}/sueldos-profesiones/`, lastModified, changeFrequency: "weekly", priority: 0.85 },
-    { url: `${SITE}/deuda-municipios/`, lastModified, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${SITE}/deuda-nacional/`, lastModified, changeFrequency: "weekly", priority: 0.85 },
-    { url: `${SITE}/fondos-europeos/`, lastModified, changeFrequency: "weekly", priority: 0.85 },
-    { url: `${SITE}/spesa-comuni/`, lastModified, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${SITE}/gasto-por-habitante/`, lastModified, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${SITE}/en-que-se-gasta-el-dinero-publico/`, lastModified, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${SITE}/dove-vanno-i-soldi-pubblici/`, lastModified, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${SITE}/cuanto-cobra-un-concejal/`, lastModified, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${SITE}/quanto-guadagna-un-consigliere-comunale/`, lastModified, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${SITE}/records/`, lastModified, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${SITE}/comparar/`, lastModified, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${SITE}/confronta/`, lastModified, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${SITE}/bulos/`, lastModified, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${SITE}/quien-lo-hace/`, lastModified, changeFrequency: "yearly", priority: 0.5, alternates: { languages: { "es-ES": `${SITE}/quien-lo-hace/`, "it-IT": `${SITE}/chi-lo-fa/` } } },
-    { url: `${SITE}/chi-lo-fa/`, lastModified, changeFrequency: "yearly", priority: 0.5, alternates: { languages: { "es-ES": `${SITE}/quien-lo-hace/`, "it-IT": `${SITE}/chi-lo-fa/` } } },
-    { url: `${SITE}/widget/crea/`, lastModified, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${SITE}/futbol/`, lastModified, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${SITE}/futbol-mundial/`, lastModified, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${SITE}/deuda-clubes-futbol/`, lastModified, changeFrequency: "weekly", priority: 0.85 },
-    { url: `${SITE}/debito-club-calcio/`, lastModified, changeFrequency: "weekly", priority: 0.85 },
-    { url: `${SITE}/mundial-2026/`, lastModified, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${SITE}/champions-league/`, lastModified, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${SITE}/eurocopa/`, lastModified, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${SITE}/jugadores/`, lastModified, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${SITE}/escandalos/`, lastModified, changeFrequency: "hourly", priority: 0.8 },
-    { url: `${SITE}/sueldos-motogp/`, lastModified, changeFrequency: "weekly", priority: 0.8 },
+    page("/", "daily", 1),
+    page("/italia/", "weekly", 0.9),
+    page("/ranking/", "weekly", 0.9),
+    page("/sueldos-alcaldes/", "weekly", 0.9),
+    page("/sueldos-politicos/", "weekly", 0.85),
+    page("/sueldos-profesiones/", "weekly", 0.85),
+    page("/deuda-municipios/", "weekly", 0.9),
+    page("/deuda-nacional/", "weekly", 0.85),
+    page("/fondos-europeos/", "weekly", 0.85),
+    page("/spesa-comuni/", "weekly", 0.9),
+    page("/gasto-por-habitante/", "weekly", 0.9),
+    page("/en-que-se-gasta-el-dinero-publico/", "monthly", 0.8),
+    page("/dove-vanno-i-soldi-pubblici/", "monthly", 0.8),
+    page("/cuanto-cobra-un-concejal/", "monthly", 0.7),
+    page("/quanto-guadagna-un-consigliere-comunale/", "monthly", 0.7),
+    page("/records/", "weekly", 0.8),
+    page("/comparar/", "weekly", 0.8),
+    page("/confronta/", "weekly", 0.8),
+    page("/bulos/", "weekly", 0.8),
+    page("/quien-lo-hace/", "yearly", 0.5, quienLangs),
+    page("/chi-lo-fa/", "yearly", 0.5, quienLangs),
+    page("/widget/crea/", "monthly", 0.6),
+    page("/futbol/", "weekly", 0.8),
+    page("/futbol-mundial/", "weekly", 0.8),
+    page("/deuda-clubes-futbol/", "weekly", 0.85),
+    page("/debito-club-calcio/", "weekly", 0.85),
+    page("/mundial-2026/", "weekly", 0.8),
+    page("/champions-league/", "weekly", 0.8),
+    page("/eurocopa/", "weekly", 0.8),
+    page("/jugadores/", "weekly", 0.8),
+    page("/escandalos/", "hourly", 0.8),
+    page("/sueldos-motogp/", "weekly", 0.8),
     // Una página por cada tamaño de municipio: es como busca la gente de verdad
     // ("cuánto cobra un alcalde de un pueblo de 500 habitantes").
     ...TAGLIE_ES.map((t) => ({
       url: `${SITE}/sueldo-alcalde/${t}-habitantes/`,
-      lastModified,
+      lastModified: d(DATA.tramosEs),
       changeFrequency: "monthly" as const,
       priority: 0.85,
     })),
     // Versioni ITALIANE delle pagine tematiche (URL e metadati in italiano, così
     // Google le mostra a chi cerca in italiano). Contenuto equivalente allo
     // spagnolo, collegate tra loro con hreflang.
-    { url: `${SITE}/stipendi-politici/`, lastModified, changeFrequency: "weekly", priority: 0.85 },
-    { url: `${SITE}/stipendi-sindaci/`, lastModified, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${SITE}/stipendi-motogp/`, lastModified, changeFrequency: "weekly", priority: 0.8 },
+    page("/stipendi-politici/", "weekly", 0.85),
+    page("/stipendi-sindaci/", "weekly", 0.9),
+    page("/stipendi-motogp/", "weekly", 0.8),
     // Una pagina per ogni dimensione di comune: e' cosi' che la gente cerca
     // davvero ("stipendio sindaco 10.000 abitanti"), non in modo generico.
     ...TAGLIE_IT.map((t) => ({
       url: `${SITE}/stipendio-sindaco/${t}-abitanti/`,
-      lastModified,
+      lastModified: d(DATA.fasceIt),
       changeFrequency: "monthly" as const,
       priority: 0.85,
     })),
-    { url: `${SITE}/calcio-mondiale/`, lastModified, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${SITE}/bufale-soldi-pubblici/`, lastModified, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${SITE}/scandali-soldi-pubblici/`, lastModified, changeFrequency: "hourly", priority: 0.8 },
-    { url: `${SITE}/tasse-benzina/`, lastModified, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${SITE}/spesa-sanita/`, lastModified, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${SITE}/gasto-sanidad/`, lastModified, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${SITE}/spese-militari/`, lastModified, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${SITE}/gasto-militar/`, lastModified, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${SITE}/spesa-pensioni/`, lastModified, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${SITE}/gasto-pensiones/`, lastModified, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${SITE}/tasse-stipendio/`, lastModified, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${SITE}/impuestos-sueldo/`, lastModified, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${SITE}/stipendi-professioni/`, lastModified, changeFrequency: "weekly", priority: 0.85 },
-    { url: `${SITE}/debito-pubblico/`, lastModified, changeFrequency: "weekly", priority: 0.85 },
-    { url: `${SITE}/fondi-europei-pnrr/`, lastModified, changeFrequency: "weekly", priority: 0.85 },
-    { url: `${SITE}/soldi-giocatori/`, lastModified, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${SITE}/premi-champions-league/`, lastModified, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${SITE}/premi-europei/`, lastModified, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${SITE}/premi-mondiali-2026/`, lastModified, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${SITE}/calcio/`, lastModified, changeFrequency: "weekly", priority: 0.85 },
-    { url: `${SITE}/record-soldi-pubblici/`, lastModified, changeFrequency: "weekly", priority: 0.8 },
+    page("/calcio-mondiale/", "weekly", 0.8),
+    page("/bufale-soldi-pubblici/", "weekly", 0.8),
+    page("/scandali-soldi-pubblici/", "hourly", 0.8),
+    page("/tasse-benzina/", "weekly", 0.9),
+    page("/spesa-sanita/", "weekly", 0.9),
+    page("/gasto-sanidad/", "weekly", 0.9),
+    page("/spese-militari/", "weekly", 0.9),
+    page("/gasto-militar/", "weekly", 0.9),
+    page("/spesa-pensioni/", "weekly", 0.9),
+    page("/gasto-pensiones/", "weekly", 0.9),
+    page("/tasse-stipendio/", "weekly", 0.9),
+    page("/impuestos-sueldo/", "weekly", 0.9),
+    page("/stipendi-professioni/", "weekly", 0.85),
+    page("/debito-pubblico/", "weekly", 0.85),
+    page("/fondi-europei-pnrr/", "weekly", 0.85),
+    page("/soldi-giocatori/", "weekly", 0.8),
+    page("/premi-champions-league/", "weekly", 0.8),
+    page("/premi-europei/", "weekly", 0.8),
+    page("/premi-mondiali-2026/", "weekly", 0.8),
+    page("/calcio/", "weekly", 0.85),
+    page("/record-soldi-pubblici/", "weekly", 0.8),
   ];
+
   // Páginas de comparación "X vs Y" (mismas listas que las rutas /comparar y /confronta).
+  const cmpDate = d(DATA.comparaciones);
   const addPairs = (list: string[], base: string) => {
     for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
-      urls.push({ url: `${SITE}/${base}/${list[i]}-vs-${list[j]}/`, lastModified, changeFrequency: "monthly", priority: 0.5 });
+      urls.push({ url: `${SITE}/${base}/${list[i]}-vs-${list[j]}/`, lastModified: cmpDate, changeFrequency: "monthly", priority: 0.5 });
     }
   };
   addPairs(CMP_ES, "comparar");
   addPairs(CMP_IT, "confronta");
 
   // Comparaciones de clubes de fútbol (X vs Y).
+  const futDate = d(DATA.futbolPares);
   const clubs = CLUB_COMPARE_SLUGS.filter((s) => CLUBS[s]);
   // Las parejas con partido en el calendario tienen versión ES (/futbol/) e IT (/calcio/).
   const matchLangs = (par: string) => ({ languages: { "es-ES": `${SITE}/futbol/${par}/`, "it-IT": `${SITE}/calcio/${par}/` } });
@@ -108,16 +220,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (let i = 0; i < clubs.length; i++) for (let j = i + 1; j < clubs.length; j++) {
     const par = `${clubs[i]}-vs-${clubs[j]}`;
     futbolPairs.add(par);
-    urls.push({ url: `${SITE}/futbol/${par}/`, lastModified, changeFrequency: "monthly", priority: 0.5, ...(MATCH_PAIRS.includes(par) ? { alternates: matchLangs(par) } : {}) });
+    urls.push({ url: `${SITE}/futbol/${par}/`, lastModified: futDate, changeFrequency: "monthly", priority: 0.5, ...(MATCH_PAIRS.includes(par) ? { alternates: matchLangs(par) } : {}) });
   }
   // Partidos próximos (LaLiga + Serie A): página ES + página IT.
   for (const par of MATCH_PAIRS) {
-    if (!futbolPairs.has(par)) urls.push({ url: `${SITE}/futbol/${par}/`, lastModified, changeFrequency: "weekly", priority: 0.6, alternates: matchLangs(par) });
-    urls.push({ url: `${SITE}/calcio/${par}/`, lastModified, changeFrequency: "weekly", priority: 0.6, alternates: matchLangs(par) });
+    if (!futbolPairs.has(par)) urls.push({ url: `${SITE}/futbol/${par}/`, lastModified: futDate, changeFrequency: "weekly", priority: 0.6, alternates: matchLangs(par) });
+    urls.push({ url: `${SITE}/calcio/${par}/`, lastModified: futDate, changeFrequency: "weekly", priority: 0.6, alternates: matchLangs(par) });
   }
   // Fichas de un solo club.
-  for (const s of CLUB_PAGE_SLUGS) urls.push({ url: `${SITE}/futbol/${s}/`, lastModified, changeFrequency: "monthly", priority: 0.6 });
+  for (const s of CLUB_PAGE_SLUGS) urls.push({ url: `${SITE}/futbol/${s}/`, lastModified: futDate, changeFrequency: "monthly", priority: 0.6 });
 
+  const cityDate = d(DATA.ciudades);
   const seen = new Set<string>();
   for (const p of ["es", "it"] as CountryCode[]) {
     for (const r of Object.values(COUNTRIES[p].regions)) {
@@ -131,7 +244,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       seen.add(key);
       urls.push({
         url: `${SITE}/${p}/${r.slug}/`,
-        lastModified,
+        lastModified: cityDate,
         changeFrequency: "monthly",
         priority: 0.7,
       });

@@ -5,3 +5,10 @@
 /it/  /italia/   301
 /es   /          301
 /es/  /          301
+
+# Le pagine per fascia (/stipendio-sindaco/15000-abitanti/) esistono, l'indice no:
+# chi accorcia l'indirizzo finiva sulla 404. Lo mandiamo alla tabella completa.
+/stipendio-sindaco    /stipendi-sindaci/   301
+/stipendio-sindaco/   /stipendi-sindaci/   301
+/sueldo-alcalde       /sueldos-alcaldes/   301
+/sueldo-alcalde/      /sueldos-alcaldes/   301

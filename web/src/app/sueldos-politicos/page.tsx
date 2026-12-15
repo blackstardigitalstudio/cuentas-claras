@@ -6,7 +6,7 @@ import { FAQ_ES, RISPOSTA_ES, faqLd } from "./faq";
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com";
 
 export const metadata: Metadata = {
-  title: "¿Cuánto cobra un político en España? Presidente: 95.944 €",
+  title: "¿Cuánto cobra un político en España? Del presidente al diputado",
   description:
     "¿Cuánto cobra un político en España? Presidente del Gobierno: 95.944 € al año. Diputado: 3.366,99 € al mes de base. ¿Y tu alcalde? Hay alguno que cobra más que el presidente.",
   keywords: [

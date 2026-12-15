@@ -23,6 +23,10 @@ Cuentas Claras no es un medio de opinión: publica datos oficiales y los explica
 - [Fondos europeos](https://www.cuentas-clara.com/fondos-europeos/)
 - [Impuestos sobre el sueldo](https://www.cuentas-clara.com/impuestos-sueldo/)
 - [Sueldos por profesión](https://www.cuentas-clara.com/sueldos-profesiones/)
+- [Gasto militar](https://www.cuentas-clara.com/gasto-militar/): cuánto gasta España en defensa (OTAN, SIPRI, La Moncloa)
+- [Récords del dinero público](https://www.cuentas-clara.com/records/)
+- [Bulos sobre el dinero público](https://www.cuentas-clara.com/bulos/): lo que circula y qué dicen los datos oficiales
+- [Escándalos](https://www.cuentas-clara.com/escandalos/): noticias sobre dinero público, actualizadas cada 2 horas
 
 ## Italia
 
@@ -37,12 +41,25 @@ Cuentas Claras no es un medio de opinión: publica datos oficiales y los explica
 - [Spesa per pensioni](https://www.cuentas-clara.com/spesa-pensioni/) · [Spesa sanitaria](https://www.cuentas-clara.com/spesa-sanita/)
 - [Fondi europei e PNRR](https://www.cuentas-clara.com/fondi-europei-pnrr/)
 - [Tasse sullo stipendio](https://www.cuentas-clara.com/tasse-stipendio/) · [Tasse sulla benzina](https://www.cuentas-clara.com/tasse-benzina/)
+- [Stipendi per professione](https://www.cuentas-clara.com/stipendi-professioni/)
+- [Spese militari](https://www.cuentas-clara.com/spese-militari/): quanto spende l'Italia per la difesa (NATO, SIPRI)
+- [Record dei soldi pubblici](https://www.cuentas-clara.com/record-soldi-pubblici/)
+- [Bufale sui soldi pubblici](https://www.cuentas-clara.com/bufale-soldi-pubblici/): cosa gira e cosa dicono i dati ufficiali
+- [Scandali](https://www.cuentas-clara.com/scandali-soldi-pubblici/): notizie sui soldi pubblici, aggiornate ogni 2 ore
 
 ## Fútbol / Calcio
 
 - [El dinero de los clubes de fútbol](https://www.cuentas-clara.com/futbol/) · [I soldi del calcio](https://www.cuentas-clara.com/calcio/)
 - [Deuda de los clubes](https://www.cuentas-clara.com/deuda-clubes-futbol/) · [Debito dei club](https://www.cuentas-clara.com/debito-club-calcio/)
 - [Premios de la Champions League](https://www.cuentas-clara.com/champions-league/) · [Premi Champions League](https://www.cuentas-clara.com/premi-champions-league/)
+- [Premios de la Eurocopa](https://www.cuentas-clara.com/eurocopa/) · [Premi degli Europei](https://www.cuentas-clara.com/premi-europei/)
+- [Premios del Mundial 2026](https://www.cuentas-clara.com/mundial-2026/) · [Premi dei Mondiali 2026](https://www.cuentas-clara.com/premi-mondiali-2026/)
+- [El dinero de los jugadores](https://www.cuentas-clara.com/jugadores/) · [I soldi dei giocatori](https://www.cuentas-clara.com/soldi-giocatori/): fichajes y cláusulas oficiales; los sueldos individuales solo como estimación de prensa
+- [Sueldos de MotoGP](https://www.cuentas-clara.com/sueldos-motogp/) · [Stipendi MotoGP](https://www.cuentas-clara.com/stipendi-motogp/)
+
+## Sobre el sitio / Il sito
+
+- [Quién lo hace](https://www.cuentas-clara.com/quien-lo-hace/) · [Chi lo fa](https://www.cuentas-clara.com/chi-lo-fa/)
 
 ## Feeds
 

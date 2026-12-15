@@ -1,14 +1,19 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
 import RegionPanel from "./RegionPanel";
 import NewsByPlace from "./NewsByPlace";
 
+// Segnaposto con la stessa altezza della mappa: niente salto di layout.
+const MapPlaceholder = () => (
+  <div className="w-full h-[420px] md:h-[480px] rounded-xl bg-[var(--bg-2)] animate-pulse" />
+);
+
 // MapLibre usa WebGL → solo cliente (sin SSR).
 const RegionMapGL = dynamic(() => import("./RegionMapGL"), {
   ssr: false,
-  loading: () => <div className="w-full h-[420px] md:h-[480px] rounded-xl bg-[var(--bg-2)] animate-pulse" />,
+  loading: MapPlaceholder,
 });
 import { COUNTRIES, type CountryCode } from "@/lib/data";
 import { formatCompact } from "@/lib/format";
@@ -16,16 +21,42 @@ import { useLocale } from "@/i18n/LocaleProvider";
 
 export default function Explorer() {
   const { locale, m } = useLocale();
-  const [country, setCountry] = useState<CountryCode>("es");
+  // Para usuarios italianos, la home arranca en Italia (no en España).
+  // El locale del primer render es el mismo en servidor y cliente (LocaleProvider
+  // arranca en `force ?? "es"`), así que no hay desajuste de hidratación.
+  const [country, setCountry] = useState<CountryCode>(locale === "it" ? "it" : "es");
   const C = COUNTRIES[country];
   const [selected, setSelected] = useState<string>(C.defaultRegion);
 
-  // Para usuarios italianos, la home arranca en Italia (no en España).
-  useEffect(() => {
+  // Si el idioma cambia después (autodetección o selector), se ajusta durante el
+  // render, sin efecto: https://react.dev/learn/you-might-not-need-an-effect
+  const [prevLocale, setPrevLocale] = useState(locale);
+  if (locale !== prevLocale) {
     const c: CountryCode = locale === "it" ? "it" : "es";
+    setPrevLocale(locale);
     setCountry(c);
     setSelected(COUNTRIES[c].defaultRegion);
-  }, [locale]);
+  }
+
+  // La mapa (MapLibre + GeoJSON) pesa: se monta solo cuando su caja está a
+  // ~400 px de entrar en pantalla. Hasta entonces, segnaposto de la misma altura.
+  const mapBoxRef = useRef<HTMLDivElement>(null);
+  const [mapVisible, setMapVisible] = useState(false);
+  useEffect(() => {
+    const el = mapBoxRef.current;
+    if (!el || mapVisible) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setMapVisible(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "400px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [mapVisible]);
 
   const region = C.regions[selected] ?? C.list[0];
 
@@ -73,7 +104,9 @@ export default function Explorer() {
           </label>
         </div>
 
-        <RegionMapGL country={C} selected={selected} onSelect={setSelected} />
+        <div ref={mapBoxRef}>
+          {mapVisible ? <RegionMapGL country={C} selected={selected} onSelect={setSelected} /> : <MapPlaceholder />}
+        </div>
 
         {/* Leyenda SÚPER BÁSICA del mapa: qué significan los puntos y los colores */}
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-muted">

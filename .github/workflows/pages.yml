@@ -1,17 +1,14 @@
-name: Deploy a GitHub Pages
+name: Deploy a GitHub Pages (espejo manual)
 
-# Despliegue gratuito e inmediato en GitHub Pages.
+# Copia de respaldo en GitHub Pages, SOLO a mano (workflow_dispatch).
 # URL: https://blackstardigitalstudio.github.io/cuentas-claras/
-# (Para usar un dominio propio en Cloudflare, ver deploy.yml + DEPLOY.md.)
+# El sitio de verdad es https://www.cuentas-clara.com (Cloudflare Pages, ver
+# deploy.yml): ahí corre el refresco automático de noticias y el aviso IndexNow.
+# Este espejo ya no se despliega solo ni avisa a los buscadores: tener dos
+# copias vivas del mismo sitio solo confunde a Google.
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
-  schedule:
-    # Las noticias se sirven EN VIVO desde la función edge /api/news; este cron
-    # solo refresca el respaldo estático (SEO / primer pintado) cada 3 horas.
-    - cron: "0 */3 * * *"
 
 permissions:
   contents: read
@@ -32,10 +29,10 @@ jobs:
       # Project page: el sitio se sirve bajo /cuentas-claras/
       NEXT_PUBLIC_BASE_PATH: /cuentas-claras
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
           cache-dependency-path: web/package-lock.json
       - run: npm ci
@@ -45,9 +42,12 @@ jobs:
         run: npm run build
       - name: Evita el procesado Jekyll
         run: touch out/.nojekyll
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: web/out
+          # Desde la v4 los ficheros con punto se quedan fuera por defecto:
+          # sin esto se perderían .nojekyll y la carpeta .well-known/.
+          include-hidden-files: true
 
   deploy:
     needs: build
@@ -57,12 +57,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - name: Avisar a buscadores (IndexNow)
-        run: node data/ping-indexnow.mjs || echo "IndexNow falló (no crítico)"
-        env:
-          SITE_URL: https://cuentas-claras-3cg.pages.dev
+        uses: actions/deploy-pages@v5

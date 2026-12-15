@@ -189,9 +189,9 @@ export default function ItaliaPage() {
         </section>
 
         <section className="mt-8 flex flex-wrap gap-3">
-          <a href="/#explorar" className="px-5 py-2.5 rounded-full font-medium text-[#05070f] bg-gradient-to-r from-cyan to-violet hover:brightness-110 transition">
+          <Link href="/#explorar" className="px-5 py-2.5 rounded-full font-medium text-[#05070f] bg-gradient-to-r from-cyan to-violet hover:brightness-110 transition">
             Esplora la mappa →
-          </a>
+          </Link>
           <Link href="/ranking" className="px-5 py-2.5 rounded-full font-medium border border-[var(--panel-border)] text-muted hover:text-fg transition">
             Classifica della spesa →
           </Link>

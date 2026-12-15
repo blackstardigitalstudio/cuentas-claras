@@ -43,7 +43,6 @@ export default function SpesaComuniPage() {
   const top = ranks.topSpending;
   const maxT = top[0].gastos;
   const pc = ranks.topPerCapita;
-  const maxPC = pc[0].perCapita;
 
   const faqs = [
     { q: "Qual è il comune italiano che spende di più?", a: `${top[0].name}, con ${formatEuro(top[0].gastos)} di spesa nel ${ranks.year} (dati di cassa SIOPE), seguito da ${top[1].name} (${formatEuro(top[1].gastos)}) e ${top[2].name} (${formatEuro(top[2].gastos)}).` },
@@ -144,8 +143,8 @@ export default function SpesaComuniPage() {
           <Link href="/" className="px-5 py-2.5 rounded-full font-medium text-[#05070f] bg-gradient-to-r from-cyan to-violet hover:brightness-110 transition inline-block">
             Cerca la tua città →
           </Link>
-          <Link href="/deuda-municipios/" className="px-5 py-2.5 rounded-full font-medium border border-[var(--panel-border)] hover:border-cyan transition inline-block">
-            Deuda de España
+          <Link href="/debito-pubblico/" className="px-5 py-2.5 rounded-full font-medium border border-[var(--panel-border)] hover:border-cyan transition inline-block">
+            Debito pubblico
           </Link>
         </nav>
 

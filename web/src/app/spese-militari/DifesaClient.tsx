@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { LocaleProvider, useLocale } from "@/i18n/LocaleProvider";
 import SiteNav from "@/components/SiteNav";
 import HeroBanner from "@/components/HeroBanner";
@@ -39,7 +40,8 @@ function Fonte({ f, label }: { f: { url: string }; label: string }) {
   return <a href={f.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">{label}</a>;
 }
 
-function Inner() {
+// `aggiornato`: la riga <Aggiornato> (data e fonte del dato) che il page.tsx mette sotto l'H1.
+function Inner({ aggiornato }: { aggiornato?: ReactNode }) {
   const { locale } = useLocale();
   const it = locale === "it";
   const t = (es: string, itx: string) => (it ? itx : es);
@@ -77,6 +79,7 @@ function Inner() {
           accent2="#fbbf24"
         />
       </div>
+      {aggiornato}
       <header className="pt-5">
         <p className="text-sm md:text-base text-muted max-w-2xl">
           {t(
@@ -388,10 +391,10 @@ function Inner() {
   );
 }
 
-export default function DifesaClient({ locale }: { locale?: "es" | "it" }) {
+export default function DifesaClient({ locale, aggiornato }: { locale?: "es" | "it"; aggiornato?: ReactNode }) {
   return (
     <LocaleProvider force={locale}>
-      <Inner />
+      <Inner aggiornato={aggiornato} />
     </LocaleProvider>
   );
 }

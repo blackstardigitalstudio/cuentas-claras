@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Aggiornato from "@/components/Aggiornato";
 import DeudaNacionalClient from "../deuda-nacional/DeudaNacionalClient";
-import { articleLd, FONTI } from "@/lib/jsonld";
+import { articleLd } from "@/lib/jsonld";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com";
 
@@ -47,14 +48,22 @@ const breadcrumbLd = { "@context": "https://schema.org", "@type": "BreadcrumbLis
 // Fonte del dato annuale 2025 (non è in FONTI di jsonld.ts: definita qui).
 const ISTAT_EDP = { name: "Istat · notifica deficit e debito PA (21/10/2026)", url: "https://www.istat.it/wp-content/uploads/2026/10/EN_Notifica-21_10_2026.pdf" };
 
+// Ultimo dato mensile (settembre 2026, provvisorio): stesse fonti e stesse date
+// che la pagina mostra al lettore (vedi DeudaNacionalClient.tsx).
+// La data del DATO principale (Italia) è quella dell'uscita della Banca d'Italia.
+const DATO_IT = { date: "2026-11-16", source: "Banca d'Italia", url: "https://www.bancaditalia.it/pubblicazioni/finanza-pubblica/2026-finanza-pubblica/statistiche_FPI_20261116.pdf" };
+const BANKITALIA_SEP26 = { name: "Banca d'Italia · Finanza pubblica: fabbisogno e debito, settembre 2026 (16/11/2026)", url: DATO_IT.url };
+const BDE_SEP26 = { name: "Banco de España · Deuda de las Administraciones Públicas, septiembre 2026 (17/11/2026)", url: "https://www.bde.es/wbe/es/noticias-eventos/actualidad-banco-espana/deuda-aapp-septiembre26.html" };
+
 // Dati strutturati con la CITAZIONE della fonte: è così che i motori con
 // l'AI sanno da dove vengono i nostri numeri, e ci citano invece di riassumerci.
 const artLd = articleLd({
   headline: (metadata.title as string) || "Debito pubblico di Italia e Spagna",
   lang: "it",
   url: `https://www.cuentas-clara.com/debito-pubblico/`,
-  source: [FONTI.bankitalia, ISTAT_EDP, FONTI.bde],
+  source: [BANKITALIA_SEP26, ISTAT_EDP, BDE_SEP26],
   about: "Debito pubblico di Italia e Spagna",
+  dateModified: DATO_IT.date,
 });
 
 export default function DebitoPubblicoPage() {
@@ -63,7 +72,7 @@ export default function DebitoPubblicoPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(artLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
-      <DeudaNacionalClient locale="it" />
+      <DeudaNacionalClient locale="it" aggiornato={<Aggiornato date={DATO_IT.date} source={DATO_IT.source} sourceUrl={DATO_IT.url} locale="it" />} />
     </>
   );
 }

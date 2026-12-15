@@ -46,7 +46,27 @@ const PAGINAS: Record<string, string> = {
   "/sueldos-alcaldes/": HOY_LOTE,
   "/stipendi-sindaci/": "2026-12-15",
   "/sueldos-politicos/": "2026-12-15",
-  "/stipendi-politici/": "2026-10-21",
+  "/stipendi-politici/": "2026-12-15",
+  // Una página por cargo, las elecciones y los partidos (15/12/2026). Las de
+  // partidos entran con el «sí» de Matteo del 15/12/2026 (AGENTS.md §2-bis).
+  "/subvenciones-partidos-politicos/": "2026-12-15",
+  "/due-per-mille-partiti/": "2026-12-15",
+  // Pensiones para ti (15/12/2026): subida 2027 y cuánto cobra un jubilado.
+  "/subida-pensiones-2027/": "2026-12-15",
+  "/aumento-pensioni-2027/": "2026-12-15",
+  "/cuanto-cobra-un-jubilado/": "2026-12-15",
+  "/quanto-prende-un-pensionato/": "2026-12-15",
+  // Cómo trabajamos (método y fuentes).
+  "/metodologia/": "2026-12-15",
+  "/come-lavoriamo/": "2026-12-15",
+  "/cuanto-cobra-un-senador/": "2026-12-15",
+  "/quanto-guadagna-un-senatore-in-spagna/": "2026-12-15",
+  "/cuanto-gana-un-diputado/": "2026-12-15",
+  "/quanto-guadagna-un-deputato/": "2026-12-15",
+  "/cuanto-cobra-un-ministro/": "2026-12-15",
+  "/quanto-guadagna-un-ministro/": "2026-12-15",
+  "/cuanto-cobra-un-partido-por-voto/": "2026-12-15",
+  "/quanto-costano-le-elezioni/": "2026-12-15",
   "/sueldos-profesiones/": HOY_LOTE,
   "/stipendi-professioni/": HOY_LOTE,
   "/deuda-municipios/": HOY_LOTE,
@@ -66,8 +86,8 @@ const PAGINAS: Record<string, string> = {
   "/confronta/": "2026-10-21",
   "/bulos/": "2026-10-21", // bulos.json
   "/bufale-soldi-pubblici/": "2026-10-21",
-  "/quien-lo-hace/": "2026-11-05",
-  "/chi-lo-fa/": "2026-11-05",
+  "/quien-lo-hace/": "2026-12-15", // enlace a /metodologia/
+  "/chi-lo-fa/": "2026-12-15",
   // /widget/crea/: sin historial en git todavía → sin lastmod.
   "/futbol/": "2026-10-24",
   "/calcio/": "2026-10-24",
@@ -122,6 +142,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...extra,
   });
   const quienLangs = { alternates: { languages: { "es-ES": `${SITE}/quien-lo-hace/`, "it-IT": `${SITE}/chi-lo-fa/` } } };
+  const metodoLangs = { alternates: { languages: { "es-ES": `${SITE}/metodologia/`, "it-IT": `${SITE}/come-lavoriamo/` } } };
 
   const urls: MetadataRoute.Sitemap = [
     page("/", "daily", 1),
@@ -129,6 +150,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/ranking/", "weekly", 0.9),
     page("/sueldos-alcaldes/", "weekly", 0.9),
     page("/sueldos-politicos/", "weekly", 0.85),
+    page("/cuanto-cobra-un-senador/", "weekly", 0.9),
+    page("/cuanto-gana-un-diputado/", "weekly", 0.85),
+    page("/cuanto-cobra-un-ministro/", "weekly", 0.85),
+    page("/cuanto-cobra-un-partido-por-voto/", "weekly", 0.85),
+    page("/subvenciones-partidos-politicos/", "weekly", 0.8),
     page("/sueldos-profesiones/", "weekly", 0.85),
     page("/deuda-municipios/", "weekly", 0.9),
     page("/deuda-nacional/", "weekly", 0.85),
@@ -145,6 +171,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/bulos/", "weekly", 0.8),
     page("/quien-lo-hace/", "yearly", 0.5, quienLangs),
     page("/chi-lo-fa/", "yearly", 0.5, quienLangs),
+    page("/metodologia/", "monthly", 0.5, metodoLangs),
+    page("/come-lavoriamo/", "monthly", 0.5, metodoLangs),
     page("/widget/crea/", "monthly", 0.6),
     page("/futbol/", "weekly", 0.8),
     page("/futbol-mundial/", "weekly", 0.8),
@@ -168,6 +196,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Google le mostra a chi cerca in italiano). Contenuto equivalente allo
     // spagnolo, collegate tra loro con hreflang.
     page("/stipendi-politici/", "weekly", 0.85),
+    page("/quanto-guadagna-un-deputato/", "weekly", 0.85),
+    page("/quanto-guadagna-un-senatore-in-spagna/", "weekly", 0.85),
+    page("/quanto-guadagna-un-ministro/", "weekly", 0.85),
+    page("/quanto-costano-le-elezioni/", "weekly", 0.85),
+    page("/due-per-mille-partiti/", "weekly", 0.8),
     page("/stipendi-sindaci/", "weekly", 0.9),
     page("/stipendi-motogp/", "weekly", 0.8),
     // Una pagina per ogni dimensione di comune: e' cosi' che la gente cerca
@@ -188,6 +221,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/gasto-militar/", "weekly", 0.9),
     page("/spesa-pensioni/", "weekly", 0.9),
     page("/gasto-pensiones/", "weekly", 0.9),
+    // Las cifras de 2027 se completan a finales de diciembre (BOE, circular INPS).
+    page("/subida-pensiones-2027/", "weekly", 0.95),
+    page("/aumento-pensioni-2027/", "weekly", 0.95),
+    page("/cuanto-cobra-un-jubilado/", "weekly", 0.9),
+    page("/quanto-prende-un-pensionato/", "weekly", 0.9),
     page("/tasse-stipendio/", "weekly", 0.9),
     page("/impuestos-sueldo/", "weekly", 0.9),
     page("/stipendi-professioni/", "weekly", 0.85),

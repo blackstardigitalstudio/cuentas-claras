@@ -49,6 +49,15 @@ function buildIndex(locale: "es" | "it"): Entry[] {
   const sections: Entry[] = (locale === "it"
     ? [
         ["Stipendi dei sindaci", "/stipendi-sindaci/"],
+        ["Quanto guadagna un politico", "/stipendi-politici/"],
+        ["Quanto guadagna un deputato (stipendio, diaria)", "/quanto-guadagna-un-deputato/"],
+        ["Quanto guadagna un senatore in Spagna", "/quanto-guadagna-un-senatore-in-spagna/"],
+        ["Quanto guadagna un ministro", "/quanto-guadagna-un-ministro/"],
+        ["Quanto costano le elezioni", "/quanto-costano-le-elezioni/"],
+        ["2 per mille ai partiti (finanziamento pubblico)", "/due-per-mille-partiti/"],
+        ["Aumento pensioni 2027 (rivalutazione, pensione minima 2027)", "/aumento-pensioni-2027/"],
+        ["Quanto prende un pensionato (pensione media, assegno sociale)", "/quanto-prende-un-pensionato/"],
+        ["Spesa per le pensioni", "/spesa-pensioni/"],
         ["Debito pubblico", "/debito-pubblico/"],
         ["La spesa dei comuni", "/spesa-comuni/"],
         ["Debito dei comuni spagnoli", "/deuda-municipios/"],
@@ -58,9 +67,19 @@ function buildIndex(locale: "es" | "it"): Entry[] {
         ["Scandali e notizie", "/scandali-soldi-pubblici/"],
         ["Bufale sui soldi pubblici", "/bufale-soldi-pubblici/"],
         ["Confronta due comuni", "/confronta/"],
+        ["Come lavoriamo: metodologia, fonti, da dove vengono i dati", "/come-lavoriamo/"],
       ]
     : [
         ["Sueldos de alcaldes", "/sueldos-alcaldes/"],
+        ["Cuánto cobra un político", "/sueldos-politicos/"],
+        ["Cuánto cobra un senador", "/cuanto-cobra-un-senador/"],
+        ["Cuánto gana un diputado o parlamentario", "/cuanto-gana-un-diputado/"],
+        ["Cuánto cobra un ministro", "/cuanto-cobra-un-ministro/"],
+        ["Cuánto cobra un partido por voto", "/cuanto-cobra-un-partido-por-voto/"],
+        ["Subvenciones a partidos políticos", "/subvenciones-partidos-politicos/"],
+        ["Subida pensiones 2027 (pensión mínima 2027)", "/subida-pensiones-2027/"],
+        ["Cuánto cobra un jubilado (pensión media de jubilación)", "/cuanto-cobra-un-jubilado/"],
+        ["Gasto en pensiones", "/gasto-pensiones/"],
         ["Deuda nacional", "/deuda-nacional/"],
         ["Deuda de los municipios", "/deuda-municipios/"],
         ["Ranking de gasto", "/ranking/"],
@@ -68,6 +87,7 @@ function buildIndex(locale: "es" | "it"): Entry[] {
         ["El dinero del fútbol", "/futbol/"],
         ["Escándalos y noticias", "/escandalos/"],
         ["Comparar dos ciudades", "/comparar/"],
+        ["Metodología: fuentes, de dónde salen los datos", "/metodologia/"],
       ]
   ).map(([label, href]) => ({ label, sub: secLabel, href }));
   // Páginas por tamaño del municipio: la gente busca «sueldo alcalde 10.000 habitantes».

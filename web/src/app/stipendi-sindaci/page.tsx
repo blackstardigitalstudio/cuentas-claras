@@ -74,6 +74,9 @@ const breadcrumbLd = { "@context": "https://schema.org", "@type": "BreadcrumbLis
 
 // Dati strutturati con la CITAZIONE della fonte: è così che i motori con
 // l'AI sanno da dove vengono i nostri numeri, e ci citano invece di riassumerci.
+// Niente dateModified qui: gli importi sono quelli di legge a regime dal 2024
+// (L. 234/2021, art. 1 c. 583-587; DM Interno 30/05/2022), ma una data del 2024
+// direbbe a Google che la pagina è ferma da allora. La regola di legge sta nel testo (FAQ).
 const artLd = articleLd({
   headline: (metadata.title as string) || "Indennità di funzione dei sindaci italiani",
   lang: "it",

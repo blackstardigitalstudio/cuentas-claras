@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { LocaleProvider, useLocale } from "@/i18n/LocaleProvider";
 import SiteNav from "@/components/SiteNav";
 import HeroBanner from "@/components/HeroBanner";
@@ -35,7 +36,8 @@ const EUROSTAT_URL = "https://ec.europa.eu/eurostat/web/products-euro-indicators
 const EU_LIMIT = 60; // regla europea (Maastricht): 60% del PIB.
 const SCALE = 150; // tope del gráfico de barras (% PIB)
 
-function Inner() {
+// `aggiornato`: la riga <Aggiornato> (data e fonte del dato) che il page.tsx mette sotto l'H1.
+function Inner({ aggiornato }: { aggiornato?: ReactNode }) {
   const { locale } = useLocale();
   const it = locale === "it";
   const t = (es: string, itx: string) => (it ? itx : es);
@@ -58,6 +60,7 @@ function Inner() {
           accent2="#f472b6"
         />
       </div>
+      {aggiornato}
       <header className="pt-5">
         <p className="text-sm md:text-base text-muted max-w-2xl">
           {t(
@@ -191,10 +194,10 @@ function Inner() {
   );
 }
 
-export default function DeudaNacionalClient({ locale }: { locale?: "es" | "it" }) {
+export default function DeudaNacionalClient({ locale, aggiornato }: { locale?: "es" | "it"; aggiornato?: ReactNode }) {
   return (
     <LocaleProvider force={locale}>
-      <Inner />
+      <Inner aggiornato={aggiornato} />
     </LocaleProvider>
   );
 }

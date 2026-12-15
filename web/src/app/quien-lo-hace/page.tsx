@@ -98,6 +98,9 @@ export default function QuienLoHacePage() {
           <Link href="/" className="px-5 py-2.5 rounded-full font-medium border border-[var(--panel-border)] hover:border-cyan transition inline-block">
             ← Volver a los datos
           </Link>
+          <Link href="/metodologia/" className="px-5 py-2.5 rounded-full font-medium border border-[var(--panel-border)] hover:border-cyan transition inline-block">
+            Cómo trabajamos: de dónde salen los datos
+          </Link>
           <Link href="/chi-lo-fa/" hrefLang="it" className="px-5 py-2.5 rounded-full font-medium border border-[var(--panel-border)] hover:border-cyan transition inline-block">
             🇮🇹 In italiano
           </Link>

@@ -66,6 +66,11 @@ Valgono per ogni pagina nuova, ogni riscrittura, ogni titolo, ogni FAQ.
 - `MascotGuide` + `Mascot` — la mascotte **Claro** (compagno flottante + aiuto contestuale).
   In `MascotGuide` l'helper è **IT-first**: `const T = (itx, es) => (it ? itx : es)` (opposto a `t`!).
 - Marcatori DOM per l'aiuto di Claro: `data-claro="explainer" | "detail" | "search"`.
+- `Aggiornato` — riga «Datos actualizados a … · Fuente: …» / «Dati aggiornati al … · Fonte: …»
+  subito sotto l'H1. Props: `date, source, sourceUrl?, locale ("es" | "it")`. `date` = data del
+  DATO in ISO (es. "2026-11-30"), **mai** `new Date()`. Senza hook: va bene anche nei client.
+- `articleLd` (`src/lib/jsonld.ts`) accetta `dateModified` e `datePublished` (ISO, facoltativi):
+  passali nelle pagine nuove, con le date vere del dato e della pubblicazione.
 
 ## 2-bis. ⚠️ REGOLA CRITICA: ogni pagina tematica va fatta in DUE lingue
 Il testo tradotto lato client **Google non lo vede**: legge solo l'HTML statico e i
@@ -92,7 +97,20 @@ Coppie esistenti: `/sueldos-politicos/`↔`/stipendi-politici/` ·
 `/mundial-2026/`↔`/premi-mondiali-2026/` · `/futbol/`↔`/calcio/` ·
 `/records/`↔`/record-soldi-pubblici/` · `/futbol-mundial/`↔`/calcio-mondiale/` ·
 `/escandalos/`↔`/scandali-soldi-pubblici/` · `/bulos/`↔`/bufale-soldi-pubblici/` ·
-`/stipendi-motogp/`↔`/sueldos-motogp/` · `/gasto-militar/`↔`/spese-militari/`.
+`/stipendi-motogp/`↔`/sueldos-motogp/` · `/gasto-militar/`↔`/spese-militari/` ·
+`/cuanto-cobra-un-senador/`↔`/quanto-guadagna-un-senatore-in-spagna/` ·
+`/cuanto-gana-un-diputado/`↔`/quanto-guadagna-un-deputato/` ·
+`/cuanto-cobra-un-ministro/`↔`/quanto-guadagna-un-ministro/` ·
+`/cuanto-cobra-un-partido-por-voto/`↔`/quanto-costano-le-elezioni/` ·
+`/subvenciones-partidos-politicos/`↔`/due-per-mille-partiti/` (pagina sui partiti:
+approvate da Matteo il 15/12/2026; neutralità: solo cifre ufficiali con la fonte, tabelle
+intere in ordine di euro, nessun giudizio, nessun aggettivo, nessun colore per partito) ·
+`/subida-pensiones-2027/`↔`/aumento-pensioni-2027/` (cifre 2027 non ancora uscite =
+«pendiente del BOE» / «in attesa della circolare INPS», mai stime: aggiornarle a fine
+dicembre) · `/cuanto-cobra-un-jubilado/`↔`/quanto-prende-un-pensionato/` ·
+`/metodologia/`↔`/come-lavoriamo/` (⚠️ il testo «ogni quanto aggiorniamo» descrive
+`.github/workflows/deploy.yml`: notizie da sole ogni 2 ore, tutto il resto a mano. Se
+cambia deploy.yml, va cambiato anche quel testo e la sezione «Sui dati» della home).
 
 ⚠️ **Ogni pagina italiana DEVE dichiarare `openGraph: { locale: "it_IT" }`.**
 Il layout radice è uno solo, quindi l'HTML statico esce sempre con `<html lang="es">`.
@@ -110,6 +128,11 @@ apposta.
 - `/deuda-municipios/` e `/gasto-por-habitante/` non hanno la versione IT:
   `rankings-it.json` contiene solo la spesa dei comuni italiani, **non il debito**.
   Servirebbe prima un ETL sul debito dei comuni italiani.
+- Senatori italiani: senato.it blocca la lettura automatica. Le cifre del Senato vanno
+  lette a mano prima di fare una pagina sui senatori italiani (per questo gli hub dicono
+  «deputato», con le cifre della Camera, e non «parlamentare»).
+- Costo totale delle elezioni: nessuna fonte ufficiale lo pubblica, né in Spagna né in
+  Italia. Le pagine elezioni danno solo i pezzi ufficiali e lo dicono.
 
 ## 2-ter. Titoli: la formula che porta clic (verificata sui dati GSC)
 **Numero + domanda aperta**, sotto i ~58 caratteri (oltre, Google taglia; ricorda che

@@ -218,7 +218,13 @@ export default function Home() {
                 { href: "/premi-europei/", t: "🏅 I premi degli Europei" },
                 { href: "/soldi-giocatori/", t: "⚽ I soldi dei giocatori" },
                 { href: "/record-soldi-pubblici/", t: "🏆 I record dei soldi pubblici" },
-                { href: "/stipendi-politici/", t: "🏛️ Quanto guadagna un parlamentare" },
+                { href: "/stipendi-politici/", t: "🏛️ Quanto guadagna un politico" },
+                { href: "/quanto-guadagna-un-deputato/", t: "🏛️ Quanto guadagna un deputato (netto)" },
+                { href: "/quanto-guadagna-un-ministro/", t: "🏛️ Quanto guadagna un ministro" },
+                { href: "/quanto-costano-le-elezioni/", t: "🗳️ Quanto costa votare" },
+                { href: "/due-per-mille-partiti/", t: "🏛️ Il 2 per mille ai partiti" },
+                { href: "/aumento-pensioni-2027/", t: "👴 Aumento pensioni 2027: di quanto?" },
+                { href: "/quanto-prende-un-pensionato/", t: "👴 Quanto prende un pensionato" },
                 { href: "/debito-pubblico/", t: "🏦 Il debito pubblico italiano" },
                 { href: "/fondi-europei-pnrr/", t: "🇪🇺 PNRR: dove sono finiti i soldi" },
                 { href: "/tasse-benzina/", t: "⛽ Quante tasse paghi sulla benzina" },
@@ -239,6 +245,13 @@ export default function Home() {
                 { href: "/mundial-2026/", t: "🏆 Los premios del Mundial 2026" },
                 { href: "/champions-league/", t: "🏆 Los premios de la Champions" },
                 { href: "/eurocopa/", t: "🏅 Los premios de la Eurocopa" },
+                { href: "/sueldos-politicos/", t: "🏛️ ¿Cuánto cobra un político?" },
+                { href: "/cuanto-cobra-un-senador/", t: "🏛️ ¿Cuánto cobra un senador?" },
+                { href: "/cuanto-gana-un-diputado/", t: "🏛️ ¿Cuánto gana un diputado?" },
+                { href: "/cuanto-cobra-un-partido-por-voto/", t: "🗳️ Municipales 2027: ¿cuánto cobra un partido por voto?" },
+                { href: "/subvenciones-partidos-politicos/", t: "🏛️ ¿Cuánto reciben los partidos?" },
+                { href: "/subida-pensiones-2027/", t: "👴 Subida pensiones 2027: ¿cuánto?" },
+                { href: "/cuanto-cobra-un-jubilado/", t: "👴 ¿Cuánto cobra un jubilado?" },
                 { href: "/gasto-sanidad/", t: "🏥 ¿Cuánto gasta tu comunidad en sanidad?" },
                 { href: "/gasto-militar/", t: "🪖 ¿Cuánto gasta España en defensa?" },
                 { href: "/jugadores/", t: "⚽ El dinero de los jugadores" },
@@ -336,9 +349,12 @@ export default function Home() {
             </p>
             <p>
               <strong className="text-fg">Veri e verificati:</strong> per ogni città controlliamo la quadratura (entrate ≈ uscite)
-              e non pubblichiamo mai cifre non verificabili. <strong className="text-fg">Sempre aggiornati:</strong> il sito si
-              rigenera automaticamente ogni settimana con gli ultimi dati pubblicati. Non è «tempo reale» (i bilanci escono per
-              periodi), ma è sempre l&apos;ultima pubblicazione ufficiale.
+              e non pubblichiamo mai cifre non verificabili. <strong className="text-fg">Aggiornati a mano:</strong> quando esce
+              un dato ufficiale nuovo, lo controlliamo e aggiorniamo la pagina. Ogni pagina dice di quando è il suo dato principale. Da sole si aggiornano
+              solo le notizie, ogni 2 ore. Non è «tempo reale»: i bilanci escono per periodi.
+            </p>
+            <p>
+              <Link href="/come-lavoriamo/" className="underline hover:text-fg">Come lavoriamo: fonti, date e come segnalare un errore →</Link>
             </p>
           </div>
         ) : (
@@ -357,9 +373,12 @@ export default function Home() {
             </p>
             <p>
               <strong className="text-fg">Veraces y verificados:</strong> en cada ciudad comprobamos el cuadre (ingresos ≈ gastos)
-              y nunca publicamos cifras no verificables. <strong className="text-fg">Siempre actualizados:</strong> el sitio se
-              regenera automáticamente cada semana con los últimos datos publicados. No es «tiempo real» (los presupuestos se
-              publican por periodos), pero siempre es la última publicación oficial.
+              y nunca publicamos cifras no verificables. <strong className="text-fg">Actualizados a mano:</strong> cuando sale
+              un dato oficial nuevo, lo comprobamos y actualizamos la página. Cada página dice de cuándo es su dato principal. Solas se actualizan solo
+              las noticias, cada 2 horas. No es «tiempo real»: los presupuestos se publican por periodos.
+            </p>
+            <p>
+              <Link href="/metodologia/" className="underline hover:text-fg">Cómo trabajamos: fuentes, fechas y cómo avisar de un error →</Link>
             </p>
           </div>
         )}
@@ -372,14 +391,14 @@ export default function Home() {
             ? [
                 { q: "Dove vanno i soldi pubblici del mio comune?", a: "Ogni comune incassa (imposte, tasse, trasferimenti) e spende in aree come servizi di base, sociale, istruzione o amministrazione. Su Cuentas Claras cerchi la tua città sulla mappa e vedi il dettaglio completo, fino al singolo programma." },
                 { q: "Da dove arrivano i dati e sono affidabili?", a: "Da fonti ufficiali: Ministero delle Finanze spagnolo (via Gobierto/INE) e portali open data comunali. Verifichiamo che entrate e spese quadrino e non inventiamo mai cifre." },
-                { q: "Ogni quanto si aggiornano?", a: "I bilanci escono per periodi; il sito si rigenera automaticamente e le notizie si aggiornano ogni poche ore." },
+                { q: "Ogni quanto si aggiornano?", a: "I bilanci escono per periodi. Quando esce un dato ufficiale nuovo, lo aggiorniamo a mano e la pagina dice di quando è il dato. Le notizie invece si aggiornano da sole ogni 2 ore." },
                 { q: "È gratis?", a: "Sì, totalmente gratis e senza registrazione." },
                 { q: "Quali città posso consultare?", a: `${realMunicipiosTxt} comuni di Spagna e Italia, da Madrid e Barcellona a Roma e Milano. E continuiamo ad aggiungerne.` },
               ]
             : [
                 { q: "¿A dónde va el dinero público de mi ciudad?", a: "Cada ayuntamiento recauda (impuestos, tasas, transferencias) y gasta en áreas como servicios básicos, social, educación o administración. En Cuentas Claras buscas tu ciudad en el mapa y ves el desglose completo, hasta el detalle por programa." },
                 { q: "¿De dónde salen los datos y son fiables?", a: "De fuentes oficiales: Ministerio de Hacienda (vía Gobierto/INE) y portales de datos abiertos municipales. Verificamos que ingresos y gastos cuadren y nunca inventamos cifras." },
-                { q: "¿Cada cuánto se actualizan?", a: "Los presupuestos se publican por periodos; el sitio se regenera automáticamente y las noticias se refrescan cada pocas horas." },
+                { q: "¿Cada cuánto se actualizan?", a: "Los presupuestos se publican por periodos. Cuando sale un dato oficial nuevo, lo actualizamos a mano y la página dice de cuándo es el dato. Las noticias, en cambio, se actualizan solas cada 2 horas." },
                 { q: "¿Es gratis?", a: "Sí, totalmente gratis y sin registro." },
                 { q: "¿Qué ciudades puedo consultar?", a: `${realMunicipiosTxt} municipios de España e Italia, de Madrid y Barcelona a Roma y Milán. Y seguimos añadiendo.` },
               ];
@@ -455,6 +474,10 @@ export default function Home() {
             {m.footer.tagline} ·{" "}
             <Link href={locale === "it" ? "/chi-lo-fa/" : "/quien-lo-hace/"} className="underline hover:text-fg">
               {locale === "it" ? "Chi lo fa" : "Quién lo hace"}
+            </Link>{" "}
+            ·{" "}
+            <Link href={locale === "it" ? "/come-lavoriamo/" : "/metodologia/"} className="underline hover:text-fg">
+              {locale === "it" ? "Come lavoriamo" : "Cómo trabajamos"}
             </Link>{" "}
             ·{" "}
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- file statico in public/widget, non è una rotta di Next */}

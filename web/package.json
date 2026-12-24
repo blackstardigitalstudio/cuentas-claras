@@ -41,7 +41,7 @@
     "eslint": "^9",
     "eslint-config-next": "^16.4.6",
     "pdf-parse": "^2.4.5",
-    "satori": "^0.26.0",
+    "satori": "^0.33.5",
     "satori-html": "^0.3.2",
     "tailwindcss": "^4",
     "tsx": "^4.23.15",

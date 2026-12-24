@@ -100,6 +100,9 @@ export default function GuidaSpesaPage() {
             <Link href="/spesa-comuni/" className="px-5 py-2.5 rounded-full font-medium border border-[var(--panel-border)] hover:border-cyan transition inline-block">
               Classifica della spesa
             </Link>
+            <Link href="/quanto-costa-il-carnevale/" className="px-5 py-2.5 rounded-full font-medium border border-[var(--panel-border)] hover:border-cyan transition inline-block">
+              Quanto costa il Carnevale
+            </Link>
           </div>
 
           <section className="mt-12">

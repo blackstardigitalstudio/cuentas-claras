@@ -108,6 +108,7 @@ intere in ordine di euro, nessun giudizio, nessun aggettivo, nessun colore per p
 `/subida-pensiones-2027/`↔`/aumento-pensioni-2027/` (cifre 2027 non ancora uscite =
 «pendiente del BOE» / «in attesa della circolare INPS», mai stime: aggiornarle a fine
 dicembre) · `/cuanto-cobra-un-jubilado/`↔`/quanto-prende-un-pensionato/` ·
+`/cuanto-cuesta-el-carnaval/`↔`/quanto-costa-il-carnevale/` (cifre di stampa solo nel riquadro a parte, con il nome del giornale; da aggiornare quando esce il decreto carnevali storici 2026) ·
 `/metodologia/`↔`/come-lavoriamo/` (⚠️ il testo «ogni quanto aggiorniamo» descrive
 `.github/workflows/deploy.yml`: notizie da sole ogni 2 ore, tutto il resto a mano. Se
 cambia deploy.yml, va cambiato anche quel testo e la sezione «Sui dati» della home).

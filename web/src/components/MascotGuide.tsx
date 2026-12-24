@@ -126,6 +126,7 @@ export default function MascotGuide() {
     if (is("/cuanto-cobra-un-ministro", "/quanto-guadagna-un-ministro")) return T("Lo stipendio di ministri e premier, spiegato:", "El sueldo de ministros y presidente, explicado:");
     if (is("/cuanto-cobra-un-partido-por-voto", "/quanto-costano-le-elezioni")) return T("I soldi delle elezioni, spiegati:", "El dinero de las elecciones, explicado:");
     if (is("/subvenciones-partidos-politicos", "/due-per-mille-partiti")) return T("I soldi pubblici ai partiti, spiegati:", "El dinero público de los partidos, explicado:");
+    if (is("/cuanto-cuesta-el-carnaval", "/quanto-costa-il-carnevale")) return T("I soldi del Carnevale, spiegati:", "El dinero del Carnaval, explicado:");
     if (is("/sueldos-politicos", "/stipendi-politici")) return T("Gli stipendi dei politici, spiegati:", "Los sueldos de los políticos, explicados:");
     if (is("/sueldos-profesiones", "/stipendi-professioni")) return T("Gli stipendi dei mestieri pubblici:", "Los sueldos de las profesiones públicas:");
     if (is("/fondos-europeos", "/fondi-europei-pnrr")) return T("I soldi dell'Europa, spiegati:", "El dinero de Europa, explicado:");
@@ -178,6 +179,10 @@ export default function MascotGuide() {
     ];
     if (is("/subvenciones-partidos-politicos", "/due-per-mille-partiti")) return [
       { icon: "🏦", label: T("Da dove arrivano questi soldi?", "¿De dónde sale este dinero?"), answer: T("In Italia dal 2 per mille: nella dichiarazione dei redditi scegli un partito e una piccola parte della tua IRPEF va a lui. In Spagna dallo Stato: un terzo secondo i seggi, due terzi secondo i voti.", "En España, del Estado: un tercio según los escaños y dos tercios según los votos. En Italia, del 2 por mil: en la declaración de la renta eliges un partido y una pequeña parte de tu IRPEF va para él.") },
+      { icon: "💡", label: T("Spiegami questa pagina", "Explícame esta página"), act: goExplainer },
+    ];
+    if (is("/cuanto-cuesta-el-carnaval", "/quanto-costa-il-carnevale")) return [
+      { icon: "🎭", label: T("Chi paga il Carnevale?", "¿Quién paga el Carnaval?"), answer: T("Dipende dal paese. Nei bilanci che abbiamo letto: Comune, Regione, biglietti, sponsor e una parte piccola dallo Stato.", "En Santa Cruz de Tenerife, sobre todo el ayuntamiento. Una parte vuelve con patrocinios, ayudas y puestos de venta.") },
       { icon: "💡", label: T("Spiegami questa pagina", "Explícame esta página"), act: goExplainer },
     ];
     if (is("/sueldos-politicos", "/stipendi-politici")) return [

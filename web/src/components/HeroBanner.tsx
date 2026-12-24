@@ -83,7 +83,7 @@ export default function HeroBanner({
           {highlight && (
             <>
               {" "}
-              <span style={{ background: `linear-gradient(90deg, ${accent}, ${accent2})`, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>{highlight}</span>
+              <span style={{ backgroundImage: `linear-gradient(90deg, ${accent}, ${accent2})`, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>{highlight}</span>
             </>
           )}
         </Tag>

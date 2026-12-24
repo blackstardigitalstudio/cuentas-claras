@@ -100,6 +100,9 @@ export default function GuiaGastoPage() {
             <Link href="/deuda-municipios/" className="px-5 py-2.5 rounded-full font-medium border border-[var(--panel-border)] hover:border-cyan transition inline-block">
               Ranking de deuda
             </Link>
+            <Link href="/cuanto-cuesta-el-carnaval/" className="px-5 py-2.5 rounded-full font-medium border border-[var(--panel-border)] hover:border-cyan transition inline-block">
+              ¿Cuánto cuesta el Carnaval?
+            </Link>
             <Link href="/gasto-por-habitante/" className="px-5 py-2.5 rounded-full font-medium border border-[var(--panel-border)] hover:border-cyan transition inline-block">
               Gasto por habitante
             </Link>

@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
 import ChampionsClient from "./ChampionsClient";
+import { FAQ_ES } from "./faq";
 import { articleLd, FONTI } from "@/lib/jsonld";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com";
 
 export const metadata: Metadata = {
-  title: "Champions: 18,62 M€ solo por participar. ¿Y por ganar?",
+  // Dic 2026: 3.590 impr / 9 clic. La gente cerca «cuanto se gana por partido ganado en
+  // champions» (tutte le varianti: 0 clic); il titolo parlava solo della quota d'ingresso.
+  title: "¿Cuánto se gana por partido en la Champions? Ronda a ronda",
   description:
-    "¿Cuánto se gana en la Champions League 2025/26? Un club cobra 18,62 mln € solo por participar, 2,1 mln € por victoria y hasta 25 mln € por ganar la final, con un bote total de 2.467 millones. Cifras oficiales UEFA. Montepremi Champions 2025/26.",
+    "Cada partido ganado en la fase liga vale 2,1 millones de euros. ¿Y pasar de ronda? ¿Y ganar la final? La tabla de la Champions 2026/27, con cifras de la UEFA.",
   keywords: [
-    "premios Champions League 2025/26",
+    "premios Champions League 2026/27",
     "cuánto gana el ganador de la Champions",
     "premio Champions por partido",
     "cuánto se cobra por jugar la Champions",
@@ -23,22 +26,18 @@ export const metadata: Metadata = {
     languages: { "es-ES": `${SITE}/champions-league/`, "it-IT": `${SITE}/premi-champions-league/` },
   },
   openGraph: {
-    title: "Premios Champions League 2025/26 (UEFA)",
+    title: "Premios Champions League 2026/27 (UEFA)",
     description: "18,62 mln € solo por participar, 2,1 mln € por victoria, hasta 25 mln € por ganar la final. Bote total 2.467 millones. Cifras oficiales UEFA.",
     url: `${SITE}/champions-league/`,
     type: "article",
-    images: [{ url: "/og-futbol.png", width: 1200, height: 630, alt: "Premios Champions League 2025/26" }],
+    images: [{ url: "/og-futbol.png", width: 1200, height: 630, alt: "Premios Champions League 2026/27" }],
   },
-  twitter: { card: "summary_large_image", title: "Premios Champions League 2025/26", description: "Cuánto gana el campeón y por partido, con cifras oficiales de la UEFA.", images: ["/og-futbol.png"] },
+  twitter: { card: "summary_large_image", title: "Premios Champions League 2026/27", description: "Cuánto gana el campeón y por partido, con cifras oficiales de la UEFA.", images: ["/og-futbol.png"] },
 };
 
 const faqLd = {
   "@context": "https://schema.org", "@type": "FAQPage",
-  mainEntity: [
-    { q: "¿Cuánto gana el ganador de la Champions League 2025/26?", a: "Solo por la final, 25 millones de euros (18,5 por jugarla + 6,5 por ganarla). Sumando participación, victorias y rondas previas, un campeón puede superar los 100 millones. Cifras oficiales UEFA." },
-    { q: "¿Cuánto se cobra solo por jugar la Champions?", a: "18,62 millones de euros por club, más 2,1 millones por cada victoria y 700.000 € por empate en la fase liga." },
-    { q: "¿Cuánto reparte la UEFA en total?", a: "2.467 millones de euros solo para la Champions League, de un total de 3.317 millones entre todas las competiciones europeas." },
-  ].map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  mainEntity: FAQ_ES.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 };
 const breadcrumbLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Cuentas Claras", item: `${SITE}/` }, { "@type": "ListItem", position: 2, name: "Fútbol", item: `${SITE}/futbol/` }, { "@type": "ListItem", position: 3, name: "Champions League", item: `${SITE}/champions-league/` }] };
 
@@ -48,7 +47,7 @@ const artLd = articleLd({
   headline: (metadata.title as string) || "Premios de la UEFA Champions League",
   lang: "es",
   url: `https://www.cuentas-clara.com/champions-league/`,
-  source: FONTI.uefa,
+  source: FONTI.uefaCircular2627,
   about: "Premios de la UEFA Champions League",
 });
 

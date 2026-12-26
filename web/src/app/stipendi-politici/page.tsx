@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import PoliticosClient from "../sueldos-politicos/PoliticosClient";
 import { articleLd, FONTI } from "@/lib/jsonld";
-import { FAQ_IT, RISPOSTA_IT, POL_ES, POL_ES_MES, faqLd } from "../sueldos-politicos/faq";
+import { FAQ_IT, RISPOSTA_IT, POL_ES, POL_ES_MESA, POL_ES_MES, faqLd } from "../sueldos-politicos/faq";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com";
 
@@ -58,7 +58,7 @@ export default function StipendiPoliticiPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(artLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
-      <PoliticosClient locale="it" faq={FAQ_IT} risposta={RISPOSTA_IT} polEs={POL_ES} polEsMes={POL_ES_MES} />
+      <PoliticosClient locale="it" faq={FAQ_IT} risposta={RISPOSTA_IT} polEs={POL_ES} polEsMes={POL_ES_MES} polEsMesa={POL_ES_MESA} />
     </>
   );
 }

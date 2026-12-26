@@ -4,23 +4,24 @@ import { LocaleProvider } from "@/i18n/LocaleProvider";
 import SiteNav from "@/components/SiteNav";
 import HeroBanner from "@/components/HeroBanner";
 import { articleLd, FONTI } from "@/lib/jsonld";
-import { TRAMOS_ES, FUENTE_ES, nEu } from "@/data/fasce-sindaci";
+import { TRAMOS_ES, FUENTE_ES, FUENTE_EUSKADI, nEu } from "@/data/fasce-sindaci";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com";
 
 export const metadata: Metadata = {
-  // CTR 1,3% (468 impr / 6 clic, ott 2026): il titolo non aveva un numero e
-  // la description non diceva che esiste un tetto. Il tetto (116.160 €, oltre
-  // 500.000 abitanti) è quello della Ley 31/2022 PGE 2023 art. 18 (TRAMOS_ES).
-  title: "¿Cuánto cobra un concejal? De 0 € a 116.160 € al año",
+  // Dic 2026: 3.629 impr / 36 clic (1%) in pos. 5,3. Col titolo «De 0 € a 116.160 €»
+  // le ricerche generiche («cuanto cobra un concejal de ayuntamiento», 152 impr) facevano
+  // ZERO clic: la risposta era già nel titolo. Ora parole della ricerca + tabella.
+  title: "¿Cuánto cobra un concejal de ayuntamiento? Tabla y topes",
   description:
-    "¿Tu concejal cobra sueldo o solo por pleno? Hay tres casos y un tope legal según los habitantes. Mira cuánto puede cobrar en tu municipio.",
+    "¿Tu concejal cobra un sueldo o solo por ir a los plenos? Depende de los habitantes de tu pueblo. Busca el tuyo en la tabla, con los topes de la ley.",
   keywords: ["cuánto cobra un concejal", "sueldo concejal", "retribuciones concejales", "dedicación exclusiva concejal", "dietas concejales"],
   alternates: {
     canonical: `${SITE}/cuanto-cobra-un-concejal/`,
     languages: { "es-ES": `${SITE}/cuanto-cobra-un-concejal/`, "it-IT": `${SITE}/quanto-guadagna-un-consigliere-comunale/` },
   },
-  openGraph: { title: "¿Cuánto cobra un concejal?", description: "Cómo funciona el sueldo de los concejales, explicado fácil.", url: `${SITE}/cuanto-cobra-un-concejal/`, type: "article" },
+  openGraph: { title: "¿Cuánto cobra un concejal de ayuntamiento? Tabla y topes", description: "Cómo funciona el sueldo de los concejales, explicado fácil.", url: `${SITE}/cuanto-cobra-un-concejal/`, type: "article", images: [{ url: "/og-sueldos.png", width: 1200, height: 630, alt: "¿Cuánto cobra un concejal?" }] },
+  twitter: { card: "summary_large_image", title: "¿Cuánto cobra un concejal de ayuntamiento? Tabla y topes", description: "Cómo funciona el sueldo de los concejales, explicado fácil.", images: ["/og-sueldos.png"] },
 };
 
 // Dati strutturati con la CITAZIONE della fonte: è così che i motori con
@@ -29,18 +30,19 @@ const artLd = articleLd({
   headline: (metadata.title as string) || "Retribuciones de los concejales",
   lang: "es",
   url: `https://www.cuentas-clara.com/cuanto-cobra-un-concejal/`,
-  source: [FONTI.lbrl, FONTI.ley31],
+  source: [FONTI.lbrl, FONTI.topes2027],
   about: "Retribuciones de los concejales",
 });
 
 export default function ConcejalPage() {
   const faqs = [
     { q: "¿Cuánto cobra un concejal?", a: "Depende del ayuntamiento y de si tiene dedicación. No hay una cifra única: la fija el pleno de cada ayuntamiento, con topes según el tamaño del municipio. Un concejal sin dedicación puede cobrar solo unos euros por pleno; uno con dedicación exclusiva cobra un sueldo que en las grandes ciudades ronda decenas de miles de euros al año." },
+    { q: "¿Cuánto cobra un concejal de un pueblo de 500 habitantes?", a: "No puede tener un sueldo a tiempo completo: por debajo de 1.000 habitantes la ley no permite la dedicación exclusiva. Como mucho, una dedicación parcial. Si no la tiene, sigue con su trabajo y solo cobra por ir a los plenos, muchas veces poco o nada. Lo decide el pleno de cada pueblo." },
     { q: "¿Todos los concejales cobran un sueldo?", a: "No. Solo los que tienen dedicación exclusiva o parcial (reconocida por el pleno) cobran una retribución fija. El resto cobra únicamente por asistir a plenos y comisiones (una cantidad por sesión) y, muchas veces, poco o nada." },
-    { q: "¿Y el alcalde?", a: "El alcalde suele tener dedicación exclusiva y una retribución más alta, también fijada por el pleno con topes legales. En Cuentas Claras puedes ver el sueldo real del alcalde de cada ciudad, con la fuente oficial." },
+    { q: "¿Y el alcalde?", a: "En las ciudades suele tener dedicación exclusiva y un sueldo más alto. En los pueblos pequeños, muchas veces no cobra nada. También lo fija el pleno, con topes legales. En Cuentas Claras puedes ver el sueldo real del alcalde de cada ciudad, con la fuente oficial." },
     {
       q: "¿Cuánto es lo máximo que puede cobrar un concejal?",
-      a: `Depende de los habitantes. La ley pone un tope al año por cargo: ${nEu(TRAMOS_ES[1].tope ?? 0)} € de 1.000 a 5.000 habitantes y hasta ${nEu(TRAMOS_ES[TRAMOS_ES.length - 1].tope ?? 0)} € en los municipios de más de 500.000. Por debajo de 1.000 habitantes no hay dedicación exclusiva. Fuente: ${FUENTE_ES.name}.`,
+      a: `Depende de los habitantes. La ley pone un tope al año por cargo. Desde el 1 de enero de 2027: ${nEu(TRAMOS_ES[1].tope ?? 0)} € de 1.000 a 5.000 habitantes y hasta ${nEu(TRAMOS_ES[TRAMOS_ES.length - 1].tope ?? 0)} € en los municipios de más de 500.000. Por debajo de 1.000 habitantes no hay dedicación exclusiva. Fuente: ${FUENTE_ES.name}.`,
     },
     { q: "¿Quién decide cuánto cobran?", a: "El pleno del ayuntamiento, dentro de los límites máximos que marca la ley (Ley de Bases de Régimen Local y los topes anuales de los Presupuestos Generales del Estado según la población)." },
   ];
@@ -61,7 +63,7 @@ export default function ConcejalPage() {
       <LocaleProvider>
         <SiteNav />
         <article className="pt-8">
-          <HeroBanner priority as="h1" src="/photos/money.jpg" alt="Monedas de euro" kicker="🇪🇸 Explicado fácil" title="¿CUÁNTO COBRA UN" highlight="CONCEJAL?" accent="#a5b4fc" accent2="#22d3ee" />
+          <HeroBanner priority as="h1" src="/photos/money.jpg" alt="Monedas de euro" kicker="🇪🇸 Explicado fácil" title="¿CUÁNTO COBRA UN CONCEJAL" highlight="DE AYUNTAMIENTO?" accent="#a5b4fc" accent2="#22d3ee" />
           <p className="text-sm md:text-base text-muted mt-3">
             No hay una cifra única: depende del ayuntamiento y, sobre todo, de si el concejal tiene «dedicación». Hay tres
             casos. En cristiano, así funciona:
@@ -76,6 +78,22 @@ export default function ConcejalPage() {
               </div>
             ))}
           </div>
+
+          <section className="mt-8">
+            <h2 className="text-lg font-semibold mb-3">¿Cuánto puede cobrar un concejal en tu pueblo? Tabla por habitantes</h2>
+            <p className="text-sm text-muted mb-3">Es lo máximo al año que puede cobrar un cargo del ayuntamiento (alcalde o concejal) desde el 1 de enero de 2027. Cada pleno decide cuánto, sin pasar de aquí.</p>
+            <ul className="glass p-4 space-y-1.5 text-sm">
+              {TRAMOS_ES.map((t) => (
+                <li key={t.min} className="flex justify-between gap-3">
+                  <span className="text-muted">{t.label}</span>
+                  <span className="font-medium tabular-nums">{t.tope === null ? "sin dedicación exclusiva" : `${nEu(t.tope)} €`}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="text-xs text-muted mt-2">
+              Fuente: <a href={FUENTE_ES.url} target="_blank" rel="noopener" className="underline hover:text-cyan">{FUENTE_ES.name}</a>. En el País Vasco los topes los fijan los órganos forales de cada territorio (<a href={FUENTE_EUSKADI.url} target="_blank" rel="noopener" className="underline hover:text-cyan">BOE</a>).
+            </p>
+          </section>
 
           <div className="glass p-5 mt-8">
             <p className="text-sm text-muted">
@@ -103,22 +121,6 @@ export default function ConcejalPage() {
                 </details>
               ))}
             </div>
-          </section>
-
-          <section className="mt-12">
-            <h2 className="text-lg font-semibold mb-3">El tope legal, según los habitantes</h2>
-            <p className="text-sm text-muted mb-3">Es lo máximo al año que puede cobrar un cargo del ayuntamiento (alcalde o concejal). Cada pleno decide cuánto, sin pasar de aquí.</p>
-            <ul className="glass p-4 space-y-1.5 text-sm">
-              {TRAMOS_ES.map((t) => (
-                <li key={t.min} className="flex justify-between gap-3">
-                  <span className="text-muted">{t.label}</span>
-                  <span className="font-medium tabular-nums">{t.tope === null ? "sin dedicación exclusiva" : `${nEu(t.tope)} €`}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="text-xs text-muted mt-2">
-              Fuente: <a href={FUENTE_ES.url} target="_blank" rel="noopener" className="underline hover:text-cyan">{FUENTE_ES.name}</a>.
-            </p>
           </section>
 
           <footer className="mt-16 pt-8 border-t border-[var(--panel-border)] text-sm text-muted">

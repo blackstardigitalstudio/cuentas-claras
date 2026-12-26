@@ -12,7 +12,8 @@ export const metadata: Metadata = {
   // CTR all'0,6% (854 impr / 5 clic, ott 2026): il vecchio titolo non diceva
   // «deuda viva», cioè proprio quello che la gente scrive. La description dava
   // già la risposta (chi è primo): ora la lascia per il clic.
-  title: `Deuda viva de los ayuntamientos ${ranks.debtYear}: ¿quién debe más?`,
+  // La gente cerca «ayuntamiento mas endeudado de españa» (pos. 5-6), non «deuda viva».
+  title: `Los ayuntamientos más endeudados de España (${ranks.debtYear})`,
   description: `¿Tu ayuntamiento debe dinero? Entre todos suman ${formatCompact(ranks.debtTotal)} de deuda viva, pero ${ranks.debtFree.toLocaleString("es")} de ${ranks.debtCount.toLocaleString("es")} no deben nada. Mira el ranking oficial ${ranks.debtYear} de Hacienda.`,
   keywords: [
     "municipios más endeudados España",
@@ -26,13 +27,13 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${SITE}/deuda-municipios/` },
   openGraph: {
-    title: `Los municipios más endeudados de España (${ranks.debtYear})`,
+    title: `Los ayuntamientos más endeudados de España (${ranks.debtYear})`,
     description: `${ranks.topDebt[0].name} lidera con ${formatEuro(ranks.topDebt[0].amount)}. ${pct}% de los municipios no tienen deuda.`,
     url: `${SITE}/deuda-municipios/`,
     type: "website",
     images: [{ url: "/og-deuda.png", width: 1200, height: 630, alt: "¿Cuánta deuda tiene tu ciudad? — datos oficiales" }],
   },
-  twitter: { card: "summary_large_image", title: "¿Cuánta deuda tiene tu ciudad?", description: "Los municipios más endeudados, con datos oficiales.", images: ["/og-deuda.png"] },
+  twitter: { card: "summary_large_image", title: "Los ayuntamientos más endeudados de España", description: "Los municipios más endeudados, con datos oficiales.", images: ["/og-deuda.png"] },
 };
 
 const top = ranks.topDebt;

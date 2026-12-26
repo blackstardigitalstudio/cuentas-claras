@@ -32,9 +32,9 @@ const DATA = {
   // Comparaciones "A vs B": datos de ciudad (city-extras.ts, rankings-es.json).
   comparaciones: "2026-11-12",
   // Sueldo del alcalde por tamaño (ES): sueldo-alcalde/ y fasce-sindaci.ts.
-  tramosEs: "2026-10-21",
+  tramosEs: "2026-12-26",
   // Stipendio del sindaco per fascia (IT): FasciaClient.tsx toccato a dicembre.
-  fasceIt: HOY_LOTE,
+  fasceIt: "2026-12-26",
   // Partidos y clubes (/futbol/<par>/, /calcio/<par>/): ParClient.tsx tocado a diciembre.
   futbolPares: HOY_LOTE,
 } as const;
@@ -43,26 +43,26 @@ const DATA = {
 const PAGINAS: Record<string, string> = {
   "/italia/": HOY_LOTE,
   "/ranking/": "2026-11-12", // usa rankings-es.json
-  "/sueldos-alcaldes/": HOY_LOTE,
+  "/sueldos-alcaldes/": "2026-12-26",
   "/stipendi-sindaci/": "2026-12-15",
-  "/sueldos-politicos/": "2026-12-15",
-  "/stipendi-politici/": "2026-12-15",
+  "/sueldos-politicos/": "2026-12-26",
+  "/stipendi-politici/": "2026-12-26",
   // Una página por cargo, las elecciones y los partidos (15/12/2026). Las de
   // partidos entran con el «sí» de Matteo del 15/12/2026 (AGENTS.md §2-bis).
   "/subvenciones-partidos-politicos/": "2026-12-15",
   "/due-per-mille-partiti/": "2026-12-15",
   // Pensiones para ti (15/12/2026): subida 2027 y cuánto cobra un jubilado.
-  "/subida-pensiones-2027/": "2026-12-15",
-  "/aumento-pensioni-2027/": "2026-12-15",
-  "/cuanto-cobra-un-jubilado/": "2026-12-15",
-  "/quanto-prende-un-pensionato/": "2026-12-15",
+  "/subida-pensiones-2027/": "2026-12-26",
+  "/aumento-pensioni-2027/": "2026-12-26",
+  "/cuanto-cobra-un-jubilado/": "2026-12-26",
+  "/quanto-prende-un-pensionato/": "2026-12-26",
   // Cómo trabajamos (método y fuentes).
   "/metodologia/": "2026-12-15",
   "/come-lavoriamo/": "2026-12-15",
   "/cuanto-cobra-un-senador/": "2026-12-15",
   "/quanto-guadagna-un-senatore-in-spagna/": "2026-12-15",
-  "/cuanto-gana-un-diputado/": "2026-12-15",
-  "/quanto-guadagna-un-deputato/": "2026-12-15",
+  "/cuanto-gana-un-diputado/": "2026-12-26",
+  "/quanto-guadagna-un-deputato/": "2026-12-26",
   "/cuanto-cobra-un-ministro/": "2026-12-15",
   "/quanto-guadagna-un-ministro/": "2026-12-15",
   "/cuanto-cobra-un-partido-por-voto/": "2026-12-15",
@@ -71,7 +71,7 @@ const PAGINAS: Record<string, string> = {
   "/quanto-costa-il-carnevale/": "2026-12-24",
   "/sueldos-profesiones/": HOY_LOTE,
   "/stipendi-professioni/": HOY_LOTE,
-  "/deuda-municipios/": HOY_LOTE,
+  "/deuda-municipios/": "2026-12-26",
   "/deuda-nacional/": HOY_LOTE,
   "/debito-pubblico/": HOY_LOTE,
   "/fondos-europeos/": HOY_LOTE,
@@ -80,7 +80,7 @@ const PAGINAS: Record<string, string> = {
   "/gasto-por-habitante/": "2026-11-12", // usa rankings-es.json
   "/en-que-se-gasta-el-dinero-publico/": "2026-10-21",
   "/dove-vanno-i-soldi-pubblici/": "2026-10-21",
-  "/cuanto-cobra-un-concejal/": "2026-10-21",
+  "/cuanto-cobra-un-concejal/": "2026-12-26",
   "/quanto-guadagna-un-consigliere-comunale/": "2026-11-05",
   "/records/": HOY_LOTE,
   "/record-soldi-pubblici/": HOY_LOTE,
@@ -91,16 +91,16 @@ const PAGINAS: Record<string, string> = {
   "/quien-lo-hace/": "2026-12-15", // enlace a /metodologia/
   "/chi-lo-fa/": "2026-12-15",
   // /widget/crea/: sin historial en git todavía → sin lastmod.
-  "/futbol/": "2026-10-24",
-  "/calcio/": "2026-10-24",
+  "/futbol/": "2026-12-26",
+  "/calcio/": "2026-12-26",
   "/futbol-mundial/": HOY_LOTE,
   "/calcio-mondiale/": HOY_LOTE,
-  "/deuda-clubes-futbol/": "2026-10-21",
-  "/debito-club-calcio/": "2026-10-21",
+  "/deuda-clubes-futbol/": "2026-12-26",
+  "/debito-club-calcio/": "2026-12-26",
   "/mundial-2026/": HOY_LOTE,
   "/premi-mondiali-2026/": HOY_LOTE,
-  "/champions-league/": HOY_LOTE,
-  "/premi-champions-league/": HOY_LOTE,
+  "/champions-league/": "2026-12-26",
+  "/premi-champions-league/": "2026-12-26",
   "/eurocopa/": HOY_LOTE,
   "/premi-europei/": HOY_LOTE,
   "/jugadores/": HOY_LOTE,
@@ -112,8 +112,8 @@ const PAGINAS: Record<string, string> = {
   "/gasto-sanidad/": "2026-10-04",
   "/spese-militari/": HOY_LOTE,
   "/gasto-militar/": HOY_LOTE,
-  "/spesa-pensioni/": HOY_LOTE,
-  "/gasto-pensiones/": HOY_LOTE,
+  "/spesa-pensioni/": "2026-12-26",
+  "/gasto-pensiones/": "2026-12-26",
   "/tasse-stipendio/": HOY_LOTE,
   "/impuestos-sueldo/": HOY_LOTE,
 };
@@ -262,15 +262,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (let i = 0; i < clubs.length; i++) for (let j = i + 1; j < clubs.length; j++) {
     const par = `${clubs[i]}-vs-${clubs[j]}`;
     futbolPairs.add(par);
-    urls.push({ url: `${SITE}/futbol/${par}/`, lastModified: futDate, changeFrequency: "monthly", priority: 0.5, ...(MATCH_PAIRS.includes(par) ? { alternates: matchLangs(par) } : {}) });
+    urls.push({ url: `${SITE}/futbol/${par}/`, lastModified: par.includes("real-madrid") ? d("2026-12-26") : futDate, changeFrequency: "monthly", priority: 0.5, ...(MATCH_PAIRS.includes(par) ? { alternates: matchLangs(par) } : {}) });
   }
   // Partidos próximos (LaLiga + Serie A): página ES + página IT.
   for (const par of MATCH_PAIRS) {
-    if (!futbolPairs.has(par)) urls.push({ url: `${SITE}/futbol/${par}/`, lastModified: futDate, changeFrequency: "weekly", priority: 0.6, alternates: matchLangs(par) });
-    urls.push({ url: `${SITE}/calcio/${par}/`, lastModified: futDate, changeFrequency: "weekly", priority: 0.6, alternates: matchLangs(par) });
+    if (!futbolPairs.has(par)) urls.push({ url: `${SITE}/futbol/${par}/`, lastModified: par.includes("real-madrid") ? d("2026-12-26") : futDate, changeFrequency: "weekly", priority: 0.6, alternates: matchLangs(par) });
+    urls.push({ url: `${SITE}/calcio/${par}/`, lastModified: par.includes("real-madrid") ? d("2026-12-26") : futDate, changeFrequency: "weekly", priority: 0.6, alternates: matchLangs(par) });
   }
   // Fichas de un solo club.
-  for (const s of CLUB_PAGE_SLUGS) urls.push({ url: `${SITE}/futbol/${s}/`, lastModified: futDate, changeFrequency: "monthly", priority: 0.6 });
+  for (const s of CLUB_PAGE_SLUGS) urls.push({ url: `${SITE}/futbol/${s}/`, lastModified: s === "real-madrid" ? d("2026-12-26") : futDate, changeFrequency: "monthly", priority: 0.6 });
 
   const cityDate = d(DATA.ciudades);
   const seen = new Set<string>();

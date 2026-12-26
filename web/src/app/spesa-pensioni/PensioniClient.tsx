@@ -8,7 +8,8 @@ import SimpleExplainer from "@/components/SimpleExplainer";
 import ShareBar from "@/components/ShareBar";
 import ShareFact from "@/components/ShareFact";
 import Aggiornato from "@/components/Aggiornato";
-import { INPS_2025, SS_NOV_2026, SS_GASTO_2025, OCSE_PAG_2025 } from "./fonti";
+import { FAQ_ES, FAQ_IT } from "./faq";
+import { INPS_2025, SS_NOV_2026, SS_GASTO_2025 } from "./fonti";
 
 // Cifre UFFICIALI, ricontrollate sulla fonte il 15/12/2026.
 // 🇮🇹 INPS, Osservatorio su prestazioni pensionistiche e beneficiari, dati 2025
@@ -44,8 +45,8 @@ function Inner() {
           src="/photos/money.jpg"
           alt={t("Monedas de euro", "Monete da un euro")}
           kicker={t("👴 Pensiones · la mayor factura pública", "👴 Pensioni · la spesa pubblica più grande")}
-          title={t("PENSIONES:", "PENSIONI:")}
-          highlight={t("¿QUIÉN LAS PAGA?", "CHI LE PAGA?")}
+          title={t("¿CUÁNTO CUESTAN LAS", "PENSIONI:")}
+          highlight={t("PENSIONES EN ESPAÑA?", "CHI LE PAGA?")}
           stat={t("182.526 M€", "372 miliardi €")}
           statLabel={t("en pensiones en 2025, dato Seguridad Social", "di pensioni nel 2025, dato INPS")}
           accent="#fbbf24"
@@ -60,7 +61,7 @@ function Inner() {
       <header className="pt-5">
         <p className="text-sm md:text-base text-muted max-w-2xl">
           {t(
-            "¿Cuánto cobra de media un jubilado en España? 1.580,6 € al mes en noviembre de 2026, dato de la Seguridad Social: un 4,6% más que hace un año. Y en total el Estado gastó 182.526 millones en pensiones en 2025. Es la factura pública más grande que existe. Aquí ves cuánto cuesta, cuánta gente la cobra y de dónde sale ese dinero.",
+            "Al año, 182.526 millones de euros (2025). Al mes, 14.573,9 millones (noviembre de 2026), y otros 14.241 millones cuando toca paga extra. Es la factura pública más grande que existe. ¿Y un jubilado? De media cobra 1.580,6 € al mes. Son datos de la Seguridad Social. Aquí ves cuánta gente cobra y de dónde sale ese dinero.",
             "Quanto spende l'Italia per le pensioni? 372.450 milioni di euro nel 2025, dato INPS: la bolletta pubblica più grande che c'è, più della sanità e più della scuola. Qui vedi quanto costa, quanta gente la prende e da dove escono quei soldi.",
           )}
         </p>
@@ -156,8 +157,8 @@ function Inner() {
         <h2 className="text-lg font-semibold mb-2">😮 {t("Para que te hagas una idea", "Per farti un'idea")}</h2>
         <p className="text-sm text-muted">
           {t(
-            `En Italia las pensiones cuestan ${volte} veces toda la sanidad pública: 372.450 M€ frente a 148.522 M€. Es, con diferencia, la mayor partida de gasto público del país.`,
-            `In Italia le pensioni costano ${volte} volte tutta la sanità pubblica: 372,5 miliardi contro 148,5. È di gran lunga la voce di spesa pubblica più grande del Paese.`,
+            `En Italia las pensiones cuestan ${volte} veces toda la sanidad pública: 372.450 M€ en 2025 frente a 148.522 M€ previstos para la sanidad en 2026. Es, con diferencia, la mayor partida de gasto público del país.`,
+            `In Italia le pensioni costano ${volte} volte tutta la sanità pubblica: 372,5 miliardi nel 2025 contro i 148,5 previsti per la sanità nel 2026. È di gran lunga la voce di spesa pubblica più grande del Paese.`,
           )}
         </p>
         <ShareFact
@@ -179,27 +180,12 @@ function Inner() {
       <section className="mt-10">
         <h2 className="text-lg font-semibold mb-3">{t("Preguntas frecuentes", "Domande frequenti")}</h2>
         <div className="space-y-2.5">
-          {(it
-            ? [
-                { q: "Quanto spende l'Italia ogni anno per le pensioni?", a: "372.450 milioni di euro nel 2025, cioè quasi 372 miliardi e mezzo, il 2,3% in più del 2024. È la voce di spesa pubblica più grande che c'è: più del doppio della sanità. Fonte: INPS." },
-                { q: "Quanti sono i pensionati in Italia?", a: "16,4 milioni di persone a fine 2025, dato INPS. Prendono in tutto 23,2 milioni di pensioni: in media 1,4 a testa, perché c'è chi ne ha più di una." },
-                { q: "Che percentuale del PIL spendiamo per le pensioni?", a: "Intorno al 16% del PIL secondo l'OCSE (Pensions at a Glance 2025): tra i Paesi OCSE è una delle quote più alte, seconda solo alla Grecia. Pesano l'età media alta e il numero di pensionati rispetto a chi lavora.", link: OCSE_PAG_2025 },
-                { q: "Chi paga le pensioni?", a: "Chi lavora oggi. I contributi che ti tolgono dalla busta paga non finiscono in un salvadanaio con il tuo nome: pagano le pensioni di chi è già in pensione adesso. La tua la pagherà chi lavorerà quando toccherà a te." },
-                { q: "Quanto si prende di pensione in media?", a: "Nel 2025 un pensionato italiano ha preso in media 26.031 € l'anno se uomo e 19.553 € se donna, dato INPS: gli uomini prendono il 33% in più. In Spagna la pensione media di vecchiaia è 1.580,6 € al mese a novembre 2026, dato Seguridad Social." },
-              ]
-            : [
-                { q: "¿Cuánto gasta España en pensiones al año?", a: "182.526 millones de euros en 2025 en pensiones contributivas (jubilación, incapacidad, viudedad, orfandad y favor de familiares), un 5,7% más que en 2024, dato de la Seguridad Social. No incluye las clases pasivas de los funcionarios, que paga el Estado aparte." },
-                { q: "¿Cuántos pensionistas hay en España?", a: "9,6 millones de personas en noviembre de 2026, dato de la Seguridad Social. Cobran casi 10,6 millones de pensiones, porque hay quien cobra más de una. Solo la nómina de noviembre fueron 14.573,9 millones, más otros 14.241 millones de paga extra." },
-                { q: "¿Quién paga las pensiones?", a: "Los que trabajan hoy. Las cotizaciones que te descuentan de la nómina no van a una hucha con tu nombre: pagan las pensiones de los que ya están jubilados. La tuya la pagarán los que trabajen cuando te toque." },
-                { q: "¿Cuánto se gasta en pensiones comparado con la sanidad?", a: "Mucho más. En España las pensiones contributivas costaron 182.526 M€ en 2025 frente a los 101.739 M€ de la sanidad pública: 1,8 veces. En Italia la diferencia es aún mayor, 2,5 veces." },
-                { q: "¿Cuánto es la pensión media?", a: "1.580,6 € al mes la de jubilación en noviembre de 2026, dato de la Seguridad Social, un 4,6% más que hace un año. Si cuentas todas las pensiones (también viudedad e incapacidad), la media baja a 1.379,1 €." },
-              ]
-          ).map((f, i) => (
+          {(it ? FAQ_IT : FAQ_ES).map((f, i) => (
             <details key={i} className="glass p-4" {...(i === 0 ? { open: true } : {})}>
               <summary className="font-medium cursor-pointer marker:text-cyan">{f.q}</summary>
               <p className="text-sm text-muted mt-2">
                 {f.a}
-                {"link" in f && f.link ? (
+                {f.link ? (
                   <>
                     {" "}
                     <a href={f.link} target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">OCSE →</a>

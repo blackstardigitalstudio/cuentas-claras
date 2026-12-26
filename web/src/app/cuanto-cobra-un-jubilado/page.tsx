@@ -45,7 +45,7 @@ const artLd = articleLd({
   source: [FUENTES.ssNota, FUENTES.ssExcel, FUENTES.ssRequisitos, FUENTES.inpsNews, FUENTES.inpsAssegno],
   about: "Pensión media de jubilación en España",
   datePublished: PUBBLICATA,
-  dateModified: PUBBLICATA,
+  dateModified: "2026-12-26",
 });
 
 export default function CuantoCobraUnJubiladoPage() {

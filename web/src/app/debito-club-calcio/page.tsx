@@ -4,6 +4,8 @@ import { formatEuro, formatCompact } from "@/lib/format";
 import { articleLd } from "@/lib/jsonld";
 import DeudaClubesClient from "../deuda-clubes-futbol/DeudaClubesClient";
 
+import { buildFaqs } from "../deuda-clubes-futbol/faq";
+
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com";
 
 // Versione ITALIANA della pagina sul debito dei club.
@@ -12,7 +14,7 @@ const JUVE = CLUB_DEBT.find((c) => c.club === "Juventus")!;
 
 export const metadata: Metadata = {
   title: `La Juve ha ${formatCompact(JUVE.amount, "it")} di debiti. E l'Inter?`,
-  description: `Quanti debiti ha davvero il tuo club? La Juventus dichiara ${formatEuro(JUVE.amount)} di indebitamento finanziario netto (${JUVE.year}), l'Inter ${formatEuro(248400000)}, il Milan ${formatEuro(108100000)}. Il Napoli non ha debiti: ha cassa. E il Real Madrid, a sorpresa, solo ${formatEuro(RM.amount)}. Cifre prese dai bilanci pubblicati dai club.`,
+  description: `Quanti debiti ha davvero il tuo club? La Juventus dichiara ${formatEuro(JUVE.amount)} di indebitamento finanziario netto (${JUVE.year}), l'Inter ${formatEuro(248400000)}, il Milan ${formatEuro(108100000)}. Il Napoli non ha debiti: ha cassa. E il Real Madrid ${formatEuro(RM.amount)}, ma senza contare lo stadio. Cifre prese dai bilanci pubblicati dai club.`,
   keywords: [
     "quanti debiti ha la Juventus",
     "debito Inter bilancio",
@@ -40,13 +42,7 @@ export const metadata: Metadata = {
 
 const faqLd = {
   "@context": "https://schema.org", "@type": "FAQPage",
-  mainEntity: [
-    { q: "Quanti debiti ha la Juventus?", a: `${formatEuro(JUVE.amount)} di indebitamento finanziario netto nel bilancio ${JUVE.year}, pubblicato dalla società stessa.` },
-    { q: "Quanti debiti ha l'Inter?", a: `${formatEuro(248400000)} di debito finanziario netto (bilancio 2024/25).` },
-    { q: "Quanti debiti ha il Real Madrid?", a: `${formatEuro(RM.amount)} di debito finanziario netto al ${RM.year}. Non sono miliardi: il club ha molta liquidità, che si sottrae dal debito lordo.` },
-    { q: "Qual è la differenza fra debito lordo e debito netto?", a: "Il lordo è tutto quello che il club deve. Il netto è quello che deve meno i soldi che ha in banca. Un club può avere un lordo enorme e un netto piccolo se ha molta cassa: per questo confrontare due club con misure diverse non dice niente." },
-    { q: "C'è un club senza debiti?", a: `Il Napoli: non ha debito netto ma una posizione finanziaria netta positiva di ${formatEuro(137000000)}. In pratica ha più soldi in cassa di quanti ne debba.` },
-  ].map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  mainEntity: buildFaqs(true).map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 };
 
 const breadcrumbLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Cuentas Claras", item: `${SITE}/` }, { "@type": "ListItem", position: 2, name: "Calcio", item: `${SITE}/calcio/` }, { "@type": "ListItem", position: 3, name: "Debito dei club", item: `${SITE}/debito-club-calcio/` }] };

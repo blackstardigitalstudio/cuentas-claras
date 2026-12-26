@@ -6,7 +6,7 @@ import SiteNav from "@/components/SiteNav";
 import SimpleExplainer from "@/components/SimpleExplainer";
 import ShareBar from "@/components/ShareBar";
 import ShareFact from "@/components/ShareFact";
-import { FUENTE_ES, TAGLIE_ES, TRAMOS_ES, nEu } from "@/data/fasce-sindaci";
+import { FUENTE_ES, FUENTE_EUSKADI, TAGLIE_ES, TOPE_ANNO, TRAMOS_ES, nEu } from "@/data/fasce-sindaci";
 import { faqTramo, lugar } from "./faq";
 
 export type Municipio = { name: string; slug: string; poblacion: number; anual: number };
@@ -27,7 +27,6 @@ const eur = (n: number) => `${nEu(n)} €`;
 
 export default function TramoClient(p: Props) {
   const hab = nEu(p.habitantes);
-  const bajoTope = p.tope && p.real ? Math.round(((p.tope - p.real.mediana) / p.tope) * 100) : null;
 
   return (
     <LocaleProvider force="es">
@@ -65,10 +64,10 @@ export default function TramoClient(p: Props) {
                 <p className="text-base md:text-lg">
                   Un alcalde de un municipio de <b className="text-fg">{hab} habitantes</b> puede cobrar como máximo{" "}
                   <b className="text-cyan text-xl">{eur(p.tope)} al año</b>
-                  {p.real && <> — pero la mitad de ellos cobra <b className="text-fg">{eur(p.real.mediana)} o menos</b>.</>}
+                  {p.real && <> — pero en 2024 la mitad de ellos cobraba <b className="text-fg">{eur(p.real.mediana)} o menos</b>.</>}
                 </p>
                 <p className="text-sm text-muted mt-2">
-                  {eur(p.tope)} es el <b className="text-fg/90">tope legal</b> para municipios {p.tramoLabel}, no lo que
+                  {eur(p.tope)} es el <b className="text-fg/90">tope legal</b> de {TOPE_ANNO} para municipios {p.tramoLabel}, no lo que
                   se cobra de verdad. Cada ayuntamiento decide por debajo de ese techo.
                 </p>
                 <ShareFact
@@ -76,8 +75,8 @@ export default function TramoClient(p: Props) {
                   lang="es"
                   text={
                     p.real
-                      ? `🏛️ La ley deja a un alcalde de ${hab} habitantes cobrar hasta ${eur(p.tope)} al año. En la realidad la mitad cobra ${eur(p.real.mediana)} o menos. 👀`
-                      : `🏛️ Un alcalde de un municipio de ${hab} habitantes puede cobrar como máximo ${eur(p.tope)} al año (Ley 31/2022). 👀`
+                      ? `🏛️ La ley deja a un alcalde de ${hab} habitantes cobrar hasta ${eur(p.tope)} al año. En 2024 la mitad cobraba ${eur(p.real.mediana)} o menos. 👀`
+                      : `🏛️ Un alcalde de un municipio de ${hab} habitantes puede cobrar como máximo ${eur(p.tope)} al año en ${TOPE_ANNO}. 👀`
                   }
                 />
               </>
@@ -95,25 +94,19 @@ export default function TramoClient(p: Props) {
             </p>
             <div className="glass p-4 space-y-2.5">
               {[
-                { l: "Tope que permite la ley", v: eur(p.tope), c: "#f43f5e" },
-                { l: "La mitad de los alcaldes cobra esto o menos", v: eur(p.real.mediana), c: "#22d3ee" },
-                { l: "Media de los que hemos medido", v: eur(p.real.media), c: "#a5b4fc" },
+                { l: `Tope que permite la ley en ${TOPE_ANNO}`, v: eur(p.tope), c: "#f43f5e" },
+                { l: "La mitad de los alcaldes cobraba esto o menos (2024)", v: eur(p.real.mediana), c: "#22d3ee" },
+                { l: "Media de los que hemos medido (2024)", v: eur(p.real.media), c: "#a5b4fc" },
               ].map((r) => (
                 <div key={r.l} className="flex items-baseline justify-between gap-3">
                   <span className="text-sm text-muted">{r.l}</span>
                   <span className="tabular font-semibold shrink-0" style={{ color: r.c }}>{r.v}</span>
                 </div>
               ))}
-              {bajoTope !== null && bajoTope > 0 && (
-                <p className="text-sm pt-2 border-t border-[var(--panel-border)]">
-                  Es decir: el alcalde típico de un municipio así cobra un{" "}
-                  <b className="text-green">{bajoTope}% menos</b> de lo que la ley le permitiría.
-                </p>
-              )}
               {p.real.aCero > 0 && (
                 <p className="text-sm text-amber-200/90">
-                  Y {p.real.aCero === 1 ? "hay 1 alcalde" : `hay ${p.real.aCero} alcaldes`} de este tamaño que{" "}
-                  <b>no cobra nada</b> del ayuntamiento.
+                  Y {p.real.aCero === 1 ? "había 1 alcalde" : `había ${p.real.aCero} alcaldes`} de este tamaño que{" "}
+                  <b>{p.real.aCero === 1 ? "no cobraba nada" : "no cobraban nada"}</b> del ayuntamiento (2024).
                 </p>
               )}
             </div>
@@ -125,8 +118,8 @@ export default function TramoClient(p: Props) {
         <section className="mt-8">
           <h2 className="text-lg md:text-xl font-semibold">📋 Sueldo máximo de un alcalde según los habitantes</h2>
           <p className="text-[11px] text-cyan/70 mb-4">
-            Topes de la Ley 31/2022, en vigor en 2026 porque no hay presupuestos nuevos. Si el ayuntamiento paga en 14
-            pagas, el mes sale por el tope dividido entre 14.
+            Topes de {TOPE_ANNO}, desde el 1 de enero. Los publica el Ministerio de Hacienda. Si el ayuntamiento paga en 14
+            pagas, el mes sale por el tope dividido entre 14. En el País Vasco los topes los fijan los órganos forales de cada territorio: por eso allí hay alcaldes por encima de esta tabla (<a href={FUENTE_EUSKADI.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">BOE</a>).
           </p>
           <div className="glass overflow-x-auto">
             <table className="w-full text-sm">

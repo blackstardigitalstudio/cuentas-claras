@@ -1,7 +1,7 @@
 // Metadata delle pagine "A vs B" (calcio). Le usano /futbol/[par]/ (ES) e
 // /calcio/[par]/ (IT, solo per le coppie che hanno una partita in calendario).
 import type { Metadata } from "next";
-import { CLUBS, LALIGA_LCPD_SEASON, REVENUE_SEASON, type ClubMetrics } from "@/data/futbol";
+import { CLUBS, LALIGA_LCPD_SEASON, type ClubMetrics } from "@/data/futbol";
 import { MATCH_PAIRS, longDate, matchTitle, nextMatchForPair, shortName } from "@/data/partite";
 
 export const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com";
@@ -52,8 +52,8 @@ export function pairMetadata(par: string, it: boolean, now: Date = new Date()): 
       : `¿Quién puede gastar más en su plantilla, ${a.name} o ${b.name}? El límite oficial de LaLiga ${LALIGA_LCPD_SEASON}, lado a lado.`;
   } else {
     const base = it
-      ? `Chi deve di più, ${a.name} o ${b.name}? Ricavi, stipendi, tetto salariale e debito della stagione ${REVENUE_SEASON}, fianco a fianco.`
-      : `¿Quién debe más, ${a.name} o ${b.name}? Ingresos, salarios, límite salarial y deuda de la temporada ${REVENUE_SEASON}, lado a lado.`;
+      ? `Chi deve di più, ${a.name} o ${b.name}? Ricavi, stipendi, tetto salariale e debito, fianco a fianco, con l'anno di ogni cifra.`
+      : `¿Quién debe más, ${a.name} o ${b.name}? Ingresos, salarios, límite salarial y deuda, lado a lado, con el año de cada cifra.`;
     const tail = it ? " Solo conti ufficiali." : " Solo cuentas oficiales.";
     description = base.length + tail.length <= 155 ? base + tail : base;
   }

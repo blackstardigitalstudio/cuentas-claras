@@ -46,7 +46,7 @@ const artLd = articleLd({
   source: [FUENTES.inpsNews, FUENTES.inpsPdf, FUENTES.inpsCasellario, FUENTES.inpsAssegno, FUENTES.inpsMinimo, FUENTES.inpsVecchiaia, FUENTES.ssNota],
   about: "Pensione media in Italia",
   datePublished: PUBBLICATA,
-  dateModified: PUBBLICATA,
+  dateModified: "2026-12-26",
 });
 
 export default function QuantoPrendeUnPensionatoPage() {

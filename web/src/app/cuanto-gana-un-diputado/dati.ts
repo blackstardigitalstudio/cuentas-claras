@@ -3,7 +3,8 @@
 // 🇪🇸 Congreso de los Diputados, «Régimen económico y ayudas de los señores Diputados»,
 //    pagina «actualizada el 1 de diciembre de 2026» (FUENTES.congreso).
 //    ⚠️ NON scriviamo il numero di pagas né un totale annuo: non verificati (la pagina del
-//    Congreso blocca la lettura automatica). Niente complementi di portavoz/Mesa (solo stampa).
+//    Congreso blocca la lettura automatica). Complementi di Mesa e portavoz: pagina del Congreso
+//    (1/12/2026), vedi CARGOS_CONGRESO.
 //    Niente netto: dipende dall'IRPF di ognuno e non abbiamo una cifra ufficiale.
 //    Cese: Reglamento de pensiones parlamentarias y otras prestaciones económicas, art. 12
 //    (FUENTES.congresoCese, PDF del Congreso).
@@ -34,6 +35,20 @@ export const DIP_IND_FUERA = 2162.85; // indemnización por gastos, eletti fuori
 export const DIP_IND_MADRID = 1032.38; // indemnización por gastos, eletti a Madrid, €/mese, esente IRPF
 export const DIP_TOT_FUERA = Math.round((DIP_ASIG + DIP_IND_FUERA) * 100) / 100; // 5.529,84 (calcolo)
 export const DIP_TOT_MADRID = Math.round((DIP_ASIG + DIP_IND_MADRID) * 100) / 100; // 4.399,37 (calcolo)
+// Complementos por cargo, € lordi al mese, si sommano alla base e pagano IRPF (stessa pagina del
+// Congreso, 1/12/2026): miembro de Mesa + gastos de representación + gastos de libre disposición.
+export const CARGOS_CONGRESO = [
+  { es: "Presidente/a del Congreso", it: "Presidente del Congreso", partes: [3683.74, 4000.26, 3279.85] },
+  { es: "Vicepresidente/a del Congreso", it: "Vicepresidente del Congreso", partes: [1449.9, 1211.65, 847.57] },
+  { es: "Secretario/a de la Mesa", it: "Segretario della Mesa (ufficio di presidenza)", partes: [1132.08, 981.04, 811.91] },
+  { es: "Portavoz de grupo", it: "Capogruppo", partes: [2087.08, 1110.33] },
+  { es: "Portavoz adjunto", it: "Vice capogruppo", partes: [1704.48, 792.57] },
+].map((c) => {
+  const comp = Math.round(c.partes.reduce((a, b) => a + b, 0) * 100) / 100;
+  return { es: c.es, it: c.it, comp, total: Math.round((comp + DIP_ASIG) * 100) / 100 };
+}); // totali: calcolo nostro
+export const COMISION_MIN = 834.71; // secretario y portavoz adjunto de comisión, al mes
+export const COMISION_MAX = 1712.5; // presidente de comisión, al mes
 // Cese: una mensualidad per anno di mandato (o frazione > 6 mesi), al massimo 24 (art. 12).
 export const CESE_MAX_MESI = 24;
 export const CESE_MAX = Math.round(DIP_ASIG * CESE_MAX_MESI * 100) / 100; // 80.807,76 (calcolo)
@@ -76,7 +91,9 @@ export const eurEs = (n: number) => `${numEs(n, cent(n))} €`;
 export const eurIt = eurEs; // stesso formato: "it-IT" non mette il punto sui numeri a 4 cifre (5000)
 
 // ── TITLE / DESCRIPTION (senza suffisso: lo aggiunge il template del layout) ──
-export const TITLE_ES = `¿Cuánto gana un diputado? ${numEs(Math.floor(DIP_ASIG))} € y extras`;
+// «cuanto gana un diputado en españa»: 276 impr in 10 giorni, ZERO clic col titolo che dava già la
+// cifra e non diceva «en España» (dic 2026).
+export const TITLE_ES = "¿Cuánto gana un diputado en España? Sueldo base y extras";
 export const DESC_ES = `Un diputado cobra ${eurEs(DIP_ASIG)} brutos al mes de base. Encima, ${eurEs(DIP_IND_FUERA)} sin IRPF si viene de fuera de Madrid. ¿Y al dejar el escaño? Cifras del Congreso.`;
 export const TITLE_IT = "Quanto guadagna un deputato? Il netto vero";
 export const DESC_IT = `Un deputato prende ${eurIt(IT_LORDO)} lordi al mese, circa ${eurIt(IT_NETTO_ADD)} netti. Poi ${eurIt(Math.floor(IT_DIARIA))} di diaria e ${eurIt(IT_RIMBORSO)} per i collaboratori. Voce per voce, dati della Camera.`;
@@ -97,7 +114,7 @@ export const FAQ_ES = [
   },
   {
     q: "¿Los diputados pagan IRPF?",
-    a: `Sí, pero solo por la base. Los ${eurEs(DIP_ASIG)} de asignación tributan como un sueldo normal. La indemnización para gastos (${eurEs(DIP_IND_FUERA)} o ${eurEs(DIP_IND_MADRID)} al mes) está exenta de IRPF.`,
+    a: `Sí, por la base y, si tiene un cargo en la Cámara, también por los complementos. Los ${eurEs(DIP_ASIG)} de asignación tributan como un sueldo normal. La indemnización para gastos (${eurEs(DIP_IND_FUERA)} o ${eurEs(DIP_IND_MADRID)} al mes) está exenta de IRPF.`,
   },
   {
     q: "¿Qué cobra un diputado al dejar el escaño?",

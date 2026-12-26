@@ -172,7 +172,7 @@ function Inner({ upcoming = [] }: { upcoming?: Partita[] }) {
 
           {/* Deuda ES */}
           <section className="mt-12">
-            <h2 className="text-lg md:text-xl font-semibold">🧾 {t("Deuda de los clubes españoles", "Debito dei club spagnoli")} · 2024/25</h2>
+            <h2 className="text-lg md:text-xl font-semibold">🧾 {t("Deuda de los clubes españoles", "Debito dei club spagnoli")}</h2>
             <p className="text-[11px] text-muted mb-4">{t("En cristiano: ", "In parole semplici: ")}<span className="text-fg/80">{t("deuda neta", "debito netto")}</span> = {t("lo que deben menos el dinero que tienen guardado", "quello che devono meno la cassa")} · <span className="text-fg/80">{t("bruta", "lordo")}</span> = {t("todo lo que deben", "tutto quello che devono")}.</p>
             <ol className="space-y-1.5">
               {debtsEs.map((d) => (
@@ -181,6 +181,7 @@ function Inner({ upcoming = [] }: { upcoming?: Partita[] }) {
                     <span className="block truncate font-medium">{d.club}</span>
                     {d.kind !== "caja" && (<span className="mt-1 block h-1.5 rounded-full bg-white/5 overflow-hidden"><span className="block h-full rounded-full bg-gradient-to-r from-amber to-magenta" style={{ width: `${Math.max(3, (d.amount / maxD) * 100)}%` }} /></span>)}
                     <a href={d.source.url} target="_blank" rel="noopener noreferrer" className="text-[10px] text-muted/80 underline hover:text-fg">{srcName(d.source, it)}</a>
+                    {d.aparte && <span className="block text-[10px] text-amber-300">{it ? d.aparte.it : d.aparte.es}: {formatCompact(d.aparte.amount, locale)}</span>}
                   </span>
                   <span className={`tabular text-sm font-semibold shrink-0 ${d.kind === "caja" ? "text-green" : "text-[#fdba74]"}`}>
                     {d.kind === "caja" ? cajaLabel : formatCompact(d.amount, locale)}

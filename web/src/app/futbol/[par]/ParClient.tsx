@@ -32,15 +32,19 @@ function ClubDetail({ c, slug }: { c: ClubMetrics; slug: string }) {
   const t = (es: string, itx: string) => (it ? itx : es);
 
   const rows: { label: string; value: string; hint?: string; accent?: string }[] = [];
-  if (c.revenue) rows.push({ label: t("Ingresos (al año)", "Ricavi (all'anno)"), value: formatEuro(c.revenue), hint: t("lo que factura el club en una temporada", "quanto incassa il club in una stagione") });
+  if (c.revenue) rows.push({ label: t("Ingresos (al año)", "Ricavi (all'anno)"), value: formatEuro(c.revenue), hint: t(`lo que factura el club en la temporada ${c.league === "laliga" ? REVENUE_SEASON : SERIE_A_SEASON}`, `quanto incassa il club nella stagione ${c.league === "laliga" ? REVENUE_SEASON : SERIE_A_SEASON}`) });
   if (c.wageBill) rows.push({ label: t("Salarios de jugadores", "Stipendi dei giocatori"), value: formatEuro(c.wageBill), hint: t("coste bruto de la plantilla", "costo lordo della rosa") });
   if (c.limite) rows.push({ label: t("Límite salarial (LaLiga)", "Tetto salariale (LaLiga)"), value: formatEuro(c.limite), hint: t(`tope de gasto en plantilla ${LALIGA_LCPD_SEASON}`, `tetto di spesa per la rosa ${LALIGA_LCPD_SEASON}`) });
   if (typeof c.net === "number") rows.push({ label: t("Resultado del año", "Risultato dell'anno"), value: `${c.net >= 0 ? "+" : "−"}${formatEuro(Math.abs(c.net))}`, hint: c.net >= 0 ? t("beneficio", "utile") : t("pérdidas", "perdita"), accent: c.net >= 0 ? "#34d399" : "#f87171" });
-  if (c.debt) rows.push({ label: `${t("Deuda", "Debito")} (${kindLabel(c.debt.kind, it)})`, value: formatEuro(c.debt.amount), hint: `${t("a", "al")} ${c.debt.year}`, accent: "#fdba74" });
+  if (c.debt) rows.push({ label: `${t("Deuda", "Debito")} (${kindLabel(c.debt.kind, it)})`, value: formatEuro(c.debt.amount), hint: `${t("a", "al")} ${c.debt.year}${c.debt.sin ? ` · ${it ? c.debt.sin.it : c.debt.sin.es}` : ""}`, accent: "#fdba74" });
+  if (c.debt?.aparte) rows.push({ label: it ? c.debt.aparte.it : c.debt.aparte.es, value: formatEuro(c.debt.aparte.amount), hint: `${t("lo que queda por pagar, a", "quello che resta da pagare, al")} ${c.debt.year}`, accent: "#fdba74" });
+  // Se il club lascia fuori qualcosa dal debito, la risposta lo dice sempre.
+  const extraEs = c.debt?.aparte && c.debt.sin ? ` Esa cifra es ${c.debt.sin.es}: aparte le quedan por pagar ${formatEuro(c.debt.aparte.amount)} del préstamo del estadio.` : "";
+  const extraIt = c.debt?.aparte && c.debt.sin ? ` La cifra è ${c.debt.sin.it}: a parte restano da pagare ${formatEuro(c.debt.aparte.amount)} del prestito dello stadio.` : "";
 
   const faqs: { q: string; a: string }[] = [];
   if (c.revenue) faqs.push(it ? { q: `Quanto incassa il ${c.name}?`, a: `Il ${c.name} incassa ${formatEuro(c.revenue)} all'anno (stagione ${c.league === "laliga" ? REVENUE_SEASON : SERIE_A_SEASON}), secondo ${srcName(c.league === "laliga" ? REVENUE_SOURCE : SERIE_A_SOURCE, true)}.` } : { q: `¿Cuánto ingresa el ${c.name}?`, a: `El ${c.name} ingresa ${formatEuro(c.revenue)} al año (temporada ${c.league === "laliga" ? REVENUE_SEASON : SERIE_A_SEASON}), según ${c.league === "laliga" ? REVENUE_SOURCE.name : SERIE_A_SOURCE.name}.` });
-  if (c.debt) faqs.push(it ? { q: `Quanto debito ha il ${c.name}?`, a: `Il ${c.name} ha un debito di ${formatEuro(c.debt.amount)} (${kindLabel(c.debt.kind, true)}) al ${c.debt.year}. Fonte: ${srcName(c.debt.source, true)}.` } : { q: `¿Cuánta deuda tiene el ${c.name}?`, a: `El ${c.name} tiene una deuda de ${formatEuro(c.debt.amount)} (${c.debt.kind}) a ${c.debt.year}. Fuente: ${c.debt.source.name}.` });
+  if (c.debt) faqs.push(it ? { q: `Quanto debito ha il ${c.name}?`, a: `Il ${c.name} ha un debito di ${formatEuro(c.debt.amount)} (${kindLabel(c.debt.kind, true)}) al ${c.debt.year}.${extraIt} Fonte: ${srcName(c.debt.source, true)}.` } : { q: `¿Cuánta deuda tiene el ${c.name}?`, a: `El ${c.name} tiene una deuda de ${formatEuro(c.debt.amount)} (${c.debt.kind}) a ${c.debt.year}.${extraEs} Fuente: ${c.debt.source.name}.` });
   if (c.limite) faqs.push(it ? { q: `Qual è il tetto salariale del ${c.name}?`, a: `La LaLiga fissa il tetto salariale del ${c.name} a ${formatEuro(c.limite)} per il ${LALIGA_LCPD_SEASON}.` } : { q: `¿Cuál es el límite salarial del ${c.name}?`, a: `LaLiga fija el límite de coste de plantilla del ${c.name} en ${formatEuro(c.limite)} para ${LALIGA_LCPD_SEASON}.` });
   if (c.wageBill) faqs.push(it ? { q: `Quanto spende il ${c.name} in stipendi?`, a: `Il ${c.name} destina ${formatEuro(c.wageBill)} all'anno agli stipendi dei giocatori (monte ingaggi lordo).` } : { q: `¿Cuánto gasta el ${c.name} en salarios?`, a: `El ${c.name} destina ${formatEuro(c.wageBill)} al año a los salarios de sus jugadores (masa salarial bruta).` });
 
@@ -178,15 +182,18 @@ function Comparison({ a, b, par, itPage, match }: { a: ClubMetrics; b: ClubMetri
 
   // Ogni riga dice la stagione e, per il debito, il tipo (bruto/netto/cassa) e
   // la data: Barça pubblica il lordo, Real Madrid il netto. Senza etichetta il
-  // confronto sembrava 1.451 M€ contro 12 M€ sulla stessa misura, e non lo è.
+  // confronto sembrava 1.451 M€ contro 9 M€ sulla stessa misura, e non lo è.
   const revSeason = (c: ClubMetrics) => (c.league === "laliga" ? REVENUE_SEASON : SERIE_A_SEASON);
   const season = revSeason(a);
-  const debtHint = (c: ClubMetrics) => (c.debt ? `${kindLabel(c.debt.kind, it)} · ${t("a", "al")} ${c.debt.year}` : undefined);
+  const debtHint = (c: ClubMetrics) => (c.debt ? `${kindLabel(c.debt.kind, it)} · ${t("a", "al")} ${c.debt.year}${c.debt.sin ? ` · ${it ? c.debt.sin.it : c.debt.sin.es}` : ""}` : undefined);
+  // Deuda que el club publica aparte (el estadio del Real Madrid): se dice en cada comparación.
+  const apartes = [a, b].filter((c) => c.debt?.aparte).map((c) => t(` Ojo: la cifra del ${c.name} es ${c.debt!.sin?.es}; aparte le quedan ${formatEuro(c.debt!.aparte!.amount)} del préstamo del estadio.`, ` Attenzione: la cifra del ${c.name} è ${c.debt!.sin?.it}; a parte restano ${formatEuro(c.debt!.aparte!.amount)} del prestito dello stadio.`)).join("");
   const rows: { label: string; hint?: string; av: string; bv: string; ah?: string; bh?: string }[] = [];
   if (a.limite || b.limite) rows.push({ label: t("Límite salarial (LaLiga)", "Tetto salariale (LaLiga)"), hint: LALIGA_LCPD_SEASON, av: a.limite ? formatEuro(a.limite) : "—", bv: b.limite ? formatEuro(b.limite) : "—" });
   if (a.revenue || b.revenue) rows.push({ label: t("Ingresos (al año)", "Ricavi (all'anno)"), hint: revSeason(a) === revSeason(b) ? revSeason(a) : undefined, av: a.revenue ? formatEuro(a.revenue) : "—", bv: b.revenue ? formatEuro(b.revenue) : "—" });
   if (a.wageBill || b.wageBill) rows.push({ label: t("Salarios de jugadores", "Stipendi dei giocatori"), hint: SERIE_A_SEASON, av: a.wageBill ? formatEuro(a.wageBill) : "—", bv: b.wageBill ? formatEuro(b.wageBill) : "—" });
   if (a.debt || b.debt) rows.push({ label: t("Deuda", "Debito"), av: a.debt ? formatEuro(a.debt.amount) : "—", bv: b.debt ? formatEuro(b.debt.amount) : "—", ah: debtHint(a), bh: debtHint(b) });
+  if (a.debt?.aparte || b.debt?.aparte) rows.push({ label: t("Préstamo del estadio, aparte", "Prestito dello stadio, a parte"), av: a.debt?.aparte ? formatEuro(a.debt.aparte.amount) : "—", bv: b.debt?.aparte ? formatEuro(b.debt.aparte.amount) : "—" });
 
   const faqs: { q: string; a: string }[] = [];
   if (match) {
@@ -222,21 +229,30 @@ function Comparison({ a, b, par, itPage, match }: { a: ClubMetrics; b: ClubMetri
   if (a.debt && b.debt) {
     const da = a.debt, db = b.debt;
     const q = t(`¿Quién tiene más deuda, ${a.name} o ${b.name}?`, `Chi ha più debito, ${a.name} o ${b.name}?`);
-    if (da.kind === db.kind && da.kind !== "caja") {
+    if (da.kind === db.kind && da.kind !== "caja" && (da.aparte || db.aparte)) {
+      // Con el estadio fuera de la cuenta no se puede declarar un ganador: cambia el resultado.
+      faqs.push({
+        q,
+        a: t(
+          `Depende de si cuentas el estadio. ${a.name}: ${formatEuro(da.amount)} de deuda ${kindLabel(da.kind, false)} (${da.year}). ${b.name}: ${formatEuro(db.amount)} (${db.year}).${apartes} Fuentes: ${da.source.name}; ${db.source.name}.`,
+          `Dipende se conti lo stadio. ${a.name}: ${formatEuro(da.amount)} di debito ${kindLabel(da.kind, true)} (${da.year}). ${b.name}: ${formatEuro(db.amount)} (${db.year}).${apartes} Fonti: ${srcName(da.source, true)}; ${srcName(db.source, true)}.`,
+        ),
+      });
+    } else if (da.kind === db.kind && da.kind !== "caja") {
       const [hi, lo] = da.amount >= db.amount ? [a, b] : [b, a];
       faqs.push({
         q,
         a: t(
-          `${hi.name}: ${formatEuro(hi.debt!.amount)} de deuda ${kindLabel(da.kind, false)} frente a ${formatEuro(lo.debt!.amount)} del ${lo.name}. Fuentes: ${da.source.name}; ${db.source.name}.`,
-          `${hi.name}: ${formatEuro(hi.debt!.amount)} di debito ${kindLabel(da.kind, true)} contro ${formatEuro(lo.debt!.amount)} del ${lo.name}. Fonti: ${srcName(da.source, true)}; ${srcName(db.source, true)}.`,
+          `${hi.name}: ${formatEuro(hi.debt!.amount)} de deuda ${kindLabel(da.kind, false)} frente a ${formatEuro(lo.debt!.amount)} del ${lo.name}.${apartes} Fuentes: ${da.source.name}; ${db.source.name}.`,
+          `${hi.name}: ${formatEuro(hi.debt!.amount)} di debito ${kindLabel(da.kind, true)} contro ${formatEuro(lo.debt!.amount)} del ${lo.name}.${apartes} Fonti: ${srcName(da.source, true)}; ${srcName(db.source, true)}.`,
         ),
       });
     } else {
       faqs.push({
         q,
         a: t(
-          `No se pueden comparar tal cual, porque cada club publica una medida distinta. ${a.name}: ${formatEuro(da.amount)} (${kindLabel(da.kind, false)}, a ${da.year}). ${b.name}: ${formatEuro(db.amount)} (${kindLabel(db.kind, false)}, a ${db.year}). La deuda neta ya resta el dinero que el club tiene en caja; la bruta no. Fuentes: ${da.source.name}; ${db.source.name}.`,
-          `Non si possono confrontare così come sono, perché ogni club pubblica una misura diversa. ${a.name}: ${formatEuro(da.amount)} (${kindLabel(da.kind, true)}, al ${da.year}). ${b.name}: ${formatEuro(db.amount)} (${kindLabel(db.kind, true)}, al ${db.year}). Il debito netto toglie già i soldi in cassa; quello lordo no. Fonti: ${srcName(da.source, true)}; ${srcName(db.source, true)}.`,
+          `No se pueden comparar tal cual, porque cada club publica una medida distinta. ${a.name}: ${formatEuro(da.amount)} (${kindLabel(da.kind, false)}, a ${da.year}). ${b.name}: ${formatEuro(db.amount)} (${kindLabel(db.kind, false)}, a ${db.year}). La deuda neta ya resta el dinero que el club tiene en caja; la bruta no.${apartes} Fuentes: ${da.source.name}; ${db.source.name}.`,
+          `Non si possono confrontare così come sono, perché ogni club pubblica una misura diversa. ${a.name}: ${formatEuro(da.amount)} (${kindLabel(da.kind, true)}, al ${da.year}). ${b.name}: ${formatEuro(db.amount)} (${kindLabel(db.kind, true)}, al ${db.year}). Il debito netto toglie già i soldi in cassa; quello lordo no.${apartes} Fonti: ${srcName(da.source, true)}; ${srcName(db.source, true)}.`,
         ),
       });
     }

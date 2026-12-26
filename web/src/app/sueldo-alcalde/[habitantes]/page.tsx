@@ -91,9 +91,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const pregunta = `¿Cuánto cobra un alcalde de ${lugar(hab)} de ${n} habitantes?`;
   const description = t.tope === null
     ? `${pregunta} Por debajo de 1.000 habitantes la ley no le deja tener dedicación exclusiva. Entonces, ¿cobra algo? Depende de una decisión del pleno: te lo explicamos con la ley en la mano.`
-    : `${pregunta} La ley permite hasta ${eur(t.tope)} brutos al año en municipios ${t.label}` +
+    : `${pregunta} En 2027 la ley permite hasta ${eur(t.tope)} brutos al año en municipios ${t.label}` +
       (real
-        ? `, pero la mitad de los alcaldes de ese tamaño cobra ${eur(real.mediana)} o menos (${real.n} municipios con la retribución oficial). Al mes, en neto y quién lo decide, dentro.`
+        ? `, pero en 2024 la mitad de los alcaldes de ese tamaño cobraba ${eur(real.mediana)} o menos (${real.n} municipios con la retribución oficial). Al mes, en neto y quién lo decide, dentro.`
         : `: unos ${eur(t.tope / 14)} por paga en 14 pagas. ¿Lo cobra de verdad? Te contamos quién decide la cifra.`);
 
   return {
@@ -121,7 +121,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: t.tope === null ? `Alcalde de ${n} habitantes: ¿puede cobrar?` : `Alcalde de ${n} habitantes: ¿cuánto cobra de verdad?`,
       description: t.tope === null
         ? "Por debajo de 1.000 habitantes no cabe la dedicación exclusiva. Muchos no cobran nada."
-        : `Tope legal ${eur(t.tope)} al año${real ? `, mediana real ${eur(real.mediana)}` : ""}.`,
+        : `Tope legal 2027: ${eur(t.tope)} al año${real ? `. Mediana real de 2024: ${eur(real.mediana)}` : ""}.`,
       url: `${SITE}/sueldo-alcalde/${hab}-habitantes/`,
       type: "article",
       images: [{ url: "/og-sueldos.png", width: 1200, height: 630, alt: `Sueldo del alcalde de un municipio de ${n} habitantes` }],

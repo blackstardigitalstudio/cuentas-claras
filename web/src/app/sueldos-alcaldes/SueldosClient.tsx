@@ -8,25 +8,16 @@ import SimpleExplainer from "@/components/SimpleExplainer";
 import { COUNTRIES, slugify } from "@/lib/data";
 import { formatEuro } from "@/lib/format";
 import ranks from "@/data/rankings-es.json";
-import { TAGLIE_ES, nEu } from "@/data/fasce-sindaci";
+import { buildFaqs } from "./faq";
+import { FUENTE_ES, FUENTE_EUSKADI, TAGLIE_ES, TOPE_ANNO, TRAMOS_ES, nEu } from "@/data/fasce-sindaci";
 
 const esSlugs = new Set(Object.values(COUNTRIES.es.regions).filter((r) => !r.isSample).map((r) => r.slug));
 
-// TOPE máximo que la ley permite cobrar a un alcalde, según los habitantes del
-// municipio. Ley 31/2022 (Presupuestos Generales del Estado 2023), los últimos
-// aprobados: al prorrogarse el presupuesto, estos límites siguen de referencia.
+// Tope legal por habitantes: una sola fuente, TRAMOS_ES (fasce-sindaci.ts).
 // OJO: es el techo legal, NO lo que se cobra de verdad (ver el contraste abajo).
-const TOPES = [
-  { hab: "Más de 500.000", max: 116160.05 },
-  { hab: "De 300.001 a 500.000", max: 104544.03 },
-  { hab: "De 150.001 a 300.000", max: 92928.03 },
-  { hab: "De 75.001 a 150.000", max: 87120.59 },
-  { hab: "De 50.001 a 75.000", max: 75504.62 },
-  { hab: "De 20.001 a 50.000", max: 63888.61 },
-  { hab: "De 10.001 a 20.000", max: 58080.05 },
-  { hab: "De 5.001 a 10.000", max: 52272.61 },
-  { hab: "De 1.000 a 5.000", max: 46464.02 },
-];
+const TOPES = TRAMOS_ES.filter((x) => x.tope !== null)
+  .map((x) => ({ hab: (x.label.charAt(0).toUpperCase() + x.label.slice(1)).replace(" habitantes", ""), max: x.tope as number }))
+  .reverse();
 
 function CityName({ name }: { name: string }) {
   return <span className="font-medium">{name}</span>;
@@ -47,27 +38,7 @@ function Inner() {
   const max = top[0].amount;
   const nf = (n: number) => n.toLocaleString(it ? "it" : "es");
 
-  const faqs = it
-    ? [
-        { q: "Qual è il sindaco più pagato di Spagna?", a: `Il sindaco di ${top[0].name}, con ${formatEuro(top[0].amount)} lordi all'anno (${ranks.year}), seguito da ${top[1].name} (${formatEuro(top[1].amount)}) e ${top[2].name} (${formatEuro(top[2].amount)}).` },
-        { q: "Quanto guadagna in media un sindaco in Spagna?", a: `In media ${formatEuro(ranks.salaryAvg)} lordi all'anno, tra i ${nf(ranks.salaryReporting)} comuni che comunicano i dati. Ma la media dice poco: tra un paesino e una grande città c'è un abisso.` },
-        { q: "Quanto guadagna un sindaco al mese?", a: `Circa ${formatEuro(Math.round(ranks.salaryAvg / 12))} lordi al mese in media (i ${formatEuro(ranks.salaryAvg)} annui divisi per 12). Quello di Madrid, il più pagato, arriva a circa ${formatEuro(Math.round(ranks.topSalaries[0].amount / 12))} al mese.` },
-        { q: "Quanto guadagna il sindaco di un paesino?", a: `Spesso niente. Su ${nf(ranks.salaryReporting)} comuni che dichiarano, ${nf(ranks.salaryZero)} sindaci prendono 0 € — uno su tre. Nei paesi piccoli il sindaco di solito continua il suo lavoro di sempre e, al massimo, gli pagano le sedute del consiglio.` },
-        { q: "Tutti i sindaci prendono uno stipendio?", a: `No. ${nf(ranks.salaryZero)} sindaci dichiarano una retribuzione di 0 € e ${nf(ranks.salarySinDedic)} operano senza incarico esclusivo (prendono solo il gettone di presenza o nulla), soprattutto nei comuni piccoli.` },
-        { q: "Da cosa dipende quanto guadagna un sindaco?", a: "Dalla dimensione del comune e dalla «dedizione»: chi si dedica solo al comune (esclusiva) prende uno stipendio fisso; chi no, prende poco o nulla. I tetti li fissa la legge in base agli abitanti." },
-        { q: "Quanto guadagna il sindaco di un piccolo paese?", a: "Spesso 0 € o pochi euro: nei comuni piccoli il sindaco di solito continua il suo lavoro normale e prende solo un rimborso per le sedute del consiglio." },
-        { q: "Da dove arrivano questi dati?", a: `Dall'ISPA (Información Salarial de los Puestos de la Administración) del Ministero delle Finanze spagnolo, esercizio ${ranks.year}. È informazione ufficiale e verificabile.` },
-      ]
-    : [
-        { q: "¿Cuál es el alcalde que más cobra de España?", a: `El alcalde de ${top[0].name}, con ${formatEuro(top[0].amount)} brutos al año (${ranks.year}), seguido de ${top[1].name} (${formatEuro(top[1].amount)}) y ${top[2].name} (${formatEuro(top[2].amount)}).` },
-        { q: "¿Cuánto cobra un alcalde de media en España?", a: `De media, ${formatEuro(ranks.salaryAvg)} brutos al año entre los ${nf(ranks.salaryReporting)} ayuntamientos que dan sus datos. Pero la media dice poco: entre un pueblo pequeño y una gran ciudad hay un abismo.` },
-        { q: "¿Cuánto cobra un alcalde al mes?", a: `Unos ${formatEuro(Math.round(ranks.salaryAvg / 12))} brutos al mes de media (los ${formatEuro(ranks.salaryAvg)} anuales repartidos entre 12). El de Madrid, el que más cobra, se va a unos ${formatEuro(Math.round(ranks.topSalaries[0].amount / 12))} al mes.` },
-        { q: "¿Cuánto cobra el alcalde de un pueblo pequeño?", a: `Muchas veces, nada. De los ${nf(ranks.salaryReporting)} ayuntamientos que declaran, ${nf(ranks.salaryZero)} alcaldes cobran 0 € — uno de cada tres. En los pueblos pequeños el alcalde suele seguir con su trabajo de siempre y, como mucho, le pagan por ir a los plenos.` },
-        { q: "¿Todos los alcaldes cobran un sueldo?", a: `No. ${nf(ranks.salaryZero)} alcaldes cobran 0 €, y ${nf(ranks.salarySinDedic)} no se dedican solo al ayuntamiento: siguen con su trabajo y cobran únicamente por ir a los plenos, o nada. Pasa sobre todo en los pueblos pequeños.` },
-        { q: "¿De qué depende cuánto cobra un alcalde?", a: "Del tamaño del municipio y de su «dedicación»: quien se dedica solo al ayuntamiento (exclusiva) cobra un sueldo fijo; quien no, cobra poco o nada. Los topes los fija la ley según la población." },
-        { q: "¿Cuánto cobra el alcalde de un pueblo pequeño?", a: "A menudo 0 € o muy poco: en los municipios pequeños el alcalde suele seguir con su trabajo normal y solo cobra por asistir a los plenos." },
-        { q: "¿De dónde salen estos datos?", a: `Del ISPA (Información Salarial de los Puestos de la Administración) del Ministerio de Hacienda y Función Pública, ejercicio ${ranks.year}. Es información oficial y verificable.` },
-      ];
+  const faqs = buildFaqs(it);
 
   return (
     <main className="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 pb-24">
@@ -161,8 +132,8 @@ function Inner() {
         </h2>
         <p className="text-xs text-cyan/80 mb-4">
           {it
-            ? "Il massimo che la legge permette. Non è quello che prende: è il tetto che non può superare."
-            : "El máximo que permite la ley. No es lo que cobra: es el techo que no puede pasar."}
+            ? `Il massimo che la legge permette dal 1° gennaio ${TOPE_ANNO}. Non è quello che prende: è il tetto di legge in quasi tutta la Spagna.`
+            : `El máximo que permite la ley desde el 1 de enero de ${TOPE_ANNO}. No es lo que cobra: es el techo legal en casi toda España.`}
         </p>
         <ol className="space-y-1.5">
           {TOPES.map((t2) => (
@@ -179,8 +150,10 @@ function Inner() {
         </ol>
         <p className="text-xs text-muted mt-3">
           {it
-            ? "Fonte: Ley 31/2022 (Presupuestos Generales del Estado 2023), gli ultimi approvati. Nei comuni sotto i 1.000 abitanti il sindaco non può avere l'incarico esclusivo: al massimo parziale, con tetti più bassi."
-            : "Fuente: Ley 31/2022 (Presupuestos Generales del Estado 2023), los últimos aprobados. En municipios de menos de 1.000 habitantes el alcalde no puede tener dedicación exclusiva: como mucho parcial, con topes más bajos."}
+            ? "Nei comuni sotto i 1.000 abitanti il sindaco non può avere l'incarico esclusivo: al massimo parziale, con tetti più bassi."
+            : "En municipios de menos de 1.000 habitantes el alcalde no puede tener dedicación exclusiva: como mucho parcial, con topes más bajos."}{" "}
+          {it ? "Fonte: " : "Fuente: "}<a href={FUENTE_ES.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">{FUENTE_ES.name}</a>.
+          {" "}{it ? "Nei Paesi Baschi i tetti li fissano gli enti dei singoli territori: per questo lì ci sono sindaci sopra questa tabella" : "En el País Vasco los topes los fijan los órganos forales de cada territorio: por eso allí hay alcaldes por encima de esta tabla"}{" ("}<a href={FUENTE_EUSKADI.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">BOE</a>).
         </p>
 
         {/* Atajo por tamaño: la gente no busca "cuánto cobra un alcalde", busca

@@ -20,9 +20,10 @@ const POL_IT: Cargo[] = [
 ];
 
 // "de-DE" pone el punto también en las cifras de 4 dígitos (5.000); "es" no.
-const numEs = (n: number) => n.toLocaleString("de-DE");
+// Con céntimos siempre dos cifras: «6.564,40», no «6.564,4».
+const numEs = (n: number) => n.toLocaleString("de-DE", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
 
-function Section({ code, rows, perMonth, title }: { code: "es" | "it"; rows: Cargo[]; perMonth?: boolean; title?: { es: string; it: string } }) {
+function Section({ code, rows, perMonth, title, sub }: { code: "es" | "it"; rows: Cargo[]; perMonth?: boolean; sub?: { es: string; it: string }; title?: { es: string; it: string } }) {
   const { locale } = useLocale();
   const it = locale === "it";
   const eur = (n: number) => `${numEs(n)} €`;
@@ -33,7 +34,7 @@ function Section({ code, rows, perMonth, title }: { code: "es" | "it"; rows: Car
   return (
     <section className="mt-8">
       <h2 className="text-lg md:text-xl font-semibold mb-1">{flag} {heading}</h2>
-      <p className="text-[11px] text-cyan/70 mb-4">{perMonth
+      <p className="text-[11px] text-cyan/70 mb-4">{sub ? (it ? sub.it : sub.es) : perMonth
         ? (it ? "Stipendio base lordo al mese, senza rimborsi spese." : "Sueldo base bruto al mes, sin indemnizaciones.")
         : (it ? "Retribuzione lorda all'anno." : "Retribución bruta al año.")}</p>
       <ol className="space-y-1.5">
@@ -59,7 +60,7 @@ function Section({ code, rows, perMonth, title }: { code: "es" | "it"; rows: Car
 
 type Faq = { q: string; a: string };
 
-function Inner({ faq, risposta, polEs, polEsMes }: { faq: Faq[]; risposta: string; polEs: Cargo[]; polEsMes: Cargo[] }) {
+function Inner({ faq, risposta, polEs, polEsMes, polEsMesa }: { faq: Faq[]; risposta: string; polEs: Cargo[]; polEsMes: Cargo[]; polEsMesa: Cargo[] }) {
   const { locale } = useLocale();
   const it = locale === "it";
   const t = (es: string, itx: string) => (it ? itx : es);
@@ -118,6 +119,8 @@ function Inner({ faq, risposta, polEs, polEsMes }: { faq: Faq[]; risposta: strin
 
       <Section code="es" rows={polEs} title={{ es: "España · Gobierno", it: "Spagna · Governo" }} />
       <Section code="es" rows={polEsMes} perMonth title={{ es: "España · Congreso y Senado", it: "Spagna · Congreso e Senado" }} />
+      <Section code="es" rows={polEsMesa} perMonth title={{ es: "¿Y el presidente del Congreso?", it: "Spagna · i vertici del Congreso" }}
+        sub={{ es: "Bruto al mes: la base de diputado más los complementos del cargo. Suma nuestra.", it: "Lordo al mese: la base da deputato più le indennità di carica. Somma nostra." }} />
       <p className="text-[11px] text-muted mt-3">{t("Fuente: ", "Fonte: ")}
         <a href="https://transparencia.gob.es/publicidad-activa/por-materias/altos-cargos/retribuciones" target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">{t("Portal de Transparencia (España), 2025", "Portale Trasparenza (Spagna), 2025")}</a>
         {" / "}
@@ -197,10 +200,10 @@ function Inner({ faq, risposta, polEs, polEsMes }: { faq: Faq[]; risposta: strin
 
 // Las FAQ y la respuesta llegan del servidor (./faq.ts): así el JSON-LD y lo
 // que se ve son el mismo texto, y los datos de rankings no entran en el bundle.
-export default function PoliticosClient({ locale, faq, risposta, polEs, polEsMes }: { locale?: "es" | "it"; faq: Faq[]; risposta: string; polEs: Cargo[]; polEsMes: Cargo[] }) {
+export default function PoliticosClient({ locale, faq, risposta, polEs, polEsMes, polEsMesa }: { locale?: "es" | "it"; faq: Faq[]; risposta: string; polEs: Cargo[]; polEsMes: Cargo[]; polEsMesa: Cargo[] }) {
   return (
     <LocaleProvider force={locale}>
-      <Inner faq={faq} risposta={risposta} polEs={polEs} polEsMes={polEsMes} />
+      <Inner faq={faq} risposta={risposta} polEs={polEs} polEsMes={polEsMes} polEsMesa={polEsMesa} />
     </LocaleProvider>
   );
 }

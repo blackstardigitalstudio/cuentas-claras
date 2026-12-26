@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PensioniClient from "./PensioniClient";
+import { FAQ_IT } from "./faq";
 import { INPS_2025 as INPS_2025_URL } from "./fonti";
 import { articleLd, FONTI } from "@/lib/jsonld";
 
@@ -38,11 +39,7 @@ export const metadata: Metadata = {
 
 const faqLd = {
   "@context": "https://schema.org", "@type": "FAQPage",
-  mainEntity: [
-    { q: "Quanto spende l'Italia ogni anno per le pensioni?", a: "372.450 milioni di euro nel 2025, cioè quasi 372 miliardi e mezzo, il 2,3% in più del 2024. È la voce di spesa pubblica più grande che c'è: più del doppio della sanità. Fonte: INPS." },
-    { q: "Quanti sono i pensionati in Italia?", a: "16,4 milioni di persone a fine 2025, dato INPS. Prendono in tutto 23,2 milioni di pensioni: in media 1,4 a testa, perché c'è chi ne ha più di una." },
-    { q: "Chi paga le pensioni?", a: "Chi lavora oggi. I contributi trattenuti dalla busta paga non finiscono in un salvadanaio personale: pagano le pensioni di chi è già in pensione adesso." },
-  ].map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  mainEntity: FAQ_IT.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 };
 const breadcrumbLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Cuentas Claras", item: `${SITE}/` }, { "@type": "ListItem", position: 2, name: "Italia", item: `${SITE}/italia/` }, { "@type": "ListItem", position: 3, name: "Spesa per le pensioni", item: `${SITE}/spesa-pensioni/` }] };
 

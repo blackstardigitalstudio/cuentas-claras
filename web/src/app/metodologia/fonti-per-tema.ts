@@ -43,7 +43,7 @@ const GRUPPI_BASE: { id: string; es: string; it: string; chiavi: Chiave[]; extra
     id: "alcaldes",
     es: "Alcaldes, sindaci y concejales",
     it: "Sindaci, alcaldes e consiglieri",
-    chiavi: ["alcaldes", "ispa", "ley31", "lbrl", "dmInterno", "tuel"],
+    chiavi: ["alcaldes", "ispa", "topes2027", "ley31", "lbrl", "dmInterno", "tuel"],
     extra: [EXTRA.viminaleSindaci],
   },
   {

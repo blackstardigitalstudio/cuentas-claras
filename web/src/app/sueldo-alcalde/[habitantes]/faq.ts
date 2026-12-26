@@ -1,4 +1,4 @@
-import { nEu } from "@/data/fasce-sindaci";
+import { TOPE_ANNO, nEu } from "@/data/fasce-sindaci";
 
 // Una sola fuente para las FAQ: la página las pinta y el JSON-LD las repite
 // palabra por palabra (es lo que citan los buscadores con IA).
@@ -44,9 +44,9 @@ export function faqTramo(p: {
   return [
     {
       q: `¿Cuánto cobra un alcalde de ${donde} de ${hab} habitantes?`,
-      a: `Como máximo ${eur(p.tope)} brutos al año: es el tope que fija la ley para municipios ${p.tramoLabel}.` +
+      a: `Como máximo ${eur(p.tope)} brutos al año: es el tope legal desde el 1 de enero de ${TOPE_ANNO} para municipios ${p.tramoLabel}.` +
         (p.real
-          ? ` En la práctica la mitad de los alcaldes de este tamaño cobra ${eur(p.real.mediana)} o menos, según las retribuciones oficiales de ${nEu(p.real.n)} municipios.`
+          ? ` En la práctica la mitad de los alcaldes de este tamaño cobra ${eur(p.real.mediana)} o menos, según las retribuciones oficiales de 2024 de ${nEu(p.real.n)} municipios.`
           : ""),
     },
     {
@@ -59,7 +59,7 @@ export function faqTramo(p: {
     },
     {
       q: "¿Ese tope es lo que cobran de verdad?",
-      a: "No. La ley solo fija el máximo; por debajo decide cada ayuntamiento en un pleno. Por eso dos municipios del mismo tamaño pueden pagar cantidades muy distintas, y algunos alcaldes no cobran nada.",
+      a: "No. La ley solo fija el máximo; por debajo decide cada ayuntamiento en un pleno. Por eso dos municipios del mismo tamaño pueden pagar cantidades muy distintas, y algunos alcaldes no cobran nada. En el País Vasco los topes los fijan los órganos forales de cada territorio: por eso allí hay alcaldes por encima de esta tabla.",
     },
     {
       q: "¿Todos los alcaldes cobran sueldo?",

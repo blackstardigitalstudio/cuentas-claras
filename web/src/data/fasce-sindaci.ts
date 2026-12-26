@@ -87,8 +87,12 @@ export function irpefLorda(redditoAnnuo: number): number {
 // ---------------------------------------------------------------- SPAGNA
 
 // Tope massimo annuo che la legge consente a un alcalde, per abitanti.
-// Ley 31/2022 (Presupuestos Generales del Estado 2023), gli ultimi approvati:
-// con il bilancio prorogato questi limiti restano il riferimento.
+// Tabella ufficiale 2027 del Ministerio de Hacienda, letta il 26/12/2026: limiti della Ley 31/2022
+// (disp. adic. 27ª) aggiornati dai RDL 4/2024, 14/2025 e 37/2026 (+4,5% dal 1/1/2027).
+// Prima qui c'erano i valori del 2023, superati del 7,7% già nel 2026.
+// ⚠️ A inizio 2027 il governo può aggiungere uno 0,5% (RDL 14/2025, art. 2.2): ricontrollare.
+// In TOPE_ANNO sta l'anno da scrivere accanto a ogni cifra.
+export const TOPE_ANNO = 2027;
 export type TramoES = {
   min: number;
   max: number | null;
@@ -105,15 +109,15 @@ export const TRAMOS_ES: TramoES[] = [
     label: "menos de 1.000 habitantes",
     nota: "En estos municipios el alcalde NO puede tener dedicación exclusiva: como mucho parcial, o solo asistencias por sesión.",
   },
-  { min: 1000, max: 5000, tope: 46464.02, label: "de 1.000 a 5.000 habitantes" },
-  { min: 5001, max: 10000, tope: 52272.61, label: "de 5.001 a 10.000 habitantes" },
-  { min: 10001, max: 20000, tope: 58080.05, label: "de 10.001 a 20.000 habitantes" },
-  { min: 20001, max: 50000, tope: 63888.61, label: "de 20.001 a 50.000 habitantes" },
-  { min: 50001, max: 75000, tope: 75504.62, label: "de 50.001 a 75.000 habitantes" },
-  { min: 75001, max: 150000, tope: 87120.59, label: "de 75.001 a 150.000 habitantes" },
-  { min: 150001, max: 300000, tope: 92928.03, label: "de 150.001 a 300.000 habitantes" },
-  { min: 300001, max: 500000, tope: 104544.03, label: "de 300.001 a 500.000 habitantes" },
-  { min: 500001, max: null, tope: 116160.05, label: "más de 500.000 habitantes" },
+  { min: 1000, max: 5000, tope: 52283.35, label: "de 1.000 a 5.000 habitantes" },
+  { min: 5001, max: 10000, tope: 58819.41, label: "de 5.001 a 10.000 habitantes" },
+  { min: 10001, max: 20000, tope: 65354.21, label: "de 10.001 a 20.000 habitantes" },
+  { min: 20001, max: 50000, tope: 71890.25, label: "de 20.001 a 50.000 habitantes" },
+  { min: 50001, max: 75000, tope: 84961.08, label: "de 50.001 a 75.000 habitantes" },
+  { min: 75001, max: 150000, tope: 98031.89, label: "de 75.001 a 150.000 habitantes" },
+  { min: 150001, max: 300000, tope: 104566.67, label: "de 150.001 a 300.000 habitantes" },
+  { min: 300001, max: 500000, tope: 117637.51, label: "de 300.001 a 500.000 habitantes" },
+  { min: 500001, max: null, tope: 130708.35, label: "más de 500.000 habitantes" },
 ];
 
 export function tramoPorHabitantes(hab: number): TramoES {
@@ -135,7 +139,9 @@ export const FONTE_IRPEF = {
   name: "Agenzia delle Entrate · aliquote e calcolo dell'IRPEF",
   url: "https://www.agenziaentrate.gov.it/portale/imposta-sul-reddito-delle-persone-fisiche-irpef-/aliquote-e-calcolo-dell-irpef",
 };
+// Nel País Vasco i tetti li fissano gli órganos forales, non lo Stato (Ley 2/2016, art. 31.5).
+export const FUENTE_EUSKADI = { name: "BOE · Ley 2/2016 de Instituciones Locales de Euskadi, art. 31.5", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2016-4171" };
 export const FUENTE_ES = {
-  name: "Ley 31/2022, de Presupuestos Generales del Estado para 2023 (art. 18)",
-  url: "https://www.boe.es/buscar/act.php?id=BOE-A-2022-22128",
+  name: "Ministerio de Hacienda · Cuantías retributivas 2027 (Real Decreto-ley 37/2026)",
+  url: "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%c3%91O%202027/Cuant%c3%adas%20retributivas%202027.pdf",
 };

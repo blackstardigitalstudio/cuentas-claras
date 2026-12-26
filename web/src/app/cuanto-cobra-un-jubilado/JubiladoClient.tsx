@@ -230,8 +230,8 @@ function Inner({ faq, risposta }: { faq: Faq[]; risposta: string }) {
       <section className="mt-10 glass p-5 border border-violet-400/25">
         <h2 className="text-lg font-semibold mb-2">📅 {t("¿Y en 2027?", "E nel 2027?")}</h2>
         <p className="text-sm text-muted">{t(
-          `En España las pensiones contributivas suben un ${pct(ES_GEN)}% el 1 de enero de 2027: lo aprobó el Consejo de Ministros el 15/12/2026, dato Seguridad Social, y falta que salga en el BOE. En Italia suben un ${pct(IT_PEREQ)}% provisional (decreto en la Gazzetta Ufficiale del 24/11/2026); las cifras del mínimo llegan con la circular del INPS.`,
-          `In Italia le pensioni salgono del ${pct(IT_PEREQ)}% provvisorio dal 1° gennaio 2027 (decreto in Gazzetta Ufficiale del 24/11/2026). Minimo e assegno sociale 2027 arrivano con la circolare INPS. In Spagna salgono del ${pct(ES_GEN)}%: l'ha approvato il Consiglio dei ministri il 15/12/2026, dato Seguridad Social, e manca la pubblicazione sul BOE.`,
+          `En España las pensiones contributivas suben un ${pct(ES_GEN)}% el 1 de enero de 2027: está en el BOE del 16/12/2026 y el Congreso lo convalidó el 22/12/2026. En Italia suben un ${pct(IT_PEREQ)}% provisional (decreto en la Gazzetta Ufficiale del 24/11/2026); las cifras del mínimo llegan con la circular del INPS.`,
+          `In Italia le pensioni salgono del ${pct(IT_PEREQ)}% provvisorio dal 1° gennaio 2027 (decreto in Gazzetta Ufficiale del 24/11/2026). Minimo e assegno sociale 2027 arrivano con la circolare INPS. In Spagna salgono del ${pct(ES_GEN)}%: il decreto è nel BOE del 16/12/2026 e il Congreso l'ha confermato il 22/12/2026.`,
         )}</p>
         <div className="mt-3 flex flex-wrap gap-3">
           <Link href={it ? "/aumento-pensioni-2027/" : "/subida-pensiones-2027/"} className="px-5 py-2.5 rounded-full font-medium text-[#05070f] bg-gradient-to-r from-cyan to-violet hover:brightness-110 transition inline-block">

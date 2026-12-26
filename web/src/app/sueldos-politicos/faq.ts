@@ -2,7 +2,7 @@ import ranks from "@/data/rankings-es.json";
 import { BASE_IT, FASCE_IT, lordoMensileIT, nEu } from "@/data/fasce-sindaci";
 // Una sola fuente de verdad: las cifras vienen de las páginas dedicadas.
 import { ASIG as SEN_ASIG, PAGAS as SEN_PAGAS } from "../cuanto-cobra-un-senador/dati";
-import { DIP_ASIG, IT_LORDO, IT_DIARIA } from "../cuanto-gana-un-diputado/dati";
+import { DIP_ASIG, IT_LORDO, IT_DIARIA, CARGOS_CONGRESO } from "../cuanto-gana-un-diputado/dati";
 import { PRES_2025, VICE_2025, MIN_2025, PRES_MES, MIN_MES } from "../cuanto-cobra-un-ministro/dati";
 
 // Una sola fuente para las FAQ de /sueldos-politicos/ y /stipendi-politici/:
@@ -43,6 +43,11 @@ export const POL_ES_MES: Cargo[] = [
   { es: "Diputado/a", it: "Deputato", amount: DIP_ASIG, href: { es: "/cuanto-gana-un-diputado/", it: "/quanto-guadagna-un-deputato/" } },
 ];
 
+// Cargos del Congreso (Mesa y portavoces): base + complementos, € brutos al mes (1/12/2026). «cuanto cobra el
+// presidente del congreso»: ~210 impresiones al mes en esta página, 0 clics y ninguna respuesta.
+export const POL_ES_MESA: Cargo[] = CARGOS_CONGRESO.map((c) => ({ es: c.es, it: c.it, amount: c.total }));
+const [presC, viceC] = CARGOS_CONGRESO;
+
 const madrid = ranks.topSalaries[0];
 const sindacoMin = lordoMensileIT(FASCE_IT[0]);
 
@@ -72,6 +77,10 @@ export const FAQ_ES: Faq[] = [
   {
     q: "¿Quién cobra más: diputado, senador o ministro?",
     a: `El ministro: ${ec(MIN_MES)} brutos al mes (2025, en 12 pagas). Un senador tiene ${ec(SEN_ASIG)} al mes de base, en ${SEN_PAGAS} pagas, y un diputado ${ec(DIP_ASIG)} al mes de base (Senado y Congreso, 2026). A los dos parlamentarios se suma una indemnización para gastos que no paga IRPF. El detalle está en la página de cada cargo.`,
+  },
+  {
+    q: "¿Cuánto cobra el presidente del Congreso de los Diputados?",
+    a: `${ec(presC.total)} brutos al mes. Son los ${ec(DIP_ASIG)} de base de cualquier diputado más ${ec(presC.comp)} de complementos por el cargo. Un vicepresidente del Congreso llega a ${ec(viceC.total)}. Esa suma paga IRPF. Aparte, como cualquier diputado, recibe la indemnización para gastos, que no lo paga. La suma es nuestra, con las cifras del Congreso (1/12/2026).`,
   },
   {
     q: "¿Cuánto gana un diputado en Italia?",

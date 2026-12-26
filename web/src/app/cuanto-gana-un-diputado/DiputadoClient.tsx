@@ -8,7 +8,7 @@ import SimpleExplainer from "@/components/SimpleExplainer";
 import ShareBar from "@/components/ShareBar";
 import {
   FUENTES, FAQ_ES, FAQ_IT, RISPOSTA_ES, RISPOSTA_IT,
-  DIP_ASIG, DIP_IND_FUERA, DIP_IND_MADRID, DIP_TOT_FUERA, DIP_TOT_MADRID, CESE_MAX, CESE_MAX_MESI, SEN_ASIG, SEN_DIFF,
+  CARGOS_CONGRESO, COMISION_MIN, COMISION_MAX, DIP_ASIG, DIP_IND_FUERA, DIP_IND_MADRID, DIP_TOT_FUERA, DIP_TOT_MADRID, CESE_MAX, CESE_MAX_MESI, SEN_ASIG, SEN_DIFF,
   IT_LORDO, IT_LORDO_ANNO, IT_SENZA_TAGLI, IT_NETTO, IT_NETTO_ADD, IT_RIT_FINE_MANDATO, IT_RIT_SANITA, IT_RIT_PENSIONE, IT_PENSIONE_PCT,
   IT_LORDO_ALTRO_LAVORO, IT_NETTO_ALTRO_LAVORO, IT_DIARIA, IT_DIARIA_ANNO, IT_DIARIA_ASSENZA, IT_DIARIA_COMMISSIONI,
   IT_RIMBORSO, IT_RIMBORSO_ANNO, IT_TRASPORTI, IT_TELEFONO, IT_TELEFONO_PRIMA, IT_FINE_MANDATO_ANNO, IT_FINE_MANDATO_5, IT_COLLAB,
@@ -102,6 +102,23 @@ function Inner() {
           ` Un senatore spagnolo prende di base ${eur(SEN_ASIG)}, ${eur(SEN_DIFF)} in più (`,
         )}<Fonte f={FUENTES.senado} label={t("Senado, 15/09/2026", "Senado, 15/09/2026")} />).
       </p>
+      <h3 className="text-base font-semibold mt-6 mb-1">{t("¿Y si tiene un cargo? Los extras", "E chi ha una carica? Gli extra")}</h3>
+      <p className="text-xs text-cyan/70 mb-3">{t(
+        "Brutos al mes, base incluida. Pagan IRPF. La suma es nuestra, con las cifras del Congreso.",
+        "Lordi al mese, base compresa. Sono tassati. La somma è nostra, con le cifre del Congreso.",
+      )}</p>
+      <ul className="glass p-4 space-y-1.5 text-sm">
+        {CARGOS_CONGRESO.map((c) => (
+          <li key={c.es} className="flex justify-between gap-3">
+            <span className="text-muted">{it ? c.it : c.es}</span>
+            <span className="font-medium tabular whitespace-nowrap">{eur(c.total)}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="text-xs text-muted mt-2">{t(
+        `Los cargos de comisión también tienen un extra: de ${eur(COMISION_MIN)} a ${eur(COMISION_MAX)} al mes, según el cargo.`,
+        `Anche chi ha un incarico in commissione prende un extra: da ${eur(COMISION_MIN)} a ${eur(COMISION_MAX)} al mese, secondo l'incarico.`,
+      )}</p>
     </section>
   );
 
@@ -222,7 +239,7 @@ function Inner() {
           <div className="text-sm text-muted space-y-2">
             <p><span className="font-semibold text-fg">Indemnización por cese.</span> Una mensualidad de la base ({eur(DIP_ASIG)}) por cada año de mandato, o fracción de más de seis meses. Como mucho {CESE_MAX_MESI}: {eur(CESE_MAX)} (cálculo nuestro).</p>
             <p>El truco: solo la cobra quien no tiene ningún otro ingreso, público o privado. Un sueldo, una pensión o una dieta la hacen incompatible.</p>
-            <p><span className="font-semibold text-fg">El pago tras la disolución.</span> Las Cortes se disolvieron el 6 de octubre de 2026, hubo elecciones el 29 de noviembre y las nuevas Cámaras se constituyen el 23 de diciembre. Para el hueco, la Mesa de la Diputación Permanente aprobó el 13 de octubre un pago único: todo lo que habrían cobrado desde el día después del decreto de disolución hasta la víspera de las elecciones. Paga IRPF entero y es incompatible con cualquier otro ingreso, público o privado, y con una pensión.</p>
+            <p><span className="font-semibold text-fg">El pago tras la disolución.</span> Las Cortes se disolvieron el 6 de octubre de 2026, hubo elecciones el 29 de noviembre y las nuevas Cámaras se constituyeron el 23 de diciembre. Para el hueco, la Mesa de la Diputación Permanente aprobó el 13 de octubre un pago único: todo lo que habrían cobrado desde el día después del decreto de disolución hasta la víspera de las elecciones. Paga IRPF entero y es incompatible con cualquier otro ingreso, público o privado, y con una pensión.</p>
             <p className="text-xs">Fuentes: <Fonte f={FUENTES.congresoCese} label="Congreso, Reglamento de pensiones parlamentarias (art. 12)" />, <Fonte f={FUENTES.congreso} label="Congreso, régimen económico y ayudas" />, <Fonte f={FUENTES.boeDisolucion} label="BOE, real decreto de disolución" />.</p>
           </div>
         )}

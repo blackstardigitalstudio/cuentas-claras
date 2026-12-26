@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ChampionsClient from "../champions-league/ChampionsClient";
+import { FAQ_IT } from "../champions-league/faq";
 import { articleLd, FONTI } from "@/lib/jsonld";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com";
@@ -8,11 +9,11 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com"
 export const metadata: Metadata = {
   title: "Champions: 18,62 mln € solo per partecipare, e vincendo?",
   description:
-    "Quanto si guadagna in Champions League 2025/26? Un club prende 18,62 milioni di euro solo per partecipare, 2,1 milioni per ogni vittoria e fino a 25 milioni giocando e vincendo la finale. Montepremi totale: 2.467 milioni. Cifre ufficiali UEFA.",
+    "Quanto si guadagna in Champions League 2026/27? Un club prende 18,62 milioni di euro solo per partecipare, 2,1 milioni per ogni vittoria e fino a 25 milioni giocando e vincendo la finale. Montepremi totale: 2.467 milioni. Cifre ufficiali UEFA.",
   keywords: [
     "montepremi Champions League",
     "quanto guadagna chi vince la Champions",
-    "premi Champions League 2025/26",
+    "premi Champions League 2026/27",
     "quanto si guadagna in Champions",
     "premi UEFA Champions League",
     "montepremi Champions per partecipare",
@@ -29,18 +30,14 @@ export const metadata: Metadata = {
     url: `${SITE}/premi-champions-league/`,
     type: "article",
     locale: "it_IT",
-    images: [{ url: "/og-futbol.png", width: 1200, height: 630, alt: "Montepremi Champions League 2025/26" }],
+    images: [{ url: "/og-futbol.png", width: 1200, height: 630, alt: "Montepremi Champions League 2026/27" }],
   },
   twitter: { card: "summary_large_image", title: "Champions: 18,62 mln € solo per partecipare", description: "Il montepremi della Champions League, con cifre ufficiali UEFA.", images: ["/og-futbol.png"] },
 };
 
 const faqLd = {
   "@context": "https://schema.org", "@type": "FAQPage",
-  mainEntity: [
-    { q: "Quanto guadagna chi vince la Champions League?", a: "Solo per la finale, 25 milioni di euro (18,5 per giocarla più 6,5 per vincerla). Sommando la partecipazione, le vittorie e tutti i turni precedenti, un club vincitore può superare i 100 milioni di euro. Cifre ufficiali UEFA." },
-    { q: "Quanto si prende solo per giocare la Champions?", a: "18,62 milioni di euro per club (36 club nella fase campionato), più 2,1 milioni per ogni vittoria e 700.000 € per ogni pareggio." },
-    { q: "Quanto distribuisce la UEFA in totale?", a: "2.467 milioni di euro solo per la Champions League, su un totale di 3.317 milioni tra tutte le competizioni europee." },
-  ].map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  mainEntity: FAQ_IT.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 };
 const breadcrumbLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Cuentas Claras", item: `${SITE}/` }, { "@type": "ListItem", position: 2, name: "Calcio", item: `${SITE}/calcio/` }, { "@type": "ListItem", position: 3, name: "Premi Champions League", item: `${SITE}/premi-champions-league/` }] };
 
@@ -50,7 +47,7 @@ const artLd = articleLd({
   headline: (metadata.title as string) || "Premi della UEFA Champions League",
   lang: "it",
   url: `https://www.cuentas-clara.com/premi-champions-league/`,
-  source: FONTI.uefa,
+  source: FONTI.uefaCircular2627,
   about: "Premi della UEFA Champions League",
 });
 

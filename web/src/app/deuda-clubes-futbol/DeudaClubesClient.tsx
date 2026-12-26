@@ -5,9 +5,10 @@ import { LocaleProvider, useLocale } from "@/i18n/LocaleProvider";
 import SiteNav from "@/components/SiteNav";
 import SimpleExplainer from "@/components/SimpleExplainer";
 import ShareBar from "@/components/ShareBar";
+import { buildFaqs } from "./faq";
 import ShareFact from "@/components/ShareFact";
-import { CLUB_DEBT } from "@/data/futbol";
-import { formatEuro } from "@/lib/format";
+import { CLUB_DEBT, srcName } from "@/data/futbol";
+import { formatEuro, formatCompact } from "@/lib/format";
 
 // Ordine: prima chi deve di piu'. Il Napoli sta in fondo perche' non ha debito
 // ma cassa: e' l'eccezione e va spiegata, non nascosta.
@@ -54,16 +55,16 @@ function Inner() {
           </p>
           <p className="text-sm text-muted mt-2">
             {t(
-              "Sí, has leído bien: 12 millones, no 1.200. Pero ojo — no son la misma medida, y ahí está el truco. Te lo explicamos abajo.",
-              "Sì, hai letto bene: 12 milioni, non 1.200. Ma attenzione — non sono la stessa misura, ed è lì che sta il trucco. Te lo spieghiamo sotto.",
+              `Ojo: los ${formatCompact(RM.amount)} del Madrid no cuentan el estadio. Por el Bernabéu le quedan por pagar ${formatEuro(RM.aparte!.amount)}, y el club lo apunta aparte. Tampoco es la misma medida que la del Barça. Te lo explicamos abajo.`,
+              `Attenzione: i ${formatCompact(RM.amount, "it")} del Madrid non contano lo stadio. Per il Bernabéu restano da pagare ${formatEuro(RM.aparte!.amount)}, e il club li scrive a parte. E non è nemmeno la stessa misura del Barça. Te lo spieghiamo sotto.`,
             )}
           </p>
           <ShareFact
             className="mt-3"
             lang={it ? "it" : "es"}
             text={t(
-              `⚽ ¿Cuánta deuda tiene el Real Madrid? ${formatEuro(RM.amount)} de deuda NETA a ${RM.year}. No son miles de millones: son 12 millones. Cifra de su propio Informe Económico. 👀`,
-              `⚽ Quanti debiti ha il Real Madrid? ${formatEuro(RM.amount)} di debito NETTO al ${RM.year}. Non miliardi: dodici milioni. Cifra dal loro stesso bilancio. 👀`,
+              `⚽ ¿Cuánta deuda tiene el Real Madrid? ${formatEuro(RM.amount)} de deuda NETA a ${RM.year}. Y aparte, ${formatEuro(RM.aparte!.amount)} del préstamo del estadio. Cifras del propio club. 👀`,
+              `⚽ Quanti debiti ha il Real Madrid? ${formatEuro(RM.amount)} di debito NETTO al ${RM.year}. E a parte, ${formatEuro(RM.aparte!.amount)} del prestito dello stadio. Cifre del club stesso. 👀`,
             )}
           />
         </div>
@@ -94,8 +95,8 @@ function Inner() {
           </p>
           <p>
             {t(
-              "Por eso comparar los 12 millones del Madrid con los 1.451 del Barça no es justo: son dos medidas distintas. En la tabla te decimos cuál es cuál, club por club.",
-              "Per questo confrontare i 12 milioni del Madrid con i 1.451 del Barça non è corretto: sono due misure diverse. Nella tabella ti diciamo qual è quale, club per club.",
+              "Por eso comparar los 9 millones del Madrid con los 1.451 del Barça no es justo: son dos medidas distintas, y la del Madrid deja fuera el estadio. En la tabla te decimos cuál es cuál, club por club.",
+              "Per questo confrontare i 9 milioni del Madrid con i 1.451 del Barça non è corretto: sono due misure diverse, e quella del Madrid lascia fuori lo stadio. Nella tabella ti diciamo qual è quale, club per club.",
             )}
           </p>
         </SimpleExplainer>
@@ -129,8 +130,9 @@ function Inner() {
                 <span className="mt-1.5 block h-1.5 rounded-full bg-white/5 overflow-hidden">
                   <span className="block h-full rounded-full" style={{ width: `${Math.max(3, (c.amount / max) * 100)}%`, background: col }} />
                 </span>
+                {c.aparte && <p className="text-xs text-amber-300 mt-1.5">{it ? c.aparte.it : c.aparte.es}: {formatEuro(c.aparte.amount)}</p>}
                 <p className="text-[10px] text-muted mt-1.5">
-                  <a href={c.source.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">{c.source.name}</a>
+                  <a href={c.source.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">{srcName(c.source, it)}</a>
                 </p>
               </li>
             );
@@ -151,30 +153,15 @@ function Inner() {
         className="mt-8"
         lang={it ? "it" : "es"}
         text={t(
-          "⚽ ¿Cuánta deuda tiene tu club de verdad? El Real Madrid 12 mln € netos, el Barça 1.451 mln brutos, el Nápoles ni debe: tiene caja. Cifras de las cuentas oficiales. 👀",
-          "⚽ Quanti debiti ha davvero il tuo club? Il Real Madrid 12 mln € netti, il Barça 1.451 mln lordi, il Napoli non deve niente: ha cassa. Cifre dai bilanci ufficiali. 👀",
+          "⚽ ¿Cuánta deuda tiene tu club de verdad? El Real Madrid 9 mln € netos (sin los 1.108 del estadio), el Barça 1.451 mln brutos, el Nápoles ni debe: tiene caja. Cifras de las cuentas oficiales. 👀",
+          "⚽ Quanti debiti ha davvero il tuo club? Il Real Madrid 9 mln € netti (senza i 1.108 dello stadio), il Barça 1.451 mln lordi, il Napoli non deve niente: ha cassa. Cifre dai bilanci ufficiali. 👀",
         )}
       />
 
       <section className="mt-10">
         <h2 className="text-lg font-semibold mb-3">{t("Preguntas frecuentes", "Domande frequenti")}</h2>
         <div className="space-y-2.5">
-          {(it
-            ? [
-                { q: "Quanti debiti ha il Real Madrid?", a: `${formatEuro(RM.amount)} di debito finanziario netto al ${RM.year}, secondo il bilancio pubblicato dal club stesso. Non sono miliardi: il Madrid ha molta liquidità, che si sottrae dal debito lordo.` },
-                { q: "Quanti debiti ha il Barcellona?", a: `${formatEuro(BARSA.amount)} di debito lordo (${BARSA.year}), dalle sue cuentas anuales. È una misura diversa da quella del Madrid: il lordo non toglie i soldi in cassa.` },
-                { q: "Qual è la differenza fra debito lordo e debito netto?", a: "Il lordo è tutto quello che il club deve. Il netto è quello che deve meno i soldi che ha in banca. Un club può avere un lordo enorme e un netto piccolo, se ha molta liquidità: per questo confrontare due club usando misure diverse non ha senso." },
-                { q: "Quale club di Serie A ha più debiti?", a: `Tra quelli che pubblicano il dato, la Juventus con ${formatEuro(302800000)} di indebitamento finanziario netto (2024/25), davanti a Inter (${formatEuro(248400000)}) e Roma (${formatEuro(153400000)}).` },
-                { q: "C'è un club senza debiti?", a: `Il Napoli: non ha debito netto ma una posizione finanziaria netta positiva di ${formatEuro(137000000)}. In pratica ha più soldi in cassa di quanti ne debba.` },
-              ]
-            : [
-                { q: "¿Cuánta deuda tiene el Real Madrid?", a: `${formatEuro(RM.amount)} de deuda financiera neta a ${RM.year}, según el informe económico publicado por el propio club. No son miles de millones: el Madrid tiene mucha caja, y esa caja se resta de la deuda bruta.` },
-                { q: "¿Cuánta deuda tiene el Barça?", a: `${formatEuro(BARSA.amount)} de deuda bruta (${BARSA.year}), según sus cuentas anuales. Es una medida distinta a la del Madrid: la bruta no descuenta el dinero en caja.` },
-                { q: "¿Qué diferencia hay entre deuda bruta y deuda neta?", a: "La bruta es todo lo que el club debe. La neta es lo que debe menos el dinero que tiene en el banco. Un club puede tener una bruta enorme y una neta pequeña si tiene mucha caja: por eso comparar dos clubes con medidas distintas no dice nada." },
-                { q: "¿Qué club italiano debe más?", a: `De los que publican el dato, la Juventus con ${formatEuro(302800000)} de deuda financiera neta (2024/25), por delante del Inter (${formatEuro(248400000)}) y la Roma (${formatEuro(153400000)}).` },
-                { q: "¿Hay algún club sin deuda?", a: `El Nápoles: no tiene deuda neta sino una posición financiera neta positiva de ${formatEuro(137000000)}. Es decir, tiene más dinero en caja del que debe.` },
-              ]
-          ).map((f, i) => (
+          {buildFaqs(it).map((f, i) => (
             <details key={i} className="glass p-4" {...(i === 0 ? { open: true } : {})}>
               <summary className="font-medium cursor-pointer marker:text-cyan">{f.q}</summary>
               <p className="text-sm text-muted mt-2">{f.a}</p>

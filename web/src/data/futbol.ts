@@ -64,11 +64,17 @@ export const CLUB_REVENUE: { club: string; country: "es" | "it"; amount: number 
 // kind: "bruta" (deuda financiera bruta) | "neta" (deuda financiera neta) | "caja" (posición neta positiva)
 export const CLUB_DEBT: {
   club: string; country: "es" | "it"; amount: number; kind: "bruta" | "neta" | "caja"; year: string; source: Src;
+  // Lo que la cifra NO cuenta (sin) y la deuda que el club publica aparte.
+  sin?: { es: string; it: string }; aparte?: { amount: number; es: string; it: string };
 }[] = [
   { club: "FC Barcelona", country: "es", amount: 1451000000, kind: "bruta", year: "2024/25",
     source: { name: "FC Barcelona · Cuentas anuales (deuda financiera bruta)", name_it: "FC Barcelona · Bilancio annuale (debito finanziario lordo)", url: "https://www.fcbarcelona.com/es/club/transparencia/informacion-legal-institucional-y-economica" } },
-  { club: "Real Madrid", country: "es", amount: 12000000, kind: "neta", year: "2024/25",
-    source: { name: "Real Madrid · Informe Económico (deuda neta)", name_it: "Real Madrid · Relazione economica (debito netto)", url: "https://www.realmadrid.com/es-ES/el-club/transparencia/cuentas-anuales" } },
+  { club: "Real Madrid", country: "es", amount: 9000000, kind: "neta", year: "2025/26",
+    // Cuentas 2025/26 (28/07/2026), leídas el 26/12/2026. El club excluye el estadio de la deuda
+    // neta: el préstamo del Bernabéu (1.108 M€ pendientes a 30/06/2026) se enseña SIEMPRE al lado.
+    sin: { es: "sin contar el estadio", it: "senza contare lo stadio" },
+    aparte: { amount: 1108000000, es: "Préstamo del estadio, aparte", it: "Prestito dello stadio, a parte" },
+    source: { name: "Real Madrid · Evolución económica 2025/26 (deuda neta y préstamo del estadio)", name_it: "Real Madrid · Conti 2025/26 (debito netto e prestito dello stadio)", url: "https://static.realmadrid.com/StaticFiles/RealMadrid/img/pdf/anexo-evolucion_economica.pdf" } },
   { club: "Juventus", country: "it", amount: 302800000, kind: "neta", year: "2024/25",
     source: { name: "Juventus · Bilancio 2024/25 (indebitamento finanziario netto)", url: "https://www.juventus.com/it/club/investor-relations" } },
   { club: "Inter", country: "it", amount: 248400000, kind: "neta", year: "2024/25",
@@ -128,7 +134,7 @@ export function futbolSlug(club: string): string {
 }
 
 // --- Dataset unificato dei club (per i confronti "X vs Y") ---
-export type ClubMetrics = { name: string; slug: string; league: "laliga" | "seriea"; limite?: number; revenue?: number; wageBill?: number; net?: number; debt?: { amount: number; kind: string; year: string; source: Src } };
+export type ClubMetrics = { name: string; slug: string; league: "laliga" | "seriea"; limite?: number; revenue?: number; wageBill?: number; net?: number; debt?: { amount: number; kind: string; year: string; source: Src; sin?: { es: string; it: string }; aparte?: { amount: number; es: string; it: string } } };
 
 export const CLUBS: Record<string, ClubMetrics> = (() => {
   const m: Record<string, ClubMetrics> = {};
@@ -139,7 +145,7 @@ export const CLUBS: Record<string, ClubMetrics> = (() => {
   for (const c of LALIGA_LCPD) get(c.club, "laliga").limite = c.amount;
   for (const c of CLUB_REVENUE) get(c.club, c.country === "es" ? "laliga" : "seriea").revenue = c.amount;
   for (const c of SERIE_A) { const x = get(c.club, "seriea"); x.revenue = c.revenue; x.wageBill = c.wageBill; x.net = c.net; }
-  for (const c of CLUB_DEBT) { const x = get(c.club, c.country === "es" ? "laliga" : "seriea"); x.debt = { amount: c.amount, kind: c.kind, year: c.year, source: c.source }; }
+  for (const c of CLUB_DEBT) { const x = get(c.club, c.country === "es" ? "laliga" : "seriea"); x.debt = { amount: c.amount, kind: c.kind, year: c.year, source: c.source, sin: c.sin, aparte: c.aparte }; }
   return m;
 })();
 

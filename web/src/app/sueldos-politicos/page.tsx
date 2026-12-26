@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import PoliticosClient from "./PoliticosClient";
 import { articleLd, FONTI } from "@/lib/jsonld";
-import { FAQ_ES, RISPOSTA_ES, POL_ES, POL_ES_MES, faqLd } from "./faq";
+import { FAQ_ES, RISPOSTA_ES, POL_ES, POL_ES_MESA, POL_ES_MES, faqLd } from "./faq";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com";
 
@@ -52,7 +52,7 @@ export default function PoliticosPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(artLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
-      <PoliticosClient faq={FAQ_ES} risposta={RISPOSTA_ES} polEs={POL_ES} polEsMes={POL_ES_MES} />
+      <PoliticosClient faq={FAQ_ES} risposta={RISPOSTA_ES} polEs={POL_ES} polEsMes={POL_ES_MES} polEsMesa={POL_ES_MESA} />
     </>
   );
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import PensioniClient from "../subida-pensiones-2027/PensioniClient";
-import { TITLE_IT, DESC_IT, KEYWORDS_IT, FAQ_IT, RISPOSTA_IT, FUENTES, PUBBLICATA, faqLd } from "../subida-pensiones-2027/dati";
+import { TITLE_IT, DESC_IT, KEYWORDS_IT, FAQ_IT, RISPOSTA_IT, FUENTES, PUBBLICATA, RIVISTA, faqLd } from "../subida-pensiones-2027/dati";
 import { articleLd } from "@/lib/jsonld";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com";
@@ -40,16 +40,16 @@ const breadcrumbLd = {
     { "@type": "ListItem", position: 3, name: "Aumento pensioni 2027", item: PAGE_URL },
   ],
 };
-// dateModified = oggi: la pagina IT contiene anche i dati spagnoli del 15/12/2026.
+// Rivista il 26/12/2026: comunicato INPS dell'11/11 e dati spagnoli del BOE.
 const artLd = articleLd({
   headline: TITLE_IT,
   lang: "it",
   url: PAGE_URL,
   description: DESC_IT,
-  source: [FUENTES.gu, FUENTES.inps2026, FUENTES.camera, FUENTES.ssAprobada],
+  source: [FUENTES.gu, FUENTES.inpsCedolino, FUENTES.inpsGennaio, FUENTES.inps2026, FUENTES.camera, FUENTES.boe, FUENTES.boeConv],
   about: "Rivalutazione delle pensioni nel 2027",
   datePublished: PUBBLICATA,
-  dateModified: PUBBLICATA,
+  dateModified: RIVISTA,
 });
 
 export default function AumentoPensioni2027Page() {

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import PensioniClient from "./PensioniClient";
-import { TITLE_ES, DESC_ES, KEYWORDS_ES, FAQ_ES, RISPOSTA_ES, FUENTES, DATA_ES, PUBBLICATA, faqLd } from "./dati";
+import { TITLE_ES, DESC_ES, KEYWORDS_ES, FAQ_ES, RISPOSTA_ES, FUENTES, PUBBLICATA, RIVISTA, faqLd } from "./dati";
 import { articleLd } from "@/lib/jsonld";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com";
@@ -9,7 +9,7 @@ const PAGE_URL = `${SITE}/subida-pensiones-2027/`;
 // Versión ESPAÑOLA. Búsquedas reales (autocompletar de Google, 15/12/2026):
 // «subida pensiones 2027 tabla», «subida pensiones mínimas 2027», «pensión mínima 2027».
 // Cifras en ./dati.ts, leídas en la Seguridad Social y el Consejo de Ministros del 15/12/2026.
-// Cuando salga el Real Decreto-ley en el BOE: rellenar viudedad, no contributiva e IMV.
+// 26/12/2026: importes del BOE (Real Decreto-ley 46/2026) ya puestos.
 export const metadata: Metadata = {
   title: TITLE_ES,
   description: DESC_ES,
@@ -43,10 +43,10 @@ const artLd = articleLd({
   lang: "es",
   url: PAGE_URL,
   description: DESC_ES,
-  source: [FUENTES.ssAprobada, FUENTES.moncloa, FUENTES.ss27nov, FUENTES.ine, FUENTES.ley21, FUENTES.gu],
+  source: [FUENTES.boe, FUENTES.boeConv, FUENTES.ssAprobada, FUENTES.moncloa, FUENTES.ss27nov, FUENTES.ine, FUENTES.ley21, FUENTES.gu],
   about: "Revalorización de las pensiones en 2027",
   datePublished: PUBBLICATA,
-  dateModified: DATA_ES,
+  dateModified: RIVISTA,
 });
 
 export default function SubidaPensiones2027Page() {

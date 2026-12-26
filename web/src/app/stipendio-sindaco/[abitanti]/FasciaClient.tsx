@@ -62,6 +62,12 @@ export default function FasciaClient(p: Props) {
               text={`🏛️ Il sindaco di un comune con ${ab} abitanti prende ${eur(p.lordoMese)} lordi al mese (${eur(p.lordoAnno)} l'anno). È il ${p.pct}% del trattamento di un Presidente di Regione. 👀`}
             />
           </div>
+          {/* Google mostra questa pagina anche a chi cerca solo «quanto guadagna un sindaco»
+              (181 impr/mese sulla fascia 15.000): la strada per la tabella intera sta subito qui. */}
+          <Link href="/stipendi-sindaci/" className="glass mt-3 px-4 py-3 min-h-[44px] flex items-center text-sm font-medium hover:border-cyan transition">
+            Il tuo comune è più grande o più piccolo? Quanto guadagna un sindaco, fascia per fascia
+            <span className="ml-auto pl-3 text-cyan">→</span>
+          </Link>
         </header>
 
         {/* Sopra i 50.000 abitanti la sola fascia demografica non basta: se il

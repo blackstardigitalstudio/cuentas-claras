@@ -28,7 +28,7 @@
 // 2027: qui solo la percentuale già ufficiale (ES_GEN, IT_PEREQ, importate da
 // ../subida-pensiones-2027/dati: Consejo de Ministros 15/12/2026 e Gazzetta Ufficiale n. 274
 // del 24/11/2026). Importi minimi e assegno sociale 2027 stanno su /subida-pensiones-2027/ e
-// /aumento-pensioni-2027/ (il BOE spagnolo e la circolare INPS 2027 non sono ancora usciti).
+// /aumento-pensioni-2027/ (BOE del 16/12/2026; la circolare INPS 2027 al 26/12/2026 non è uscita).
 
 import type { Fonte } from "@/lib/jsonld";
 import { ES_GEN, IT_PEREQ } from "../subida-pensiones-2027/dati";
@@ -205,7 +205,7 @@ export const FAQ_ES: Faq[] = [
   },
   {
     q: "¿Cuánto subirán las pensiones en 2027?",
-    a: `Un ${numEs(ES_GEN, 1)}% desde el 1 de enero de 2027: lo aprobó el Consejo de Ministros el 15/12/2026, dato Seguridad Social. Falta que salga en el BOE. Las mínimas suben más: lo tienes en nuestra página sobre la subida de las pensiones de 2027.`,
+    a: `Un ${numEs(ES_GEN, 1)}% desde el 1 de enero de 2027: está en el BOE del 16/12/2026 (Real Decreto-ley 46/2026) y el Congreso lo convalidó el 22/12/2026. Las mínimas suben más: lo tienes en nuestra página sobre la subida de las pensiones de 2027.`,
   },
 ];
 

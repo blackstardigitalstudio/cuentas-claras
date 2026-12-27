@@ -250,7 +250,7 @@ function Inner({ aggiornato }: { aggiornato?: ReactNode }) {
           <ul className="space-y-2">
             {[
               { v: MINISTERO_IT.ordinario2026, k: "Bilancio ordinario del Ministero", s: "i soldi che la legge di bilancio 2026 dà alla Difesa" },
-              { v: MINISTERO_IT.integrato2026, k: "Bilancio integrato", s: "in più, i soldi per la Difesa che stanno in altri ministeri: armamenti, missioni all'estero, PNRR" },
+              { v: MINISTERO_IT.integrato2026, k: "Bilancio integrato", s: "i soldi di sopra più quelli per la Difesa che stanno in altri ministeri: armamenti, missioni all'estero, PNRR" },
               { v: IT_TOT, k: "Conto della NATO (stima)", s: "stessa regola per tutti i Paesi, pensioni dei militari comprese" },
             ].map((r) => (
               <li key={r.k} className="glass flex items-center justify-between gap-3 p-4">

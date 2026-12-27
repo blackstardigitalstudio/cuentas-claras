@@ -134,7 +134,7 @@ export default function ConsiglierePage() {
             </div>
 
             <p className="text-sm text-muted mt-3">
-              Roma fa eccezione: lì non c&apos;è il gettone, ma una cifra al mese di {eur2(ROMA.pieno)}.
+              Roma fa eccezione: lì non c&apos;è il gettone, ma una cifra al mese: quella piena è di {eur2(ROMA.pieno)}.
             </p>
             <p className="text-sm text-muted mt-2">
               Il massimo lo calcoliamo noi. La legge dice che in un mese un consigliere non può superare un quarto di quello che

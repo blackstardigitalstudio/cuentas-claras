@@ -116,7 +116,7 @@ export const STIPENDI_IT = [
   { grado: "Sergente", gradoEs: "Sergente (sargento)", stip: 22824.63, iap: 4458.0 },
   { grado: "Maresciallo", gradoEs: "Maresciallo (suboficial)", stip: 24290.88, iap: 4626.12 },
   { grado: "Tenente", gradoEs: "Tenente (teniente)", stip: 28934.0, iap: 4906.92 },
-  { grado: "Capitano", gradoEs: "Capitano (capitano)", stip: 29422.75, iap: 4950.36 },
+  { grado: "Capitano", gradoEs: "Capitano (capitán)", stip: 29422.75, iap: 4950.36 },
 ].map((r) => ({ ...r, anno: Math.round(r.stip + r.iap), mese: Math.round((r.stip + r.iap) / 12) }));
 
 // Componente general del complemento específico: importi al 31/12/2024 × 1,025 (2025, RD-ley

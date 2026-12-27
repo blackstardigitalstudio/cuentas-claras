@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { LocaleProvider, useLocale } from "@/i18n/LocaleProvider";
 import SiteNav from "@/components/SiteNav";
+import TituloPestana from "@/components/TituloPestana";
 import HeroBanner from "@/components/HeroBanner";
 import SimpleExplainer from "@/components/SimpleExplainer";
 import { COUNTRIES, type CountryCode } from "@/lib/data";
@@ -122,9 +123,10 @@ function Inner({ faqs }: Props) {
   );
 }
 
-export default function RankingClient({ faqs }: Props) {
+export default function RankingClient({ faqs, titulo }: Props & { titulo: { es: string; it: string } }) {
   return (
     <LocaleProvider>
+      <TituloPestana {...titulo} />
       <Inner faqs={faqs} />
     </LocaleProvider>
   );

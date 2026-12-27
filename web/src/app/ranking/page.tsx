@@ -6,8 +6,14 @@ import { articleLd, FONTI } from "@/lib/jsonld";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com";
 
+// Título de la pestaña: `es` es el que lee Google; `it`, para quien lee en italiano.
+const TITULO = {
+  es: "¿Qué ciudad gasta más dinero público? El ranking",
+  it: "Quale città spende più soldi pubblici? La classifica",
+};
+
 export const metadata: Metadata = {
-  title: "¿Qué ciudad gasta más dinero público? El ranking",
+  title: TITULO.es,
   description:
     "¿Qué ciudad gasta más dinero público? Ranking de los ayuntamientos de España e Italia por gasto e ingresos, con datos oficiales. Classifica della spesa pubblica dei comuni di Spagna e Italia.",
   keywords: [
@@ -85,7 +91,7 @@ export default function RankingPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(artLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListLd) }} />
-      <RankingClient faqs={faqs} />
+      <RankingClient titulo={TITULO} faqs={faqs} />
     </>
   );
 }

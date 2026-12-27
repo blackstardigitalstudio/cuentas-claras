@@ -2,13 +2,20 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LocaleProvider } from "@/i18n/LocaleProvider";
 import SiteNav from "@/components/SiteNav";
+import TituloPestana from "@/components/TituloPestana";
 import BulosIntro from "./BulosIntro";
 import { FAQS, ITEMS, piezas, type Bulo } from "./faq";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com";
 
+// Título de la pestaña: `es` es el que lee Google; `it`, para quien lee en italiano.
+const TITULO = {
+  es: "Bulos sobre el dinero público, desmontados con datos",
+  it: "Bufale sui soldi pubblici, smontate con i dati",
+};
+
 export const metadata: Metadata = {
-  title: "Bulos sobre el dinero público, desmontados con datos",
+  title: TITULO.es,
   description:
     "Antes de compartir, comprueba. Bulos virales sobre dinero público (sueldos, impuestos, ayudas, fondos europeos, deuda) verificados por fact-checkers independientes, con el dato real y el enlace a la verificación. Bufale sui soldi pubblici smontate con i dati.",
   keywords: [
@@ -91,6 +98,7 @@ export default function BulosPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <LocaleProvider>
+        <TituloPestana {...TITULO} />
         <SiteNav />
         <BulosIntro />
 

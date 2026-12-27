@@ -13,6 +13,15 @@
 //    mondiale, Marocco, nota sul Ponte sullo Stretto.
 // 🔹 La Moncloa, Plan Industrial y Tecnológico para la Seguridad y la Defensa
 //    (FONTI.moncloaDefensa): i 10.471 M€ in più della Spagna nel 2025, voce per voce.
+// 🔹 Marocco in % del PIL, DPP italiano, manovra 2027 e proroga spagnola: FONTI_DIFESA qui sotto.
+
+// Fonti usate solo da questa coppia di pagine (le altre sono in src/lib/jsonld.ts).
+export const FONTI_DIFESA = {
+  bancaMondiale: { name: "World Bank · Military expenditure (% of GDP), MS.MIL.XPND.GD.ZS", url: "https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS?locations=MA-ES-IT" },
+  prorroga: { name: "Hacienda · Prórroga de los Presupuestos para 2027 (21/12/2026)", url: "https://www.hacienda.gob.es/es-ES/Prensa/Noticias/Paginas/2026/20261221-NP-PRORROGA-PGE-2027.aspx" },
+  camera: { name: "Camera dei deputati, Servizio Studi · Documento programmatico pluriennale della Difesa 2026-2028 (24/11/2026)", url: "https://documenti.camera.it/leg19/dossier/testi/DI0219.htm" },
+  moncloaNato: { name: "La Moncloa · Spain in NATO Report (8/07/2026)", url: "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/presidencia/Documents/2026/080726-July-Spain-in-NATO-Report.pdf" },
+};
 
 export const ANNI = [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
 // Anni che per la NATO sono ancora stime (nel rapporto: "2025e", "2026e").
@@ -20,12 +29,37 @@ export const STIME = [2025, 2026];
 // Milioni di euro, prezzi correnti (NATO, Tabella 1).
 export const IT_SERIE = [18427, 17642, 20226, 21166, 21702, 21042, 26360, 28001, 29901, 31302, 33402, 47183, 48310];
 export const ES_SERIE = [9508, 10000, 9014, 10528, 11172, 11281, 11240, 12546, 15610, 17451, 22693, 33743, 35419];
-// % del PIL (NATO, Tabella 3): testo per la pagina e numero per i calcoli.
-export const PIL = {
-  it: { 2014: "1,13%", 2025: "2,09%", 2026: "2,10%" },
-  es: { 2014: "0,92%", 2025: "2,00%", 2026: "2,00%" },
+// % del PIL, stessi anni (NATO, Tabella 3: PIL reale, prezzi 2021).
+export const IT_PIL_SERIE = [1.13, 1.06, 1.17, 1.2, 1.22, 1.17, 1.58, 1.52, 1.5, 1.46, 1.52, 2.09, 2.1];
+export const ES_PIL_SERIE = [0.92, 0.92, 0.8, 0.9, 0.92, 0.9, 1.0, 1.02, 1.13, 1.17, 1.42, 2.0, 2.0];
+// "2,10%": in italiano e in spagnolo si scrive uguale.
+export const pct = (n: number, dec = 2) => `${n.toLocaleString("it-IT", { minimumFractionDigits: dec, maximumFractionDigits: dec })}%`;
+const pilDi = (s: number[]) => {
+  const di = (a: number) => pct(s[ANNI.indexOf(a)]);
+  return { 2014: di(2014), 2025: di(2025), 2026: di(2026) };
 };
-const PIL_NUM = { it: 2.1, es: 2.0 }; // 2026, stima NATO
+export const PIL = { it: pilDi(IT_PIL_SERIE), es: pilDi(ES_PIL_SERIE) };
+const PIL_NUM = { it: IT_PIL_SERIE[ANNI.indexOf(2026)], es: ES_PIL_SERIE[ANNI.indexOf(2026)] }; // stima NATO
+
+// Altri Paesi NATO, % del PIL 2026 (stima, Tabella 3). Italia e Spagna vengono dalle serie.
+export const NATO_2026 = [
+  { es: "🇵🇱 Polonia", it: "🇵🇱 Polonia", p: 4.68 },
+  { es: "🇺🇸 Estados Unidos", it: "🇺🇸 Stati Uniti", p: 3.17 },
+  { es: "🇩🇪 Alemania", it: "🇩🇪 Germania", p: 2.69 },
+  { es: "🇬🇧 Reino Unido", it: "🇬🇧 Regno Unito", p: 2.56 },
+  { es: "🇫🇷 Francia", it: "🇫🇷 Francia", p: 2.22 },
+  { es: "🇮🇹 Italia", it: "🇮🇹 Italia", p: PIL_NUM.it },
+  { es: "🇵🇹 Portugal", it: "🇵🇹 Portogallo", p: 2.1 },
+  { es: "🇪🇸 España", it: "🇪🇸 Spagna", p: PIL_NUM.es },
+  { es: "🇧🇪 Bélgica", it: "🇧🇪 Belgio", p: 2.0 },
+];
+export const NATO_MEDIA_2026 = { europaCanada: 2.53, totale: 2.86 };
+
+// Italia, i conti del Ministero in M€ (dossier Camera DI0219, sul DPP 2026-2028).
+// `ddl2027` è il testo INIZIALE del governo (A.C. 3174): approvato dalla Camera il 22/12/2026,
+// manca il Senato. Da aggiornare dopo il voto. Non si confronta con la cifra NATO né con
+// `ordinario2026`: è lo stesso tipo di conto (spese finali, competenza), ma il 2027 è un testo iniziale poi cambiato.
+export const MINISTERO_IT = { ordinario2026: 32415.8, integrato2026: 36789, ddl2027: 38823.1 };
 // Militari, migliaia (NATO, Tabella 7; stime).
 export const MILITARI = { it: { 2025: 185.4, 2026: 191.6 }, es: { 2025: 117.4, 2026: 119.9 } };
 // Abitanti (milioni) per il conto "a testa", al 1/1/2026:
@@ -99,6 +133,9 @@ export const STIPENDI_ES = [
 
 // SIPRI 2025 (dollari).
 export const SIPRI = { mondo: 2887, itPosto: 12, esPosto: 15, esMld: 40.2, maroccoMld: 6.3 };
+// % del PIL nel 2025, Banca Mondiale (serie aggiornata al 16/12/2026). Metodo diverso dalla
+// NATO: per questo la Spagna qui è al 2,13% e non al 2,00%.
+export const BM_PIL_2025 = { es: 2.13, marocco: 3.54 };
 
 export const ultimo = (s: number[]) => s[s.length - 1];
 export const penultimo = (s: number[]) => s[s.length - 2];
@@ -129,6 +166,10 @@ export const IT_SALTO = anno(2025, IT_SERIE) - anno(2024, IT_SERIE);
 export const ES_SALTO = anno(2025, ES_SERIE) - anno(2024, ES_SERIE);
 export const IT_VOLTE = IT_TOT / IT_SERIE[0];
 export const ES_VOLTE = ES_TOT / ES_SERIE[0];
+// Spagna: quanto del salto 2024-2025 è finito in armi e mezzi (calcolo NOSTRO, NATO Tab. 1 e 8a).
+export const ES_ARMI_2024 = Math.round((anno(2024, ES_SERIE) * VOCI.es[2024].armi) / 100);
+export const ES_ARMI_2025 = Math.round((anno(2025, ES_SERIE) * VOCI.es[2025].armi) / 100);
+export const ES_ARMI_SU_10 = Math.round(((ES_ARMI_2025 - ES_ARMI_2024) / ES_SALTO) * 10);
 
 const soldEs = STIPENDI_ES[0];
 const sargEs = STIPENDI_ES.find((r) => r.grado === "Sargento")!;
@@ -137,6 +178,7 @@ const tenEs = STIPENDI_ES.find((r) => r.grado === "Teniente")!;
 export const FAQ_IT = [
   { q: "Quanto spende l'Italia per la difesa all'anno?", a: `Circa ${mldIt(IT_TOT)} miliardi di euro nel 2026, secondo la stima della NATO. È il ${PIL.it[2026]} del PIL: circa ${numIt(IT_TESTA)} € per ogni abitante. Nel 2025 erano ${mldIt(anno(2025, IT_SERIE))} miliardi (anche questa è una stima NATO), nel 2024 ${mldIt(anno(2024, IT_SERIE))}.` },
   { q: "Quanto spende l'Italia per la difesa in percentuale del PIL?", a: `Il ${PIL.it[2026]} nel 2026 e il ${PIL.it[2025]} nel 2025 (stime NATO). Nel 2014 era l'${PIL.it[2014]}. Il 2025 è il primo anno dal 2014 in cui l'Italia arriva al 2% chiesto dalla NATO.` },
+  { q: "Quanto spenderà l'Italia per la difesa nel 2027?", a: `A ottobre il governo ha proposto ${mldIt(MINISTERO_IT.ddl2027)} miliardi di euro per il Ministero della Difesa nel 2027. Poi il testo è cambiato alla Camera, che l'ha approvato il 22 dicembre 2026: non abbiamo ancora la cifra aggiornata. Manca il voto del Senato. Non confrontarla con i ${mldIt(IT_TOT)} miliardi della NATO: è un altro conto.` },
   { q: "Quanto sono cresciute le spese militari negli ultimi 10 anni?", a: `Da ${mldIt(IT_SERIE[0])} miliardi nel 2014 a ${mldIt(IT_TOT)} miliardi nel 2026 (stima NATO): circa ${numIt(IT_VOLTE, 1)} volte tanto. Il salto più grosso è tra il 2024 e il 2025: ${mldIt(IT_SALTO)} miliardi in più in un anno solo.` },
   { q: "Cosa vuol dire il 5% del PIL per la difesa?", a: `Nel giugno 2025 i Paesi NATO hanno promesso di arrivare al 5% del PIL entro il 2035: 3,5% per la difesa vera e 1,5% per spese collegate (infrastrutture, sicurezza informatica, industria). Per l'Italia il 3,5% vorrebbe dire circa ${mldIt(OBIETTIVO.it.core)} miliardi l'anno, il 5% circa ${Math.round(OBIETTIVO.it.tot / 1000)}. È un nostro calcolo sul PIL 2026 stimato dalla NATO.` },
   { q: "Quanto guadagna un soldato italiano?", a: "Un graduato (caporal maggiore) prende di parte fissa circa 25.000 € lordi l'anno, più la tredicesima: circa 2.080 € lordi al mese. Un sergente circa 27.300 €, un tenente circa 33.800 €. Poi si aggiungono anzianità, indennità e missioni. Fonte: tabelle del Ministero della Difesa (DPR 52/2025)." },
@@ -147,7 +189,8 @@ export const FAQ_ES = [
   { q: "¿Cuánto gasta España en defensa al año?", a: `Unos ${numEs(ES_TOT)} millones de euros en 2026, según la estimación de la OTAN. Es el ${PIL.es[2026]} del PIB: unos ${numEs(ES_TESTA)} € por habitante. En 2025 eran ${numEs(anno(2025, ES_SERIE))} millones (también estimación OTAN) y en 2024, ${numEs(anno(2024, ES_SERIE))}.` },
   { q: "¿Qué porcentaje del PIB gasta España en defensa?", a: `El ${PIL.es[2025]} en 2025 y ${PIL.es[2026] === PIL.es[2025] ? "lo mismo" : `el ${PIL.es[2026]}`} en 2026 (estimaciones OTAN). En 2014 era el ${PIL.es[2014]}. 2025 es el primer año en que España llega al 2% desde que se pactó en 2014.` },
   { q: "¿Cuánto gasta realmente España en defensa?", a: `Depende de quién cuente. El presupuesto del Ministerio de Defensa es solo una parte. La OTAN suma también pensiones militares, misiones y programas de armas que paga Industria. Con esa cuenta, común para todos los países, salen ${numEs(ES_TOT)} millones en 2026 (estimación OTAN).` },
-  { q: "¿Cuánto gasta España en defensa frente a Marruecos?", a: "Según el SIPRI, España gastó 40.200 millones de dólares en 2025 y Marruecos 6.300 millones: España gasta unas seis veces más." },
+  { q: "¿Cuánto gasta España en defensa frente a Marruecos?", a: `Según el SIPRI, España gastó ${numEs(SIPRI.esMld * 1000)} millones de dólares en 2025 y Marruecos ${numEs(SIPRI.maroccoMld * 1000)} millones: unas seis veces más. Pero Marruecos pone una parte mayor de lo que produce: el ${pct(BM_PIL_2025.marocco)} de su PIB, frente al ${pct(BM_PIL_2025.es)} de España (Banco Mundial, 2025).` },
+  { q: "¿Cuál es el presupuesto de defensa de España para 2027?", a: "A 27 de diciembre de 2026 no hemos encontrado una cifra oficial. El 21 de diciembre el Gobierno aprobó cómo se prorrogan en 2027 los Presupuestos que ya estaban en vigor en 2026. La nota de Hacienda no dice cuánto toca a Defensa." },
   { q: "¿Cuánto cobra un militar en España?", a: `Un soldado o marinero cobra de parte fija unos ${numEs(soldEs.mese)} € brutos al mes en 2026, y unos ${numEs(Math.round(soldEs.anno / 100) * 100)} € al año con las pagas extra. Un sargento, unos ${numEs(sargEs.mese)} € al mes; un teniente, unos ${numEs(tenEs.mese)} €. Luego se suman trienios, destino y misiones. Cálculo nuestro con las tablas oficiales de Hacienda de 2026 y el BOE.` },
   { q: "¿Qué es el 5% del PIB que pide la OTAN?", a: `En junio de 2025 los países de la OTAN prometieron llegar al 5% del PIB en 2035: un 3,5% para defensa pura y un 1,5% para gastos relacionados. España pidió flexibilidad y defiende que con un 2,1% cumple. Para España, el 3,5% serían unos ${numEs(Math.round(OBIETTIVO.es.core / 1000) * 1000)} millones al año (cálculo nuestro sobre el PIB de 2026 que estima la OTAN).` },
 ];

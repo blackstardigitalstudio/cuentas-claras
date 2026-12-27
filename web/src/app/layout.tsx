@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import MascotGuide from "@/components/MascotGuide";
 import ShareHighlight from "@/components/ShareHighlight";
+import { MESSAGES } from "@/i18n/messages";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,7 +31,8 @@ export const metadata: Metadata = {
     },
   },
   title: {
-    default: "¿A dónde va el dinero público? Alcaldes, deuda y gasto",
+    // Lo mismo que usa Home.tsx para reconocer el título de la portada.
+    default: MESSAGES.es.homeTitle,
     template: "%s · Cuentas Claras",
   },
   description:

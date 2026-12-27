@@ -8,12 +8,18 @@ import { articleLd, FONTI } from "@/lib/jsonld";
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com";
 const pct = Math.round((ranks.debtFree / ranks.debtCount) * 100);
 
+// Título de la pestaña: `es` es el que lee Google; `it`, para quien lee en italiano.
+const TITULO = {
+  es: `Los ayuntamientos más endeudados de España (${ranks.debtYear})`,
+  it: `I comuni più indebitati della Spagna (${ranks.debtYear})`,
+};
+
 export const metadata: Metadata = {
   // CTR all'0,6% (854 impr / 5 clic, ott 2026): il vecchio titolo non diceva
   // «deuda viva», cioè proprio quello che la gente scrive. La description dava
   // già la risposta (chi è primo): ora la lascia per il clic.
   // La gente cerca «ayuntamiento mas endeudado de españa» (pos. 5-6), non «deuda viva».
-  title: `Los ayuntamientos más endeudados de España (${ranks.debtYear})`,
+  title: TITULO.es,
   description: `¿Tu ayuntamiento debe dinero? Entre todos suman ${formatCompact(ranks.debtTotal)} de deuda viva, pero ${ranks.debtFree.toLocaleString("es")} de ${ranks.debtCount.toLocaleString("es")} no deben nada. Mira el ranking oficial ${ranks.debtYear} de Hacienda.`,
   keywords: [
     "municipios más endeudados España",
@@ -61,7 +67,7 @@ export default function DeudaPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(artLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
-      <DeudaClient />
+      <DeudaClient titulo={TITULO} />
     </>
   );
 }

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { LocaleProvider, useLocale } from "@/i18n/LocaleProvider";
 import SiteNav from "@/components/SiteNav";
+import TituloPestana from "@/components/TituloPestana";
 import HeroBanner from "@/components/HeroBanner";
 import SimpleExplainer from "@/components/SimpleExplainer";
 import { COUNTRIES, slugify } from "@/lib/data";
@@ -169,9 +170,10 @@ function Inner() {
   );
 }
 
-export default function DeudaClient() {
+export default function DeudaClient({ titulo }: { titulo: { es: string; it: string } }) {
   return (
     <LocaleProvider>
+      <TituloPestana {...titulo} />
       <Inner />
     </LocaleProvider>
   );

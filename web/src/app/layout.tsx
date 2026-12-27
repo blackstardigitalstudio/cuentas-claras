@@ -31,8 +31,9 @@ export const metadata: Metadata = {
     },
   },
   title: {
-    // Lo mismo que usa Home.tsx para reconocer el título de la portada.
+    // Lo mismo que usa Home.tsx (TituloPestana) para reconocer el título de la portada.
     default: MESSAGES.es.homeTitle,
+    // Si cambia este sufijo, cambiar también SUFIJO en TituloPestana.tsx.
     template: "%s · Cuentas Claras",
   },
   description:

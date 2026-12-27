@@ -1,13 +1,20 @@
 import type { Metadata } from "next";
 import { LocaleProvider } from "@/i18n/LocaleProvider";
 import SiteNav from "@/components/SiteNav";
+import TituloPestana from "@/components/TituloPestana";
 import ScoopBoard from "@/components/ScoopBoard";
 import newsData from "@/data/news.json";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com";
 
+// Título de la pestaña: `es` es el que lee Google; `it`, para quien lee en italiano.
+const TITULO = {
+  es: "¿Adónde fue el dinero? Escándalos, caso por caso",
+  it: "Dove sono finiti i soldi? Scandali, caso per caso",
+};
+
 export const metadata: Metadata = {
-  title: "¿Adónde fue el dinero? Escándalos, caso por caso",
+  title: TITULO.es,
   description:
     "Corrupción, fraude, fondos europeos, sentencias y despilfarro del dinero público en España e Italia. Titulares de medios, con enlace a la fuente.",
   keywords: [
@@ -86,6 +93,7 @@ export default function EscandalosPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListLd) }} />
       <LocaleProvider>
+        <TituloPestana {...TITULO} />
         <SiteNav />
         <ScoopBoard />
 

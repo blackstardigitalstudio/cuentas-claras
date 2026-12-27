@@ -7,10 +7,16 @@ import { articleLd, FONTI } from "@/lib/jsonld";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com";
 
+// Título de la pestaña: `es` es el que lee Google; `it`, para quien lee en italiano.
+const TITULO = {
+  es: "¿Cuánto cobra un alcalde en España? Del pueblo a Madrid",
+  it: "Quanto guadagna un sindaco in Spagna? Dal paesino a Madrid",
+};
+
 export const metadata: Metadata = {
   // Dic 2026: 5.502 impr / 48 clic. Chi cerca il ranking clicca (2-6%); chi cerca «cuanto cobra
   // un alcalde de pueblo / en españa / de madrid» no (0 su ~500): il titolo non glielo diceva.
-  title: "¿Cuánto cobra un alcalde en España? Del pueblo a Madrid",
+  title: TITULO.es,
   description: `Uno de cada tres alcaldes que declaran su sueldo cobra 0 €. ¿Y el tuyo? Mira el sueldo según los habitantes del pueblo y el ranking oficial ${ranks.year} de los que más cobran.`,
   keywords: [
     "cuánto cobra un alcalde",
@@ -59,7 +65,7 @@ export default function SueldosPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(artLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
-      <SueldosClient />
+      <SueldosClient titulo={TITULO} />
     </>
   );
 }

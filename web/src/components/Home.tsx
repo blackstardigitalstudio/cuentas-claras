@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import Explorer from "@/components/Explorer";
 import News from "@/components/News";
@@ -10,6 +11,7 @@ import { PHOTO_SIZES, photoSources, photoSrcSet } from "@/components/HeroBanner"
 import { CLUBS, CLUB_PAGE_SLUGS } from "@/data/futbol";
 import { CountUp, Reveal } from "@/components/Motion";
 import { useLocale } from "@/i18n/LocaleProvider";
+import { MESSAGES } from "@/i18n/messages";
 import { DATA_SOURCE_URL, COUNTRIES, type CountryCode } from "@/lib/data";
 
 // Cifra de impacto, real: gasto público total que el sitio tiene desglosado
@@ -49,6 +51,24 @@ const IconRefresh = (p: React.SVGProps<SVGSVGElement>) => (
 
 export default function Home() {
   const { locale, m } = useLocale();
+
+  // La home è una sola per le due lingue e l'HTML statico (quello che legge
+  // Google) esce in spagnolo: qui il titolo della scheda segue la lingua del testo.
+  // Next riscrive il <title> dopo il primo render, perciò si resta in ascolto; si
+  // tocca solo il titolo della home, mai quello della pagina verso cui si naviga.
+  useEffect(() => {
+    const sync = () => {
+      const actual = document.title;
+      if (actual !== m.homeTitle && Object.values(MESSAGES).some((x) => x.homeTitle === actual)) {
+        document.title = m.homeTitle;
+      }
+    };
+    sync();
+    const obs = new MutationObserver(sync);
+    obs.observe(document.head, { childList: true, subtree: true, characterData: true });
+    return () => obs.disconnect();
+  }, [m]);
+
   return (
     <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pb-24">
       <SiteNav />

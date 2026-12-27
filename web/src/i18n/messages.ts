@@ -10,6 +10,8 @@ export const DEFAULT_LOCALE: Locale = "es";
 export type Messages = {
   langName: string;
   banner: { real: string; sample: string };
+  /** Título de la pestaña en la portada. */
+  homeTitle: string;
   hero: {
     eyebrow: string;
     titleA: string;
@@ -63,6 +65,7 @@ const es: Messages = {
     real: "Datos reales de {n} municipios de España e Italia",
     sample: "En el mapa, algunas provincias aún no tienen datos reales: ahí las cifras son de ejemplo.",
   },
+  homeTitle: "¿A dónde va el dinero público? Alcaldes, deuda y gasto",
   hero: {
     eyebrow: "Transparencia · Datos públicos · España e Italia",
     titleA: "¿A dónde va ",
@@ -167,6 +170,7 @@ const it: Messages = {
     real: "Dati reali di {n} comuni di Spagna e Italia",
     sample: "Sulla mappa, alcune province non hanno ancora dati reali: lì le cifre sono di esempio.",
   },
+  homeTitle: "Dove vanno i soldi pubblici? Sindaci, debito e spesa",
   hero: {
     eyebrow: "Trasparenza · Dati pubblici · Spagna e Italia",
     titleA: "Dove va ",

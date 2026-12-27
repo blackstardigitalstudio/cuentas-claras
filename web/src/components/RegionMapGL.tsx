@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef } from "react";
-import maplibregl from "maplibre-gl";
+import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { scaleLinear } from "d3-scale";
 import { interpolateHcl } from "d3-interpolate";
@@ -10,6 +10,11 @@ import worldGeo from "@/data/world.geo.json";
 // Le coordinate delle province vivono solo qui (chunk pigro della mappa), non in lib/data.
 import spainGeo from "@/data/spain-provinces.json";
 import italyGeo from "@/data/italy-provinces.json";
+
+// Da MapLibre 6 il worker (il processo che disegna le zone) è un file a parte:
+// così Next lo pubblica in _next/static con l'impronta nel nome, sempre della
+// stessa versione della libreria. Senza, si vedono i puntini ma non le province.
+maplibregl.setWorkerUrl(new URL("maplibre-gl/dist/maplibre-gl-worker.mjs", import.meta.url).toString());
 
 type Feat = { type: "Feature"; properties: { name: string }; geometry: GeoJSON.Geometry };
 const GEO = { es: spainGeo, it: italyGeo } as unknown as Record<Country["code"], { features: Feat[] }>;
@@ -132,26 +137,34 @@ export default function RegionMapGL({
   useEffect(() => {
     if (!ref.current) return;
     const isIt = typeof document !== "undefined" && document.documentElement.lang === "it";
-    const map = new maplibregl.Map({
-      container: ref.current,
-      style: { version: 8, sources: {}, layers: [{ id: "bg", type: "background", paint: { "background-color": "#05070f" } }] },
-      center: [-3.5, 42],
-      zoom: 4.2,
-      minZoom: 1.6, // no se puede alejar hasta perder el mapa (el mundo llena la vista)
-      maxZoom: 8,
-      attributionControl: false,
-      dragRotate: false, // sin rotación: nunca "giras y no ves nada"
-      pitchWithRotate: false,
-      maxPitch: 0,
-      // El scroll de la rueda pasa a la página (no queda "atrapado" en el mapa);
-      // para hacer zoom en el mapa hay que usar Ctrl/⌘ + rueda (o dos dedos en móvil).
-      cooperativeGestures: true,
-      locale: {
-        "CooperativeGesturesHandler.WindowsHelpText": isIt ? "Usa Ctrl + rotella per ingrandire la mappa" : "Usa Ctrl + rueda para ampliar el mapa",
-        "CooperativeGesturesHandler.MacHelpText": isIt ? "Usa ⌘ + rotella per ingrandire la mappa" : "Usa ⌘ + rueda para ampliar el mapa",
-        "CooperativeGesturesHandler.MobileHelpText": isIt ? "Usa due dita per muovere la mappa" : "Usa dos dedos para mover el mapa",
-      },
-    });
+    let map: maplibregl.Map;
+    try {
+      map = new maplibregl.Map({
+        container: ref.current,
+        style: { version: 8, sources: {}, layers: [{ id: "bg", type: "background", paint: { "background-color": "#05070f" } }] },
+        center: [-3.5, 42],
+        zoom: 4.2,
+        minZoom: 1.6, // no se puede alejar hasta perder el mapa (el mundo llena la vista)
+        maxZoom: 8,
+        attributionControl: false,
+        dragRotate: false, // sin rotación: nunca "giras y no ves nada"
+        pitchWithRotate: false,
+        maxPitch: 0,
+        // El scroll de la rueda pasa a la página (no queda "atrapado" en el mapa);
+        // para hacer zoom en el mapa hay que usar Ctrl/⌘ + rueda (o dos dedos en móvil).
+        cooperativeGestures: true,
+        locale: {
+          "CooperativeGesturesHandler.WindowsHelpText": isIt ? "Usa Ctrl + rotella per ingrandire la mappa" : "Usa Ctrl + rueda para ampliar el mapa",
+          "CooperativeGesturesHandler.MacHelpText": isIt ? "Usa ⌘ + rotella per ingrandire la mappa" : "Usa ⌘ + rueda para ampliar el mapa",
+          "CooperativeGesturesHandler.MobileHelpText": isIt ? "Usa due dita per muovere la mappa" : "Usa dos dedos para mover el mapa",
+        },
+      });
+    } catch (e) {
+      // MapLibre 6 vuole WebGL2: sui dispositivi molto vecchi manca la mappa, ma
+      // la pagina (e la scelta della provincia dal menu) deve restare in piedi.
+      console.warn("Mapa no disponible:", e);
+      return;
+    }
     map.touchZoomRotate.disableRotation();
     map.dragRotate.disable();
     mapRef.current = map;

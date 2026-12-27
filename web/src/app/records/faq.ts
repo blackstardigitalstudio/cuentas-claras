@@ -1,3 +1,4 @@
+// Fonte unica delle FAQ: la pagina le mostra e il JSON-LD le ripete parola per parola.
 // FAQ dei record, costruite dai DATI e non scritte a mano: quando cambia il
 // sindaco più pagato o la città più indebitata, le risposte cambiano da sole.
 // Mai un numero fermo dentro un testo che poi invecchia.
@@ -5,11 +6,13 @@ import { formatEuro } from "@/lib/format";
 import { buildRecordsData, type Rec } from "./records-data";
 import ranksEs from "@/data/rankings-es.json";
 
+export type Faq = { q: string; a: string };
+
 const trova = (rs: Rec[], key: string) => rs.find((r) => r.key === key);
 
-function domande(lang: "es" | "it") {
+export function recordsFaqs(lang: "es" | "it"): Faq[] {
   const d = buildRecordsData();
-  const out: { q: string; a: string }[] = [];
+  const out: Faq[] = [];
   const es = lang === "es";
 
   // Spagna
@@ -22,7 +25,7 @@ function domande(lang: "es" | "it") {
 
   if (sEs) out.push(es
     ? { q: "¿Qué alcalde cobra más en España?", a: `El de ${sEs.name}: ${formatEuro(sEs.v)} brutos al año, según la retribución oficial declarada al ISPA. Es el sueldo más alto entre los municipios que publicamos.` }
-    : { q: "Quale sindaco guadagna di più in Spagna?", a: `Quello di ${sEs.name}: ${formatEuro(sEs.v)} lordi all'anno, secondo la retribuzione ufficiale dichiarata all'ISPA.` });
+    : { q: "Quale sindaco guadagna di più in Spagna?", a: `Quello di ${sEs.name}: ${formatEuro(sEs.v)} lordi all'anno, secondo la retribuzione ufficiale dichiarata all'ISPA. È lo stipendio più alto tra i comuni che pubblichiamo.` });
 
   if (dEs) out.push(es
     ? { q: "¿Qué ciudad española debe más dinero?", a: `${dEs.name}, con ${formatEuro(dEs.v)} de deuda viva —lo que todavía le queda por devolver— a 31/12/${ranksEs.debtYear}, según el Ministerio de Hacienda.` }
@@ -45,12 +48,4 @@ function domande(lang: "es" | "it") {
     : { q: "Quanti comuni non hanno debiti?", a: `Tra i comuni spagnoli che pubblichiamo, ${d.es.noDebt} non devono niente: il loro debito ancora da restituire è zero.` });
 
   return out;
-}
-
-export function recordsFaqLd(lang: "es" | "it") {
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: domande(lang).map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-  };
 }

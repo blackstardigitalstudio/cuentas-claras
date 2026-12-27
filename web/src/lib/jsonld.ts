@@ -82,6 +82,7 @@ export const FONTI = {
   siope: { name: "SIOPE · Ragioneria Generale dello Stato (MEF)", url: "https://bdap-opendata.rgs.mef.gov.it" },
   alcaldes: { name: "Ministerio de Política Territorial · Cargos Representativos Locales", url: "https://concejales.redsara.es/consulta" },
   dmInterno: { name: "Ministero dell'Interno · DM 30/05/2022, indennità amministratori locali", url: "https://dait.interno.gov.it/documenti/decreto-fl-30-05-2022-all-a.pdf" },
+  accise: { name: "Camera dei deputati · Accise sui carburanti", url: "https://temi.camera.it/leg19/temi/19_tl18_accise.html" },
   irpef: { name: "Agenzia delle Entrate · aliquote e calcolo dell'IRPEF", url: "https://www.agenziaentrate.gov.it/portale/imposta-sul-reddito-delle-persone-fisiche-irpef-/aliquote-e-calcolo-dell-irpef" },
   ley31: { name: "Ley 31/2022 de Presupuestos Generales del Estado (disp. adic. 27ª)", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2022-22128" },
   topes2027: { name: "Ministerio de Hacienda · Cuantías retributivas 2027 (Real Decreto-ley 37/2026)", url: "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%c3%91O%202027/Cuant%c3%adas%20retributivas%202027.pdf" },
@@ -104,7 +105,7 @@ export const FONTI = {
   sepg2025: { name: "Hacienda · SEPG, retribuciones del personal funcionario 2025 (RD-ley 14/2025)", url: "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%C3%91O%202025/Retribuciones%20del%20personal%20funcionario.%20Real%20Decreto-ley%2014%202025,%20de%202%20de%20diciembre.pdf" },
   sepg2026: { name: "Hacienda · SEPG, retribuciones del personal funcionario 2026 (RD-ley 14/2025)", url: "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%C3%91O%202026/Retribuciones%20del%20personal%20funcionario%202026.%20Real%20Decreto-ley%2014%202025%2C%20de%202%20de%20diciembre..pdf" },
   rd248: { name: "BOE · Real Decreto 248/2025, retribuciones de las Fuerzas Armadas", url: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6002" },
-  ocse: { name: "OCDE · Taxing Wages 2025 (datos 2024)", url: "https://doi.org/10.1787/b3a95829-en" },
+  ocse: { name: "OCDE · Taxing Wages 2026 (datos 2025)", url: "https://doi.org/10.1787/3a5169ef-en" },
   // Politici ed elezioni (15/12/2026). Stesse fonti delle pagine dedicate
   // (cuanto-cobra-un-senador, cuanto-gana-un-diputado, cuanto-cobra-un-ministro,
   // cuanto-cobra-un-partido-por-voto, subvenciones-partidos-politicos).

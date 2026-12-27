@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import EurocopaClient from "./EurocopaClient";
+import { FAQ_ES } from "./faq";
 import { articleLd, FONTI } from "@/lib/jsonld";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com";
@@ -34,11 +35,7 @@ export const metadata: Metadata = {
 
 const faqLd = {
   "@context": "https://schema.org", "@type": "FAQPage",
-  mainEntity: [
-    { q: "¿Cuánto ganó España al ganar la Eurocopa 2024?", a: "Hasta 28,25 millones de euros: 9,25 por participar, más victorias y rondas, y 8 millones por ganar la final. Cifras oficiales UEFA." },
-    { q: "¿Cuál es el premio total de la Eurocopa?", a: "331 millones de euros, repartidos entre las 24 selecciones (Euro 2024)." },
-    { q: "¿Cuándo es la próxima Eurocopa?", a: "La Euro 2028, en Reino Unido e Irlanda. La UEFA todavía no ha comunicado los premios." },
-  ].map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  mainEntity: FAQ_ES.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 };
 const breadcrumbLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Cuentas Claras", item: `${SITE}/` }, { "@type": "ListItem", position: 2, name: "Fútbol", item: `${SITE}/futbol/` }, { "@type": "ListItem", position: 3, name: "Eurocopa", item: `${SITE}/eurocopa/` }] };
 

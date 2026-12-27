@@ -198,7 +198,7 @@ export default function MascotGuide() {
       { icon: "💡", label: T("Spiegami questa pagina", "Explícame esta página"), act: goExplainer },
     ];
     if (is("/stipendi-motogp", "/sueldos-motogp")) return [
-      { icon: "⚠️", label: T("Sono cifre ufficiali?", "¿Son cifras oficiales?"), answer: T("No: i team non pubblicano gli ingaggi. Quelle che vedi sono stime di stampa, e te lo scriviamo chiaro. L'unico dato certo è il salario minimo dal 2027.", "No: los equipos no publican los contratos. Lo que ves son estimaciones de prensa, y te lo decimos claro. El único dato cierto es el salario mínimo desde 2027.") },
+      { icon: "⚠️", label: T("Sono cifre ufficiali?", "¿Son cifras oficiales?"), answer: T("No: i team non pubblicano gli ingaggi. Quelle che vedi sono stime di stampa, e te lo scriviamo chiaro. Anche il salario minimo del 2027, per ora, lo racconta solo la stampa.", "No: los equipos no publican los contratos. Lo que ves son estimaciones de prensa, y te lo decimos claro. También el salario mínimo de 2027, por ahora, solo lo cuenta la prensa.") },
       { icon: "💡", label: T("Spiegami questa pagina", "Explícame esta página"), act: goExplainer },
     ];
     if (is("/jugadores", "/soldi-giocatori")) return [

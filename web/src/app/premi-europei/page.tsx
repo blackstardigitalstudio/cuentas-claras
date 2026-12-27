@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import EurocopaClient from "../eurocopa/EurocopaClient";
+import { FAQ_IT } from "../eurocopa/faq";
 import { articleLd, FONTI } from "@/lib/jsonld";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com";
@@ -36,11 +37,7 @@ export const metadata: Metadata = {
 
 const faqLd = {
   "@context": "https://schema.org", "@type": "FAQPage",
-  mainEntity: [
-    { q: "Quanto guadagna chi vince gli Europei?", a: "Fino a 28,25 milioni di euro: 9,25 per partecipare, più le vittorie (1 milione l'una), gli ottavi (1,5), i quarti (2,5), la semifinale (4) e 8 milioni per aver vinto la finale. È quanto ha preso la Spagna a Euro 2024." },
-    { q: "Quanto si prende solo per partecipare agli Europei?", a: "9,25 milioni di euro a nazionale. Poi si aggiungono 1 milione per ogni vittoria nei gironi e 500.000 € per ogni pareggio." },
-    { q: "Quando sono i prossimi Europei?", a: "Euro 2028, nel Regno Unito e in Irlanda. La UEFA non ha ancora comunicato la ripartizione dei premi." },
-  ].map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  mainEntity: FAQ_IT.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 };
 const breadcrumbLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Cuentas Claras", item: `${SITE}/` }, { "@type": "ListItem", position: 2, name: "Calcio", item: `${SITE}/calcio/` }, { "@type": "ListItem", position: 3, name: "Premi Europei", item: `${SITE}/premi-europei/` }] };
 

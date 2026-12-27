@@ -7,26 +7,10 @@ import HeroBanner from "@/components/HeroBanner";
 import SimpleExplainer from "@/components/SimpleExplainer";
 import ShareBar from "@/components/ShareBar";
 import ShareFact from "@/components/ShareFact";
+import { ACCISA, eur, eur2, pct, scomponi } from "./calcolo";
+import { FAQ_IT } from "./faq";
 
-// Accisa strutturale su benzina e gasolio dal 1° gennaio 2026: allineate a
-// 672,90 € per 1.000 litri (Legge di Bilancio 2026, art. 30). Il Governo può
-// modificarla temporaneamente per decreto, quindi la pagina spiega soprattutto
-// il MECCANISMO — che non cambia mai — e mostra il conto per più prezzi.
-const ACCISA = 0.6729; // €/litro
-const IVA = 0.22;
 const PREZZI = [1.7, 1.8, 1.9, 2.0];
-
-const eur = (n: number) => `${n.toFixed(3).replace(".", ",")} €`;
-const eur2 = (n: number) => `${n.toFixed(2).replace(".", ",")} €`;
-const pct = (n: number) => `${(n * 100).toFixed(1).replace(".", ",")}%`;
-
-// Da un prezzo alla pompa ricava le tre componenti.
-function scomponi(prezzo: number) {
-  const iva = prezzo * (IVA / (1 + IVA)); // l'IVA è già dentro il prezzo esposto
-  const prodotto = prezzo - iva - ACCISA; // ciò che resta: prodotto + margini
-  const tasse = iva + ACCISA;
-  return { iva, prodotto, tasse, quota: tasse / prezzo };
-}
 
 function Inner() {
   const esempio = scomponi(1.8);
@@ -139,7 +123,8 @@ function Inner() {
         </div>
         <p className="text-[11px] text-muted mt-3">
           Accisa su benzina e gasolio allineata a 672,90 € per 1.000 litri (0,6729 €/litro) dal 1° gennaio 2026, Legge
-          di Bilancio 2026 (art. 30). Il Governo può modificarla temporaneamente con un decreto: controlla sempre la
+          di Bilancio 2026 (L. 199/2025, art. 1, comma 129). Fonte:{" "}
+          <a href="https://temi.camera.it/leg19/temi/19_tl18_accise.html" target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">Camera dei deputati, accise</a>. Il Governo può modificarla temporaneamente con un decreto: controlla sempre la
           data. L&apos;IVA sui carburanti è al 22%.
         </p>
       </section>
@@ -150,14 +135,7 @@ function Inner() {
       <section className="mt-10">
         <h2 className="text-lg font-semibold mb-3">Domande frequenti</h2>
         <div className="space-y-2.5">
-          {[
-            { q: "Quanto guadagna lo Stato su un litro di benzina?", a: `Su un litro pagato 1,80 € lo Stato incassa circa ${eur2(esempio.tasse)}: 0,6729 € di accisa più ${eur2(esempio.iva)} di IVA. È circa il ${pct(esempio.quota)} del prezzo. Più sale il prezzo, più sale l'IVA (che è in percentuale), mentre l'accisa resta fissa.` },
-            { q: "Quali sono le tasse che si pagano sulla benzina?", a: "Due: l'accisa, una tassa fissa per ogni litro (0,6729 € dal 2026), e l'IVA al 22%. L'IVA si applica sul prezzo comprensivo di accisa: è di fatto una tassa calcolata anche sopra un'altra tassa." },
-            { q: "Quanto costerebbe un litro di benzina senza le accise?", a: `Un litro pagato 1,80 € costerebbe circa ${eur2(1.8 - ACCISA * (1 + IVA))}: togliendo l'accisa si risparmia sia l'accisa stessa sia l'IVA calcolata su di essa.` },
-            { q: "Perché l'IVA si paga anche sull'accisa?", a: "Perché l'IVA si calcola sul prezzo finale, e in quel prezzo l'accisa è già dentro. Non è un errore, è proprio il meccanismo. Il lato buono: quando tagliano l'accisa, alla pompa risparmi un po' più di quanto hanno tagliato, perché scende anche l'IVA che ci stava sopra." },
-            { q: "Le accise cambiano?", a: "Sì, e anche spesso. Dal 1° gennaio 2026 benzina e gasolio hanno la stessa accisa, 0,6729 € al litro. Ma il Governo può cambiarla con un decreto, a volte per pochi giorni. Qui trovi la cifra di legge: guarda sempre la data." },
-            { q: "Dove finiscono i soldi delle accise?", a: "Nel calderone del bilancio dello Stato, come tutte le altre tasse. Non c'è un salvadanaio a parte: servono a pagare sanità, scuola, pensioni e gli interessi sul debito." },
-          ].map((f, i) => (
+          {FAQ_IT.map((f, i) => (
             <details key={i} className="glass p-4" {...(i === 0 ? { open: true } : {})}>
               <summary className="font-medium cursor-pointer marker:text-cyan">{f.q}</summary>
               <p className="text-sm text-muted mt-2">{f.a}</p>

@@ -6,11 +6,12 @@ import SiteNav from "@/components/SiteNav";
 import HeroBanner from "@/components/HeroBanner";
 import SimpleExplainer from "@/components/SimpleExplainer";
 import ShareBar from "@/components/ShareBar";
+import { FAQ_ES, FAQ_IT } from "./faq";
 
 // ATTENZIONE: gli ingaggi dei piloti NON sono ufficiali — nessun team li pubblica.
 // Quelle qui sotto sono STIME di stampa specializzata, coerenti tra più fonti
 // (Money.it, QuiFinanza, OA Sport, Sport e Finanza). Vanno mostrate come stime.
-// L'unico dato ufficiale è il salario minimo introdotto dal 2027.
+// Anche il minimo 2027 è solo di stampa: nessuna conferma ufficiale al 27/12/2026.
 const STIME = [
   { pilota: "Marc Márquez", team: "Ducati", mln: 12 },
   { pilota: "Fabio Quartararo", team: "Yamaha", mln: 12 },
@@ -48,8 +49,8 @@ function Inner() {
       <header className="pt-5">
         <p className="text-sm md:text-base text-muted max-w-2xl">
           {t(
-            "¿Cuánto cobran de verdad los pilotos de MotoGP? Los equipos no publican los contratos: lo que circula son estimaciones. Aquí te las damos con la fuente — y te decimos el único dato seguro.",
-            "Quanto prendono davvero i piloti della MotoGP? I team non pubblicano gli ingaggi: quello che gira sono stime. Qui te le diamo con la fonte — e ti diciamo l'unico dato certo.",
+            "¿Cuánto cobran de verdad los pilotos de MotoGP? Los equipos no publican los contratos: lo que circula son estimaciones. Aquí te las damos con la fuente — y te contamos qué se sabe del salario mínimo de 2027.",
+            "Quanto prendono davvero i piloti della MotoGP? I team non pubblicano gli ingaggi: quello che gira sono stime. Qui te le diamo con la fonte — e ti raccontiamo cosa si sa del salario minimo del 2027.",
           )}
         </p>
       </header>
@@ -71,25 +72,30 @@ function Inner() {
         </SimpleExplainer>
       </div>
 
-      {/* L'unico dato UFFICIALE */}
+      {/* Minimo 2027: solo stampa, nessuna conferma ufficiale (27/12/2026) */}
       <section className="mt-8 glass p-5 border border-green/25">
         <h2 className="text-lg font-semibold mb-2">
-          {t("✅ El único dato seguro: el salario mínimo", "✅ L'unico dato certo: il salario minimo")}
+          {t("💶 El salario mínimo de 2027: qué se sabe", "💶 Il salario minimo del 2027: cosa si sa")}
         </h2>
         <p className="text-sm text-muted">
           {t("Desde ", "Dal ")}
           <b className="text-fg/90">2027</b>
-          {t(" MotoGP introduce un ", " la MotoGP introduce un ")}
+          {t(" MotoGP debería tener un ", " la MotoGP dovrebbe avere un ")}
           <b className="text-fg/90">
             {t(
-              `salario mínimo garantizado de ${MIN_2027.toLocaleString("es")} € al año`,
-              `salario minimo garantito di ${MIN_2027.toLocaleString("it")} € l'anno`,
+              `salario mínimo de ${MIN_2027.toLocaleString("es")} € al año`,
+              `salario minimo di ${MIN_2027.toLocaleString("it")} € l'anno`,
             )}
           </b>
           {t(
-            " para todos los pilotos a tiempo completo, novatos incluidos. Lo decide el campeonato, así que es verificable: hasta hoy un piloto del fondo de la parrilla podía ganar mucho menos.",
-            " per tutti i piloti a tempo pieno, rookie compresi. È una misura decisa dal campionato, quindi verificabile: fino a oggi un pilota di fondo griglia poteva guadagnare molto meno di così.",
+            " para todos los pilotos a tiempo completo, novatos incluidos. Lo cuenta la prensa, que lo vio en un borrador del acuerdo con los equipos. El acuerdo se firmó en junio de 2026, pero los comunicados oficiales no hablan de sueldos.",
+            " per tutti i piloti a tempo pieno, rookie compresi. Lo racconta la stampa, che l'ha visto in una bozza dell'accordo con i team. L'accordo è stato firmato a giugno 2026, ma i comunicati ufficiali non parlano di stipendi.",
           )}
+        </p>
+        <p className="text-xs text-muted mt-2">{t("Fuentes: ", "Fonti: ")}
+          <a href="https://www.motorsport.com/motogp/news/motogp-to-set-minimum-salary-for-riders-from-2027/10800015/" target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">Motorsport.com, 24/02/2026</a>
+          {" · "}
+          <a href="https://www.motogp.com/en/news/2026/06/24/motogp-group-and-all-11-teams-sign-2027-2031-agreement/1074817" target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">MotoGP.com, 24/06/2026</a>
         </p>
       </section>
 
@@ -147,8 +153,8 @@ function Inner() {
         className="mt-6"
         lang={lc}
         text={t(
-          "🏍️ ¿Cuánto gana un piloto de MotoGP? Los mejor pagados llegan a ~12 millones € (estimación), pero desde 2027 habrá un salario mínimo garantizado de 500.000 €. 👀",
-          "🏍️ Quanto guadagna un pilota MotoGP? I più pagati arrivano a ~12 milioni € (stima), ma dal 2027 arriva un salario minimo garantito di 500.000 €. 👀",
+          "🏍️ ¿Cuánto gana un piloto de MotoGP? Los mejor pagados llegan a ~12 millones € (estimación), y desde 2027 debería haber un mínimo de 500.000 €, según la prensa. 👀",
+          "🏍️ Quanto guadagna un pilota MotoGP? I più pagati arrivano a ~12 milioni € (stima), e dal 2027 dovrebbe esserci un minimo di 500.000 €, secondo la stampa. 👀",
         )}
       />
 
@@ -156,22 +162,7 @@ function Inner() {
       <section className="mt-10">
         <h2 className="text-lg font-semibold mb-3">{t("Preguntas frecuentes", "Domande frequenti")}</h2>
         <div className="space-y-2.5">
-          {(it
-            ? [
-                { q: "Chi è il pilota più pagato in MotoGP?", a: "Secondo le stime della stampa specializzata, Marc Márquez (Ducati) e Fabio Quartararo (Yamaha), entrambi intorno ai 12 milioni di euro l'anno. Sono stime: i team non pubblicano gli ingaggi." },
-                { q: "Quanto guadagna Bagnaia in Ducati?", a: "Le stime parlano di circa 7 milioni di euro a stagione per Francesco Bagnaia. Anche questa non è una cifra ufficiale, ma è coerente tra più fonti specializzate." },
-                { q: "Qual è lo stipendio minimo in MotoGP?", a: "Dal 2027 entra in vigore un salario minimo garantito di 500.000 € l'anno per tutti i piloti a tempo pieno, rookie compresi. È una misura del campionato, quindi un dato certo. Prima di allora un pilota di fondo griglia poteva guadagnare molto meno." },
-                { q: "Perché non ci sono cifre ufficiali sugli stipendi dei piloti?", a: "Perché i contratti tra pilota e team sono privati e nessuno è obbligato a pubblicarli — al contrario dei soldi pubblici, che per legge devono essere trasparenti. Per questo etichettiamo queste cifre come stime." },
-                { q: "Come guadagna un pilota oltre all'ingaggio?", a: "Con i premi legati ai risultati e soprattutto con gli sponsor personali (casco, tuta, immagine), che per i piloti più famosi possono valere quanto l'ingaggio stesso." },
-              ]
-            : [
-                { q: "¿Quién es el piloto mejor pagado de MotoGP?", a: "Según las estimaciones de la prensa especializada, Marc Márquez (Ducati) y Fabio Quartararo (Yamaha), ambos en torno a los 12 millones de euros al año. Son estimaciones: los equipos no publican los sueldos." },
-                { q: "¿Cuánto gana Bagnaia en Ducati?", a: "Las estimaciones hablan de unos 7 millones de euros por temporada para Francesco Bagnaia. Tampoco es una cifra oficial, pero coincide entre varias fuentes especializadas." },
-                { q: "¿Cuál es el sueldo mínimo en MotoGP?", a: "Desde 2027 entra en vigor un salario mínimo garantizado de 500.000 € al año para todos los pilotos a tiempo completo, novatos incluidos. Lo decide el campeonato, así que es un dato seguro. Hasta entonces un piloto del fondo de la parrilla podía ganar mucho menos." },
-                { q: "¿Por qué no hay cifras oficiales de los sueldos de los pilotos?", a: "Porque los contratos entre piloto y equipo son privados y nadie está obligado a publicarlos — al contrario que el dinero público, que por ley debe ser transparente. Por eso etiquetamos estas cifras como estimaciones." },
-                { q: "¿Cómo gana un piloto además del sueldo?", a: "Con los premios ligados a los resultados y sobre todo con los patrocinadores personales (casco, mono, imagen), que para los pilotos más famosos pueden valer tanto como el propio sueldo." },
-              ]
-          ).map((f, i) => (
+          {(it ? FAQ_IT : FAQ_ES).map((f, i) => (
             <details key={i} className="glass p-4" {...(i === 0 ? { open: true } : {})}>
               <summary className="font-medium cursor-pointer marker:text-cyan">{f.q}</summary>
               <p className="text-sm text-muted mt-2">{f.a}</p>

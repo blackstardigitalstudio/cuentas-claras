@@ -6,22 +6,22 @@ import SiteNav from "@/components/SiteNav";
 import HeroBanner from "@/components/HeroBanner";
 import SimpleExplainer from "@/components/SimpleExplainer";
 import ShareBar from "@/components/ShareBar";
+import { FAQ_ES, FAQ_IT } from "./faq";
 
-// Fichajes más caros de la historia (traspaso pagado, en millones de €). Cifras de
-// referencia según Transfermarkt y prensa especializada (algunas incluyen variables).
+// Fichajes más caros de la historia, en millones de €: cifras de Transfermarkt citadas por
+// The Sporting News (2/09/2026) y Sky Sport Alemania, leídas el 27/12/2026. Transfermarkt no se deja leer en
+// automático. Solo los 10 primeros: del 11 al 13 hay tres empatados a 125 (Barcola, Diomande, Wirtz).
 const TRANSFERS = [
   { name: "Neymar", move: "Barcelona → PSG", year: 2017, fee: 222 },
   { name: "Kylian Mbappé", move: "Mónaco → PSG", year: 2018, fee: 180 },
+  { name: "Ousmane Dembélé", move: "B. Dortmund → Barcelona", year: 2017, fee: 148 },
+  { name: "Enzo Fernández", move: "Chelsea → Manchester City", year: 2026, fee: 145 },
+  { name: "Alexander Isak", move: "Newcastle → Liverpool", year: 2025, fee: 145 },
+  { name: "Morgan Rogers", move: "Aston Villa → Chelsea", year: 2026, fee: 138 },
+  { name: "Elliot Anderson", move: "Nottingham Forest → Manchester City", year: 2026, fee: 135 },
   { name: "Philippe Coutinho", move: "Liverpool → Barcelona", year: 2018, fee: 135 },
-  { name: "Ousmane Dembélé", move: "B. Dortmund → Barcelona", year: 2017, fee: 135 },
   { name: "João Félix", move: "Benfica → Atlético", year: 2019, fee: 127 },
-  { name: "Enzo Fernández", move: "Benfica → Chelsea", year: 2023, fee: 121 },
-  { name: "Antoine Griezmann", move: "Atlético → Barcelona", year: 2019, fee: 120 },
-  { name: "Cristiano Ronaldo", move: "Real Madrid → Juventus", year: 2018, fee: 117 },
-  { name: "Declan Rice", move: "West Ham → Arsenal", year: 2023, fee: 116 },
-  { name: "Moisés Caicedo", move: "Brighton → Chelsea", year: 2023, fee: 116 },
-  { name: "Jude Bellingham", move: "B. Dortmund → Real Madrid", year: 2023, fee: 103 },
-  { name: "Gareth Bale", move: "Tottenham → Real Madrid", year: 2013, fee: 101 },
+  { name: "Jude Bellingham", move: "B. Dortmund → Real Madrid", year: 2023, fee: 127 },
 ];
 
 // Salarios: NO son oficiales. Son estimaciones de prensa, con su fuente. Se muestran
@@ -87,7 +87,7 @@ function Inner() {
                 <span className="mt-1 block h-1.5 rounded-full bg-white/5 overflow-hidden">
                   <span className="block h-full rounded-full bg-gradient-to-r from-[#38bdf8] to-violet" style={{ width: `${Math.max(10, (p.fee / maxFee) * 100)}%` }} />
                 </span>
-                <span className="text-[10px] text-muted">{p.move} · {p.year}</span>
+                <span className="text-[10px] text-muted">{it ? p.move.replace("Mónaco", "Monaco").replace("Barcelona", "Barcellona") : p.move} · {p.year}</span>
               </span>
               <span className="tabular text-sm font-semibold text-[#38bdf8] shrink-0">{p.fee} M€</span>
             </li>
@@ -95,7 +95,9 @@ function Inner() {
         </ol>
         <p className="text-[11px] text-muted mt-3">{t("Cifras de referencia según ", "Cifre di riferimento secondo ")}
           <a href="https://www.transfermarkt.es/statistik/transferrekorde" target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">Transfermarkt</a>
-          {t(" y prensa especializada (algunas incluyen variables).", " e stampa specializzata (alcune includono bonus).")}
+          {t(", publicadas por ", ", riportate da ")}
+          <a href="https://es-us.noticias.yahoo.com/deportes/fichajes-caros-historia-f%C3%BAtbol-mundial-175800329.html" target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">The Sporting News</a>
+          {t(" en septiembre de 2026. Algunas incluyen variables.", " a settembre 2026. Alcune includono i bonus.")}
         </p>
       </section>
 
@@ -142,20 +144,7 @@ function Inner() {
       <section className="mt-10">
         <h2 className="text-lg font-semibold mb-3">{t("Preguntas frecuentes", "Domande frequenti")}</h2>
         <div className="space-y-2.5">
-          {(it
-            ? [
-                { q: "Qual è il trasferimento più caro della storia?", a: "Neymar, dal Barcellona al PSG nel 2017, per 222 milioni di euro: il PSG pagò la sua clausola di rescissione. Al secondo posto Mbappé (180 mln, dal Monaco al PSG nel 2018)." },
-                { q: "Quanto guadagna Mbappé / Vinícius / Lamine Yamal?", a: "Non esiste una cifra ufficiale (nessun club pubblica gli stipendi). Le stime di stampa parlano di ~31 mln €/anno per Mbappé, ~32 mln per Vinícius e ~16,7 mln per Lamine Yamal. Sono stime, non dati ufficiali." },
-                { q: "Cos'è una clausola di rescissione?", a: "È l'importo scritto nel contratto che un club dovrebbe pagare per portare via il giocatore contro la volontà del suo club. In LaLiga le grandi stelle hanno la clausola massima: 1.000 milioni di euro." },
-                { q: "Perché non pubblicate gli stipendi come dati certi?", a: "Perché non sono ufficiali. La nostra regola è pubblicare solo dati verificabili; gli stipendi li diamo come stime, sempre etichettate e con la fonte." },
-              ]
-            : [
-                { q: "¿Cuál es el fichaje más caro de la historia?", a: "Neymar, del Barcelona al PSG en 2017, por 222 millones de euros: el PSG pagó su cláusula de rescisión. En segundo lugar, Mbappé (180 mln, del Mónaco al PSG en 2018)." },
-                { q: "¿Cuánto gana Mbappé / Vinícius / Lamine Yamal?", a: "No hay una cifra oficial (ningún club publica los sueldos). Las estimaciones de prensa hablan de ~31 mln €/año para Mbappé, ~32 mln para Vinícius y ~16,7 mln para Lamine Yamal. Son estimaciones, no datos oficiales." },
-                { q: "¿Qué es una cláusula de rescisión?", a: "Es el importe escrito en el contrato que un club tendría que pagar para llevarse al jugador contra la voluntad de su club. En LaLiga las grandes estrellas tienen la cláusula máxima: 1.000 millones de euros." },
-                { q: "¿Por qué no publicáis los sueldos como datos ciertos?", a: "Porque no son oficiales. Nuestra regla es publicar solo datos verificables; los sueldos los damos como estimaciones, siempre etiquetadas y con su fuente." },
-              ]
-          ).map((f, i) => (
+          {(it ? FAQ_IT : FAQ_ES).map((f, i) => (
             <details key={i} className="glass p-4" {...(i === 0 ? { open: true } : {})}>
               <summary className="font-medium cursor-pointer marker:text-cyan">{f.q}</summary>
               <p className="text-sm text-muted mt-2">{f.a}</p>

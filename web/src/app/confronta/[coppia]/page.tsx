@@ -61,11 +61,13 @@ export default async function ConfrontaPage({ params }: Props) {
   if (a.debt || b.debt) rows.push({ label: "Debito", av: a.debt ? formatEuro(a.debt.amount) : "—", bv: b.debt ? formatEuro(b.debt.amount) : "—" });
   if (a.mayorSalary || b.mayorSalary) rows.push({ label: "Stipendio del sindaco (anno)", av: a.mayorSalary ? formatEuro(a.mayorSalary.amount) : "—", bv: b.mayorSalary ? formatEuro(b.mayorSalary.amount) : "—" });
 
+  // Un solo array: quello che si vede in pagina è quello che legge il JSON-LD.
+  const faqs = [
+    { q: `Chi spende di più, ${a.name} o ${b.name}?`, a: `${a.gastos >= b.gastos ? a.name : b.name} spende di più: ${formatEuro(Math.max(a.gastos, b.gastos))} contro ${formatEuro(Math.min(a.gastos, b.gastos))}.` },
+  ];
   const faqLd = {
     "@context": "https://schema.org", "@type": "FAQPage",
-    mainEntity: [
-      { "@type": "Question", name: `Chi spende di più, ${a.name} o ${b.name}?`, acceptedAnswer: { "@type": "Answer", text: `${a.gastos >= b.gastos ? a.name : b.name} spende di più: ${formatEuro(Math.max(a.gastos, b.gastos))} contro ${formatEuro(Math.min(a.gastos, b.gastos))}.` } },
-    ],
+    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
   };
   const breadcrumbLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Cuentas Claras", item: `${SITE}/` }, { "@type": "ListItem", position: 2, name: `${a.name} vs ${b.name}`, item: `${SITE}/confronta/${coppia}/` }] };
 
@@ -106,6 +108,18 @@ export default async function ConfrontaPage({ params }: Props) {
         <Link href={`/it/${b.slug}/`} className="px-4 py-2 rounded-full text-sm font-medium border border-[var(--panel-border)] hover:border-cyan transition">Scheda di {b.name}</Link>
         <Link href="/confronta/" className="px-4 py-2 rounded-full text-sm font-medium text-[#05070f] bg-gradient-to-r from-cyan to-violet hover:brightness-110 transition">Confronta un&apos;altra città →</Link>
       </div>
+
+      <section className="mt-10">
+        <h2 className="text-lg font-semibold mb-3">Domande frequenti</h2>
+        <div className="space-y-2.5">
+          {faqs.map((f) => (
+            <details key={f.q} className="glass p-4" open>
+              <summary className="font-medium cursor-pointer marker:text-cyan">{f.q}</summary>
+              <p className="text-sm text-muted mt-2">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
 
       <p className="text-[11px] text-muted mt-8">Dati ufficiali (SIOPE · Ragioneria dello Stato; stipendio sindaco per legge; popolazione ISTAT). Ogni cifra rimanda alla fonte nella scheda della città.</p>
       <footer className="mt-16 pt-8 border-t border-[var(--panel-border)] text-sm text-muted">

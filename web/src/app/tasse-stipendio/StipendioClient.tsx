@@ -6,30 +6,32 @@ import SiteNav from "@/components/SiteNav";
 import HeroBanner from "@/components/HeroBanner";
 import SimpleExplainer from "@/components/SimpleExplainer";
 import ShareBar from "@/components/ShareBar";
+import { FAQ_ES, FAQ_IT } from "./faq";
 import ShareFact from "@/components/ShareFact";
 import { FONTI } from "@/lib/jsonld";
 
-// Dati UFFICIALI OCSE — rapporto "Taxing Wages 2025" (dati dell'anno 2024), lavoratore single
+// Dati UFFICIALI OCSE — rapporto "Taxing Wages 2026" (dati dell'anno 2025), lavoratore single
 // senza figli con salario medio. Il "cuneo fiscale" è la quota del COSTO DEL
 // LAVORO che finisce allo Stato (imposte + contributi di azienda e lavoratore).
 const CUNEO = [
-  { flag: "🇧🇪", nameEs: "Bélgica", nameIt: "Belgio", v: 52.6 },
-  { flag: "🇩🇪", nameEs: "Alemania", nameIt: "Germania", v: 47.9 },
+  { flag: "🇧🇪", nameEs: "Bélgica", nameIt: "Belgio", v: 52.5 },
+  { flag: "🇩🇪", nameEs: "Alemania", nameIt: "Germania", v: 49.3 },
   { flag: "🇫🇷", nameEs: "Francia", nameIt: "Francia", v: 47.2 },
-  { flag: "🇮🇹", nameEs: "Italia", nameIt: "Italia", v: 47.1, mine: true },
-  { flag: "🇪🇸", nameEs: "España", nameIt: "Spagna", v: 40.6, mine: true },
-  { flag: "🌍", nameEs: "Media OCDE", nameIt: "Media OCSE", v: 34.9, avg: true },
+  { flag: "🇦🇹", nameEs: "Austria", nameIt: "Austria", v: 47.1 },
+  { flag: "🇮🇹", nameEs: "Italia", nameIt: "Italia", v: 45.8, mine: true },
+  { flag: "🇪🇸", nameEs: "España", nameIt: "Spagna", v: 41.4, mine: true },
+  { flag: "🌍", nameEs: "Media OCDE", nameIt: "Media OCSE", v: 35.1, avg: true },
 ];
-// Spagna 2024: come si divide quel 40,6% (OCSE). Mostra la parte "invisibile".
+// Spagna 2025: come si divide quel 41,4% (OCSE). Mostra la parte "invisibile".
 const ES_SPLIT = [
   { esL: "Cotizaciones que paga la EMPRESA", itL: "Contributi che paga l'AZIENDA", v: 23.4, hidden: true },
-  { esL: "IRPF (el que ves en la nómina)", itL: "IRPF (quello che vedi in busta paga)", v: 12.3, hidden: false },
+  { esL: "IRPF (el que ves en la nómina)", itL: "IRPF (quello che vedi in busta paga)", v: 13.1, hidden: false },
   { esL: "Cotizaciones que pagas TÚ", itL: "Contributi che paghi TU", v: 5.0, hidden: false },
 ];
-// Scaglioni IRPEF italiani in vigore (3 aliquote).
+// Scaglioni IRPEF 2026: seconda aliquota scesa dal 35% al 33% (L. 199/2025, Agenzia delle Entrate).
 const IRPEF = [
   { r: "Fino a 28.000 €", a: 23 },
-  { r: "Da 28.001 a 50.000 €", a: 35 },
+  { r: "Da 28.001 a 50.000 €", a: 33 },
   { r: "Oltre 50.000 €", a: 43 },
 ];
 
@@ -51,7 +53,7 @@ function Inner() {
           kicker={t("💼 Impuestos sobre el sueldo · datos OCDE", "💼 Tasse sullo stipendio · dati OCSE")}
           title={t("TU SUELDO:", "IL TUO STIPENDIO:")}
           highlight={t("¿CUÁNTO SE QUEDA EL ESTADO?", "QUANTO SE NE PRENDE LO STATO?")}
-          stat={t("40,6%", "47,1%")}
+          stat={t("41,4%", "45,8%")}
           statLabel={t("de lo que cuestas a tu empresa", "di quello che costi alla tua azienda")}
           accent="#f43f5e"
           accent2="#fbbf24"
@@ -73,8 +75,8 @@ function Inner() {
             "La tua azienda non spende per te quello che c'è scritto nel contratto: spende parecchio di più. Prima ancora di arrivare al tuo «lordo» ha già pagato dei contributi che tu non vedi da nessuna parte. Poi, da quel lordo, ti tolgono i tuoi contributi e l'IRPEF. Quello che avanza è quello che ti arriva.",
           )}</p>
           <p>{t(
-            "Sumando todo, en España el Estado se queda con el 40,6% de lo que costáis a la empresa. En Italia, el 47,1%.",
-            "Sommando tutto, in Italia lo Stato si prende il 47,1% di quello che costi all'azienda. In Spagna il 40,6%.",
+            "Sumando todo, en España el Estado se queda con el 41,4% de lo que costáis a la empresa. En Italia, el 45,8%.",
+            "Sommando tutto, in Italia lo Stato si prende il 45,8% di quello che costi all'azienda. In Spagna il 41,4%.",
           )}</p>
         </SimpleExplainer>
       </div>
@@ -84,8 +86,8 @@ function Inner() {
         <h2 className="text-lg md:text-xl font-semibold">📊 {t("Cuánto se queda el Estado, país por país", "Quanto se ne prende lo Stato, Paese per Paese")}</h2>
         <p className="text-[11px] text-cyan/70 mb-4">
           {t(
-            "Porcentaje del coste laboral que va a impuestos y cotizaciones. Trabajador soltero sin hijos con salario medio, 2024.",
-            "Percentuale del costo del lavoro che va in tasse e contributi. Lavoratore single senza figli con stipendio medio, 2024.",
+            "Porcentaje del coste laboral que va a impuestos y cotizaciones. Trabajador soltero sin hijos con salario medio, 2025.",
+            "Percentuale del costo del lavoro che va in tasse e contributi. Lavoratore single senza figli con stipendio medio, 2025.",
           )}
         </p>
         <ol className="space-y-1.5">
@@ -107,14 +109,14 @@ function Inner() {
           ))}
         </ol>
         <p className="text-[11px] text-muted mt-3">
-          {t("Fuente: ", "Fonte: ")}<a href={FONTI.ocse.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">{t("OCDE · Taxing Wages 2025 (datos 2024)", "OCSE · Taxing Wages 2025 (dati 2024)")}</a>{t(". Italia es el cuarto país de la OCDE con más carga.", ". L'Italia è il quarto Paese OCSE per carico fiscale sul lavoro.")}
+          {t("Fuente: ", "Fonte: ")}<a href={FONTI.ocse.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">{t("OCDE · Taxing Wages 2026 (datos 2025)", "OCSE · Taxing Wages 2026 (dati 2025)")}</a>{t(". Italia es el quinto país de la OCDE con más carga.", ". L'Italia è il quinto Paese OCSE per carico fiscale sul lavoro.")}
         </p>
       </section>
 
       {/* La parte invisibile */}
       <section className="mt-10">
         <h2 className="text-lg md:text-xl font-semibold">🫥 {t("La parte que nunca ves", "La parte che non vedi mai")}</h2>
-        <p className="text-[11px] text-cyan/70 mb-4">{t("Cómo se reparte ese 40,6% en España (OCDE, 2024).", "Come si divide quel 40,6% in Spagna (OCSE, 2024).")}</p>
+        <p className="text-[11px] text-cyan/70 mb-4">{t("Cómo se reparte ese 41,4% en España (OCDE, 2025). La suma da 41,5 por el redondeo.", "Come si divide quel 41,4% in Spagna (OCSE, 2025). La somma fa 41,5 per gli arrotondamenti.")}</p>
         <div className="space-y-2">
           {ES_SPLIT.map((r) => (
             <div key={r.esL} className="glass px-3 py-2.5 flex items-center gap-3">
@@ -142,8 +144,8 @@ function Inner() {
             className="mt-2"
             lang={it ? "it" : "es"}
             text={t(
-              "💼 En España el Estado se queda con el 40,6% de lo que cuestas a tu empresa. Y la parte más grande (23,4%) la paga la empresa: en tu nómina no aparece. 👀 Datos OCDE",
-              "💼 In Italia lo Stato si prende il 47,1% di quello che costi alla tua azienda. E la fetta più grossa la paga l'azienda: in busta paga non la vedi. 👀 Dati OCSE",
+              "💼 En España el Estado se queda con el 41,4% de lo que cuestas a tu empresa. Y la parte más grande (23,4%) la paga la empresa: en tu nómina no aparece. 👀 Datos OCDE",
+              "💼 In Italia lo Stato si prende il 45,8% di quello che costi alla tua azienda. E la fetta più grossa la paga l'azienda: in busta paga non la vedi. 👀 Dati OCSE",
             )}
           />
         </div>
@@ -163,8 +165,9 @@ function Inner() {
             ))}
           </ol>
           <p className="text-[11px] text-muted mt-3">
-            Attenzione all&apos;errore più comune: se guadagni 30.000 € non paghi il 35% su tutto. Paghi il 23% sui primi
-            28.000 e il 35% solo sui 2.000 che restano.
+            Attenzione all&apos;errore più comune: se guadagni 30.000 € non paghi il 33% su tutto. Paghi il 23% sui primi
+            28.000 e il 33% solo sui 2.000 che restano. Aliquote 2026 (L. 199/2025), fonte:{" "}
+            <a href={FONTI.irpef.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">Agenzia delle Entrate</a>.
           </p>
         </section>
       )}
@@ -179,30 +182,15 @@ function Inner() {
       </div>
 
       <ShareBar className="mt-8" lang={it ? "it" : "es"} text={t(
-        "💼 De lo que cuestas a tu empresa, el Estado se queda el 40,6% en España y el 47,1% en Italia (media OCDE: 34,9%). Y la mayor parte no aparece en tu nómina. 👀",
-        "💼 Di quello che costi alla tua azienda, lo Stato si prende il 47,1% in Italia e il 40,6% in Spagna (media OCSE: 34,9%). E la parte più grossa in busta paga non la vedi. 👀",
+        "💼 De lo que cuestas a tu empresa, el Estado se queda el 41,4% en España y el 45,8% en Italia (media OCDE: 35,1%). Y la mayor parte no aparece en tu nómina. 👀",
+        "💼 Di quello che costi alla tua azienda, lo Stato si prende il 45,8% in Italia e il 41,4% in Spagna (media OCSE: 35,1%). E la parte più grossa in busta paga non la vedi. 👀",
       )} />
 
       {/* FAQ dalle domande PAA reali */}
       <section className="mt-10">
         <h2 className="text-lg font-semibold mb-3">{t("Preguntas frecuentes", "Domande frequenti")}</h2>
         <div className="space-y-2.5">
-          {(it
-            ? [
-                { q: "Quante tasse ti tolgono dallo stipendio?", a: "Molte più di quelle che vedi. Sommando IRPEF e contributi (i tuoi e quelli dell'azienda), in Italia lo Stato incassa il 47,1% del costo totale del tuo lavoro: siamo il quarto Paese OCSE, contro una media del 34,9%. Fonte: OCSE, Taxing Wages 2025 (dati 2024)." },
-                { q: "Che percentuale di tasse si paga sullo stipendio?", a: "Dipende da cosa conti. Sul lordo in busta paga ti tolgono i contributi (circa il 9%) e poi l'IRPEF (23%, 35% o 43% a scaglioni). Ma sul costo totale del lavoro, contando anche la parte pagata dall'azienda, si arriva al 47,1%." },
-                { q: "Quanto è il netto di 1.500 euro lordi?", a: "Non esiste una risposta valida per tutti, e diffida di chi te la dà secca: il netto cambia secondo detrazioni, figli a carico e addizionali regionali e comunali, che variano da comune a comune. Per una stima precisa serve un calcolo sulla tua situazione." },
-                { q: "Perché in busta paga non vedo tutto?", a: "Perché una parte grossa la paga l'azienda prima ancora di arrivare al tuo lordo, e in busta paga non compare. In Spagna, dove l'OCSE dà il dettaglio, è il 23,4% del costo del lavoro: più del doppio di quello che paga il lavoratore." },
-                { q: "Come funzionano gli scaglioni IRPEF?", a: "A scaglioni, non tutto insieme: 23% fino a 28.000 €, 35% da 28.001 a 50.000 €, 43% oltre. Se guadagni 30.000 € non paghi il 35% su tutto: paghi il 23% sui primi 28.000 e il 35% solo sui 2.000 rimanenti." },
-              ]
-            : [
-                { q: "¿Cuánto se queda el Estado de mi sueldo?", a: "El 40,6% de lo que le cuestas a tu empresa, sumando IRPF y cotizaciones (las tuyas y las suyas). La media de la OCDE es el 34,9%. Fuente: OCDE, Taxing Wages 2025 (datos 2024)." },
-                { q: "¿Por qué en mi nómina no lo veo todo?", a: "Porque la parte más grande la paga la empresa antes de llegar a tu bruto: el 23,4% del coste laboral. Tú ves el IRPF (12,3%) y tus cotizaciones (5%), pero no esa parte. Datos OCDE 2024 (Taxing Wages 2025)." },
-                { q: "¿Cuánto me van a quitar de 1.500 € brutos?", a: "No hay una respuesta válida para todos, y desconfía de quien te la dé cerrada: el neto cambia según deducciones, hijos y el tramo autonómico de tu comunidad. Para una cifra exacta hace falta calcularlo sobre tu caso." },
-                { q: "¿España está por encima o por debajo de la media?", a: "Por encima: 40,6% frente al 34,9% de media en la OCDE. Aun así, por debajo de Italia (47,1%), Francia (47,2%), Alemania (47,9%) y Bélgica (52,6%)." },
-                { q: "¿Adónde va ese dinero?", a: "Al bote común del Estado: pensiones (la mayor partida), sanidad, educación, y los intereses de la deuda. Las cotizaciones sociales financian sobre todo las pensiones de quienes ya están jubilados." },
-              ]
-          ).map((f, i) => (
+          {(it ? FAQ_IT : FAQ_ES).map((f, i) => (
             <details key={i} className="glass p-4" {...(i === 0 ? { open: true } : {})}>
               <summary className="font-medium cursor-pointer marker:text-cyan">{f.q}</summary>
               <p className="text-sm text-muted mt-2">{f.a}</p>

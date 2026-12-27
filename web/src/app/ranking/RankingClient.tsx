@@ -7,6 +7,9 @@ import HeroBanner from "@/components/HeroBanner";
 import SimpleExplainer from "@/components/SimpleExplainer";
 import { COUNTRIES, type CountryCode } from "@/lib/data";
 import { formatCompact } from "@/lib/format";
+import type { Faq } from "./faq";
+
+type Props = { faqs: { es: Faq[]; it: Faq[] } };
 
 function ranked(p: CountryCode) {
   return Object.values(COUNTRIES[p].regions)
@@ -47,7 +50,7 @@ function Section({ pais, title, flag }: { pais: CountryCode; title: string; flag
   );
 }
 
-function Inner() {
+function Inner({ faqs }: Props) {
   const { locale } = useLocale();
   const it = locale === "it";
   const top = [
@@ -94,6 +97,18 @@ function Inner() {
 
       {it ? [italia, es] : [es, italia]}
 
+      <section className="mt-10">
+        <h2 className="text-lg font-semibold mb-3">{it ? "Domande frequenti" : "Preguntas frecuentes"}</h2>
+        <div className="space-y-2.5">
+          {faqs[it ? "it" : "es"].map((f, i) => (
+            <details key={i} className="glass p-4" {...(i === 0 ? { open: true } : {})}>
+              <summary className="font-medium cursor-pointer marker:text-cyan">{f.q}</summary>
+              <p className="text-sm text-muted mt-2">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
       <p className="mt-10">
         <Link href="/" className="px-5 py-2.5 rounded-full font-medium text-[#05070f] bg-gradient-to-r from-cyan to-violet hover:brightness-110 transition inline-block">
           {it ? "Vedi la mappa interattiva →" : "Ver el mapa interactivo →"}
@@ -107,10 +122,10 @@ function Inner() {
   );
 }
 
-export default function RankingClient() {
+export default function RankingClient({ faqs }: Props) {
   return (
     <LocaleProvider>
-      <Inner />
+      <Inner faqs={faqs} />
     </LocaleProvider>
   );
 }

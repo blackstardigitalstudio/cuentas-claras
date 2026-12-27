@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Aggiornato from "@/components/Aggiornato";
 import DeudaNacionalClient from "./DeudaNacionalClient";
+import { FAQ_ES } from "./faq";
 import { articleLd } from "@/lib/jsonld";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com";
@@ -35,11 +36,7 @@ export const metadata: Metadata = {
 
 const faqLd = {
   "@context": "https://schema.org", "@type": "FAQPage",
-  mainEntity: [
-    { q: "¿Cuánto debe España?", a: "En septiembre de 2026 la deuda pública española era de 1,77 billones de euros (1.767 miles de millones), el 100,3% del PIB: unos 35.400 € por habitante. Es un dato provisional del Banco de España. A cierre de 2025 era de 1.698 miles de millones, el 100,5% del PIB (Eurostat)." },
-    { q: "¿Cuánto debe Italia?", a: "En septiembre de 2026 la deuda pública italiana llegó a 3,21 billones de euros, según Banca d'Italia (dato provisional): unos 54.500 € por habitante. A cierre de 2025 era de 3.097 miles de millones de euros (136,7% del PIB), la segunda más alta de la UE tras Grecia." },
-    { q: "¿Es malo tener deuda?", a: "Un poco es normal; el problema es cuando es demasiada y los intereses se comen parte del presupuesto. La regla europea es no pasar del 60% del PIB." },
-  ].map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  mainEntity: FAQ_ES.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 };
 const breadcrumbLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Cuentas Claras", item: `${SITE}/` }, { "@type": "ListItem", position: 2, name: "Deuda pública nacional", item: `${SITE}/deuda-nacional/` }] };
 

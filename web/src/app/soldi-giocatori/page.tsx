@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import JugadoresClient from "../jugadores/JugadoresClient";
+import { FAQ_IT } from "../jugadores/faq";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com";
 
@@ -35,11 +36,7 @@ export const metadata: Metadata = {
 
 const faqLd = {
   "@context": "https://schema.org", "@type": "FAQPage",
-  mainEntity: [
-    { q: "Qual è il trasferimento più caro della storia?", a: "Neymar, dal Barcellona al PSG nel 2017, per 222 milioni di euro: il PSG pagò la sua clausola di rescissione. Al secondo posto Mbappé (180 milioni, dal Monaco al PSG nel 2018)." },
-    { q: "Quanto guadagna Mbappé o Lamine Yamal?", a: "Non esiste una cifra ufficiale: nessun club pubblica gli stipendi. Le stime di stampa parlano di circa 31 milioni di euro l'anno per Mbappé e circa 16,7 milioni per Lamine Yamal. Sono stime, non dati ufficiali." },
-    { q: "Cos'è una clausola di rescissione?", a: "È l'importo scritto nel contratto che un club dovrebbe pagare per portare via il giocatore contro la volontà del suo club. In LaLiga le grandi stelle hanno la clausola massima: 1.000 milioni di euro." },
-  ].map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  mainEntity: FAQ_IT.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 };
 const breadcrumbLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Cuentas Claras", item: `${SITE}/` }, { "@type": "ListItem", position: 2, name: "Calcio", item: `${SITE}/calcio/` }, { "@type": "ListItem", position: 3, name: "I soldi dei giocatori", item: `${SITE}/soldi-giocatori/` }] };
 

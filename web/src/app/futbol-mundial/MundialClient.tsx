@@ -7,6 +7,7 @@ import HeroBanner from "@/components/HeroBanner";
 import SimpleExplainer from "@/components/SimpleExplainer";
 import { formatCompact } from "@/lib/format";
 import { LEAGUES, LEAGUE_SOURCE, CLUB_REVENUE, REVENUE_SOURCE, REVENUE_SEASON } from "@/data/futbol";
+import { buildFaqs } from "./faq";
 
 function Inner() {
   const { locale } = useLocale();
@@ -66,7 +67,7 @@ function Inner() {
         {[
           { v: formatCompact(richestLeague.revenue, locale), l: it ? `Lega più ricca (${richestLeague.league})` : `Liga más rica (${richestLeague.league})`, c: "#34d399" },
           { v: formatCompact(clubs[0].amount, locale), l: it ? `Club che incassa di più (${clubs[0].club})` : `Club que más ingresa (${clubs[0].club})`, c: "#22d3ee" },
-          { v: `−${formatCompact(Math.abs(worstNet.net), locale)}`, l: it ? `Perde di più (${worstNet.league})` : `La que más pierde (${worstNet.league})`, c: "#f472b6" },
+          { v: `−${formatCompact(Math.abs(worstNet.net), locale)}`, l: it ? `Perde di più tra le 4 (${worstNet.league})` : `La que más pierde de las 4 (${worstNet.league})`, c: "#f472b6" },
         ].map((k) => (
           <div key={k.l} className="glass p-4 text-center">
             <p className="tabular text-lg md:text-2xl font-semibold" style={{ color: k.c }}>{k.v}</p>
@@ -123,20 +124,7 @@ function Inner() {
       <section className="mt-12">
         <h2 className="text-lg font-semibold mb-3">{it ? "Domande frequenti" : "Preguntas frecuentes"}</h2>
         <div className="space-y-2.5">
-          {(it
-            ? [
-                { q: "Qual è il campionato di calcio più ricco del mondo?", a: `La ${richestLeague.league}, con ${formatCompact(richestLeague.revenue, locale)} di ricavi totali: è il campionato dove girano più soldi al mondo. Fonte: ${LEAGUE_SOURCE.name}.` },
-                { q: "Quale club incassa di più al mondo?", a: `Il ${clubs[0].club}, con ${formatCompact(clubs[0].amount, locale)} di ricavi (${REVENUE_SEASON}): l'unico club al mondo sopra il miliardo di euro.` },
-                { q: "«Ricavi» è come il «valore» della squadra?", a: "No. I ricavi sono i soldi che entrano in un anno (biglietti, TV, sponsor). Il «valore» è una stima di mercato diversa, che qui non usiamo: mostriamo solo dati ufficiali di bilancio." },
-                { q: "Le leghe guadagnano o perdono?", a: `Non sempre guadagnano: molte spendono quasi tutto in stipendi. Quella che perde di più è la ${worstNet.league} (${formatCompact(Math.abs(worstNet.net), locale)} di perdita).` },
-              ]
-            : [
-                { q: "¿Qué liga de fútbol es la más rica del mundo?", a: `La ${richestLeague.league}, con ${formatCompact(richestLeague.revenue, locale)} de ingresos totales: es la liga donde más dinero se mueve del mundo. Fuente: ${LEAGUE_SOURCE.name}.` },
-                { q: "¿Qué club ingresa más en el mundo?", a: `El ${clubs[0].club}, con ${formatCompact(clubs[0].amount, locale)} de ingresos (${REVENUE_SEASON}): el único club del mundo por encima de los 1.000 M€.` },
-                { q: "¿«Ingresos» es lo mismo que el «valor» del club?", a: "No. Los ingresos son el dinero que entra en un año (entradas, TV, patrocinios). El «valor» es una estimación de mercado distinta, que aquí no usamos: solo mostramos datos oficiales de las cuentas." },
-                { q: "¿Las ligas ganan o pierden dinero?", a: `No siempre ganan: muchas gastan casi todo en salarios. La que más pierde es la ${worstNet.league} (${formatCompact(Math.abs(worstNet.net), locale)} de pérdidas).` },
-              ]
-          ).map((f, i) => (
+          {buildFaqs(it).map((f, i) => (
             <details key={i} className="glass p-4" {...(i === 0 ? { open: true } : {})}>
               <summary className="font-medium cursor-pointer marker:text-cyan">{f.q}</summary>
               <p className="text-sm text-muted mt-2">{f.a}</p>

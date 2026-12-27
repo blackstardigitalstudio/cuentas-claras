@@ -3,15 +3,9 @@ import Link from "next/link";
 import { LocaleProvider } from "@/i18n/LocaleProvider";
 import SiteNav from "@/components/SiteNav";
 import BulosIntro from "../bulos/BulosIntro";
-import bulos from "@/data/bulos.json";
+import { FAQS, ITEMS, piezas, type Bulo } from "../bulos/faq";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com";
-
-type Bulo = {
-  lang: string; claim: string; verdict: string; reality: string; topic: string;
-  source: { name: string; url: string }; date: string;
-};
-const ITEMS = bulos as Bulo[];
 
 // Versione ITALIANA della pagina sulle bufale sui soldi pubblici.
 export const metadata: Metadata = {
@@ -51,25 +45,26 @@ function verdictColor(v: string): string {
 
 function Card({ b }: { b: Bulo }) {
   const c = verdictColor(b.verdict);
+  const p = piezas(b);
   const es = b.lang === "es";
   return (
     <article className="glass p-4 sm:p-5">
       <div className="flex items-center gap-2 flex-wrap">
-        <span className="text-[11px] font-mono px-2 py-0.5 rounded-full border" style={{ color: c, borderColor: `${c}66`, background: `${c}14` }}>
-          {b.verdict.toUpperCase()}
+        <span className="text-[11px] font-mono uppercase px-2 py-0.5 rounded-full border" style={{ color: c, borderColor: `${c}66`, background: `${c}14` }}>
+          {b.verdict}
         </span>
         <span className="text-[11px] text-muted">{es ? "🇪🇸" : "🇮🇹"} · {b.date}</span>
       </div>
       <p className="mt-2 font-medium leading-snug">
-        <span className="text-muted">{es ? "Se dice: " : "Si dice: "}</span>
-        <span className="line-through decoration-[rgba(255,107,107,0.5)] decoration-1">“{b.claim}”</span>
+        <span className="text-muted">{p.dice}</span>
+        <span className="line-through decoration-[rgba(255,107,107,0.5)] decoration-1">{p.claim}</span>
       </p>
       <p className="mt-2 text-sm">
-        <span className="text-green font-semibold">{es ? "La realidad: " : "La realtà: "}</span>
+        <span className="text-green font-semibold">{p.realidad}</span>
         <span className="text-fg/85">{b.reality}</span>
       </p>
       <p className="mt-2 text-[11px] text-muted">
-        {es ? "Verificado por " : "Verificato da "}
+        {p.verificado}
         <a href={b.source.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">{b.source.name}</a>
       </p>
     </article>
@@ -84,11 +79,7 @@ export default function BufalePage() {
   const faqLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: ITEMS.map((b) => ({
-      "@type": "Question",
-      name: (b.lang === "es" ? "¿Es verdad que " : "È vero che ") + b.claim.replace(/\.$/, "") + "?",
-      acceptedAnswer: { "@type": "Answer", text: `${b.verdict}. ${b.reality} (${b.lang === "es" ? "Verificado por" : "Verificato da"} ${b.source.name}.)` },
-    })),
+    mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
   };
   const breadcrumbLd = {
     "@context": "https://schema.org",

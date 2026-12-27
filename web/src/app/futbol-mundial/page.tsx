@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { formatCompact } from "@/lib/format";
 import { LEAGUES, CLUB_REVENUE } from "@/data/futbol";
 import MundialClient from "./MundialClient";
+import { buildFaqs } from "./faq";
 import { articleLd, FONTI } from "@/lib/jsonld";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com";
@@ -38,10 +39,7 @@ export const metadata: Metadata = {
 
 const faqLd = {
   "@context": "https://schema.org", "@type": "FAQPage",
-  mainEntity: [
-    { q: "¿Qué liga de fútbol es la más rica del mundo?", a: `La ${leagues[0].league}, con unos ${formatCompact(leagues[0].revenue)} de ingresos totales, por delante de ${leagues[1].league} (${formatCompact(leagues[1].revenue)}).` },
-    { q: "¿Qué club de fútbol ingresa más del mundo?", a: `El ${clubs[0].club}, con ${formatCompact(clubs[0].amount)} (temporada 2024/25, Deloitte), único club del mundo por encima de los 1.000 M€.` },
-  ].map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  mainEntity: buildFaqs(false).map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 };
 const breadcrumbLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Cuentas Claras", item: `${SITE}/` }, { "@type": "ListItem", position: 2, name: "Fútbol", item: `${SITE}/futbol/` }, { "@type": "ListItem", position: 3, name: "Fútbol mundial", item: `${SITE}/futbol-mundial/` }] };
 

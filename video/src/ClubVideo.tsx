@@ -70,7 +70,9 @@ export const ClubVideo: React.FC<{ slug: string }> = ({ slug }) => {
   if (c.revenue) rows.push({ label: "Ingresos / año", value: c.revenue, hint: "lo que factura el club", accent: GREEN });
   if (c.wageBill) rows.push({ label: "Salarios", value: c.wageBill, hint: "coste de la plantilla", accent: CYAN });
   if (c.limite) rows.push({ label: "Límite salarial", value: c.limite, hint: "tope LaLiga en plantilla", accent: VIOLET });
-  if (c.debt) rows.push({ label: `Deuda (${c.debt.kind})`, value: c.debt.amount, hint: `a ${c.debt.year}`, accent: ORANGE });
+  if (c.debt) rows.push({ label: `Deuda (${c.debt.kind})`, value: c.debt.amount, hint: `a ${c.debt.year}${c.debt.sin ? ` · ${c.debt.sin.es}` : ""}`, accent: ORANGE });
+  // Lo que el club deja fuera de su deuda (el estadio del Real Madrid) va siempre al lado.
+  if (c.debt?.aparte) rows.push({ label: c.debt.aparte.es, value: c.debt.aparte.amount, hint: "lo que queda por pagar", accent: ORANGE });
 
   const league = c.league === "laliga" ? "LaLiga · España" : "Serie A · Italia";
 

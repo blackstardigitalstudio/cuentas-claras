@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import JugadoresClient from "./JugadoresClient";
+import { FAQ_ES } from "./faq";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com";
 
@@ -33,11 +34,7 @@ export const metadata: Metadata = {
 
 const faqLd = {
   "@context": "https://schema.org", "@type": "FAQPage",
-  mainEntity: [
-    { q: "¿Cuál es el fichaje más caro de la historia?", a: "Neymar, del Barcelona al PSG en 2017, por 222 millones de euros. En segundo lugar, Mbappé (180 mln, del Mónaco al PSG en 2018)." },
-    { q: "¿Cuánto gana Mbappé, Vinícius o Lamine Yamal?", a: "No hay cifra oficial: ningún club publica los sueldos. Las estimaciones de prensa hablan de ~31 mln €/año para Mbappé, ~32 mln para Vinícius y ~16,7 mln para Lamine Yamal. Son estimaciones, no datos oficiales." },
-    { q: "¿Qué es una cláusula de rescisión?", a: "El importe del contrato que un club tendría que pagar para llevarse al jugador contra la voluntad de su club. En LaLiga las grandes estrellas tienen la cláusula máxima: 1.000 millones de euros." },
-  ].map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  mainEntity: FAQ_ES.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 };
 const breadcrumbLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Cuentas Claras", item: `${SITE}/` }, { "@type": "ListItem", position: 2, name: "Fútbol", item: `${SITE}/futbol/` }, { "@type": "ListItem", position: 3, name: "Jugadores", item: `${SITE}/jugadores/` }] };
 

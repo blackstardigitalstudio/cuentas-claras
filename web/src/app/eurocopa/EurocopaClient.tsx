@@ -6,6 +6,7 @@ import SiteNav from "@/components/SiteNav";
 import HeroBanner from "@/components/HeroBanner";
 import SimpleExplainer from "@/components/SimpleExplainer";
 import ShareBar from "@/components/ShareBar";
+import { FAQ_ES, FAQ_IT } from "./faq";
 
 // Cifras OFICIALES de la UEFA — EURO 2024 (la última disputada, ganada por España).
 // En euros. Fuente: UEFA (sistema de reparto confirmado).
@@ -126,20 +127,7 @@ function Inner() {
       <section className="mt-10">
         <h2 className="text-lg font-semibold mb-3">{t("Preguntas frecuentes", "Domande frequenti")}</h2>
         <div className="space-y-2.5">
-          {(it
-            ? [
-                { q: "Quanto ha guadagnato la Spagna vincendo Euro 2024?", a: "Fino a 28,25 milioni di euro: 9,25 per partecipare, più le vittorie (1 mln l'una), gli ottavi (1,5), i quarti (2,5), la semifinale (4) e 8 milioni per aver vinto la finale. Cifre ufficiali UEFA." },
-                { q: "Qual è il montepremi totale degli Europei?", a: "331 milioni di euro, ripartiti tra le 24 nazionali (Euro 2024), come a Euro 2020." },
-                { q: "Quanto si prende solo per partecipare agli Europei?", a: "9,25 milioni di euro a nazionale. Poi si aggiungono 1 milione per ogni vittoria nei gironi e 500.000 € per ogni pareggio." },
-                { q: "Quando sono i prossimi Europei?", a: "Euro 2028, nel Regno Unito e in Irlanda. La UEFA non ha ancora comunicato i premi." },
-              ]
-            : [
-                { q: "¿Cuánto ganó España al ganar la Eurocopa 2024?", a: "Hasta 28,25 millones de euros: 9,25 por participar, más las victorias (1 mln cada una), los octavos (1,5), los cuartos (2,5), la semifinal (4) y 8 millones por ganar la final. Cifras oficiales UEFA." },
-                { q: "¿Cuál es el premio total de la Eurocopa?", a: "331 millones de euros, repartidos entre las 24 selecciones (Euro 2024), lo mismo que en la Euro 2020." },
-                { q: "¿Cuánto se cobra solo por participar en la Eurocopa?", a: "9,25 millones de euros por selección. Luego se suman 1 millón por cada victoria en la fase de grupos y 500.000 € por cada empate." },
-                { q: "¿Cuándo es la próxima Eurocopa?", a: "La Euro 2028, en Reino Unido e Irlanda. La UEFA todavía no ha comunicado los premios." },
-              ]
-          ).map((f, i) => (
+          {(it ? FAQ_IT : FAQ_ES).map((f, i) => (
             <details key={i} className="glass p-4" {...(i === 0 ? { open: true } : {})}>
               <summary className="font-medium cursor-pointer marker:text-cyan">{f.q}</summary>
               <p className="text-sm text-muted mt-2">{f.a}</p>

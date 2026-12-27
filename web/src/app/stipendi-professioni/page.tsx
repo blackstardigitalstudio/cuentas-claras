@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ProfesionesClient from "../sueldos-profesiones/ProfesionesClient";
+import { FAQ_IT } from "../sueldos-profesiones/faq";
 import { articleLd, FONTI } from "@/lib/jsonld";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com";
@@ -36,11 +37,7 @@ export const metadata: Metadata = {
 
 const faqLd = {
   "@context": "https://schema.org", "@type": "FAQPage",
-  mainEntity: [
-    { q: "Quanto guadagna un medico in Italia?", a: "Un medico del SSN parte da circa 60.000 € lordi l'anno, sale a 80.000 € e oltre con l'anzianità, e i primari arrivano a circa 110.000 €. Varia molto secondo regione, anzianità e ruolo." },
-    { q: "Quanto guadagna un infermiere?", a: "Intorno a 28.000 € lordi l'anno (CCNL Sanità: base circa 25.000 € più le voci accessorie). Cresce con l'anzianità." },
-    { q: "Quanto guadagna un insegnante?", a: "Circa 30.000 € lordi l'anno per un insegnante di ruolo, con aumenti legati all'anzianità di servizio." },
-  ].map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  mainEntity: FAQ_IT.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 };
 const breadcrumbLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Cuentas Claras", item: `${SITE}/` }, { "@type": "ListItem", position: 2, name: "Italia", item: `${SITE}/italia/` }, { "@type": "ListItem", position: 3, name: "Stipendi delle professioni", item: `${SITE}/stipendi-professioni/` }] };
 

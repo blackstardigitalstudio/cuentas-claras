@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import BenzinaClient from "./BenzinaClient";
+import { FAQ_IT } from "./faq";
 import { articleLd, FONTI } from "@/lib/jsonld";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com";
@@ -34,12 +35,7 @@ export const metadata: Metadata = {
 
 const faqLd = {
   "@context": "https://schema.org", "@type": "FAQPage",
-  mainEntity: [
-    { q: "Quanto guadagna lo Stato su un litro di benzina?", a: "Su un litro pagato 1,80 € lo Stato incassa circa 1,00 €: 0,6729 € di accisa più circa 0,32 € di IVA. È circa il 55% del prezzo." },
-    { q: "Quali sono le tasse che si pagano sulla benzina?", a: "Due: l'accisa, una tassa fissa per ogni litro (0,6729 € dal 2026), e l'IVA al 22%. L'IVA si calcola sul prezzo che comprende già l'accisa: paghi una tassa anche sopra un'altra tassa." },
-    { q: "Quanto costerebbe la benzina senza le accise?", a: "Un litro pagato 1,80 € costerebbe circa 0,98 €: togliendo l'accisa si risparmia sia l'accisa sia l'IVA calcolata su di essa." },
-    { q: "Dove finiscono i soldi delle accise?", a: "Nel bilancio dello Stato, come ogni altra tassa: servono a pagare sanità, scuola, pensioni e interessi sul debito. Non sono vincolati a un uso specifico." },
-  ].map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  mainEntity: FAQ_IT.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 };
 const breadcrumbLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Cuentas Claras", item: `${SITE}/` }, { "@type": "ListItem", position: 2, name: "Tasse sulla benzina", item: `${SITE}/tasse-benzina/` }] };
 
@@ -49,7 +45,7 @@ const artLd = articleLd({
   headline: (metadata.title as string) || "Accise e IVA sui carburanti",
   lang: "it",
   url: `https://www.cuentas-clara.com/tasse-benzina/`,
-  source: FONTI.irpef,
+  source: FONTI.accise,
   about: "Accise e IVA sui carburanti",
 });
 

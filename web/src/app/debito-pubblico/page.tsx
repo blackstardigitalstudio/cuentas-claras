@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Aggiornato from "@/components/Aggiornato";
 import DeudaNacionalClient from "../deuda-nacional/DeudaNacionalClient";
+import { FAQ_IT } from "../deuda-nacional/faq";
 import { articleLd } from "@/lib/jsonld";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com";
@@ -37,11 +38,7 @@ export const metadata: Metadata = {
 
 const faqLd = {
   "@context": "https://schema.org", "@type": "FAQPage",
-  mainEntity: [
-    { q: "Quanto deve lo Stato italiano?", a: "A settembre 2026 il debito pubblico italiano era di 3.211,6 miliardi di euro (Banca d'Italia, dato provvisorio): circa 54.500 € per ogni abitante. A fine 2025 era di 3.097 miliardi, pari al 136,7% del PIL: il secondo più alto dell'Unione Europea dopo la Grecia. Fonte: Istat, Banca d'Italia, Eurostat." },
-    { q: "È un male avere debito?", a: "Un po' di debito è normale. Il problema è quando è troppo: gli interessi da pagare ogni anno si mangiano una fetta del bilancio, soldi che non vanno a scuole, sanità o strade. La regola europea è non superare il 60% del PIL." },
-    { q: "Chi presta questi soldi allo Stato?", a: "Investitori che comprano i titoli di Stato (i BTP): banche, fondi, risparmiatori e altri Paesi. Lo Stato promette di restituire con gli interessi." },
-  ].map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  mainEntity: FAQ_IT.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 };
 const breadcrumbLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Cuentas Claras", item: `${SITE}/` }, { "@type": "ListItem", position: 2, name: "Italia", item: `${SITE}/italia/` }, { "@type": "ListItem", position: 3, name: "Debito pubblico", item: `${SITE}/debito-pubblico/` }] };
 

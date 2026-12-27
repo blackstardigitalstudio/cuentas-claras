@@ -1,5 +1,6 @@
 "use client";
 
+import { buildFaqs } from "./faq";
 import Link from "next/link";
 import { LocaleProvider, useLocale } from "@/i18n/LocaleProvider";
 import SiteNav from "@/components/SiteNav";
@@ -25,7 +26,6 @@ function Inner({ upcoming = [] }: { upcoming?: Partita[] }) {
   const revenuesEs = revenues.filter((c) => c.country === "es");
   const debts = [...CLUB_DEBT].sort((a, b) => (a.kind === "caja" ? -1 : b.amount - a.amount));
   const topDebt = [...CLUB_DEBT].sort((a, b) => b.amount - a.amount)[0];
-  const topNetIt = [...CLUB_DEBT].filter((d) => d.country === "it" && d.kind === "neta").sort((a, b) => b.amount - a.amount)[0];
   const maxD = Math.max(...CLUB_DEBT.filter((d) => d.kind !== "caja").map((d) => d.amount));
   const debtsEs = debts.filter((d) => d.country === "es");
   const debtsIt = debts.filter((d) => d.country === "it");
@@ -320,22 +320,7 @@ function Inner({ upcoming = [] }: { upcoming?: Partita[] }) {
       <section className="mt-12">
         <h2 className="text-lg font-semibold mb-3">{t("Preguntas frecuentes", "Domande frequenti")}</h2>
         <div className="space-y-2.5">
-          {(it
-            ? [
-                { q: "Qual è il club di LaLiga che può spendere di più per la rosa?", a: `Il Real Madrid, con un tetto salariale di ${formatEuro(LALIGA_LCPD[0].amount)} nel ${LALIGA_LCPD_SEASON}, davanti a FC Barcelona (${formatEuro(LALIGA_LCPD[1].amount)}) e Atlético de Madrid (${formatEuro(LALIGA_LCPD[2].amount)}). È il tetto fissato dalla LaLiga, non quello che spendono davvero.` },
-                { q: "Cos'è il tetto salariale della LaLiga?", a: "È la spesa massima che la LaLiga autorizza a ogni club per la rosa (stipendi, ammortamenti dei cartellini, ecc.), in base a ricavi e debiti. La LaLiga lo pubblica ufficialmente ogni stagione." },
-                { q: "Quale club incassa di più in Spagna e Italia?", a: `Il Real Madrid, con circa ${formatCompact(revenues[0].amount, locale)} di ricavi nel ${REVENUE_SEASON} (Deloitte), unico club al mondo sopra il miliardo. In Italia guida l'Inter (${formatCompact(CLUB_REVENUE.find((c) => c.club === "Inter")!.amount, locale)}).` },
-                { q: "Quale club ha più debito?", a: `Per debito finanziario lordo, il ${topDebt.club} (${formatCompact(topDebt.amount, locale)}, il più alto tra i club che seguiamo). In Italia la ${topNetIt.club} guida il debito netto (${formatCompact(topNetIt.amount, locale)}). Dati dai bilanci 2024/25.` },
-                { q: "Da dove arrivano questi dati?", a: "Solo da fonti ufficiali e verificabili: il tetto salariale dalla LaLiga; i ricavi dalla Deloitte Football Money League; il debito dai bilanci di ogni club. Niente valori di mercato né stipendi stimati." },
-              ]
-            : [
-                { q: "¿Cuál es el club de LaLiga que más puede gastar en su plantilla?", a: `El Real Madrid, con un límite de coste de plantilla de ${formatEuro(LALIGA_LCPD[0].amount)} en ${LALIGA_LCPD_SEASON}, seguido del FC Barcelona (${formatEuro(LALIGA_LCPD[1].amount)}) y el Atlético de Madrid (${formatEuro(LALIGA_LCPD[2].amount)}). Es el tope que fija LaLiga, no lo que efectivamente gastan.` },
-                { q: "¿Qué es el límite de coste de plantilla de LaLiga?", a: "Es el gasto máximo que LaLiga autoriza a cada club para su plantilla deportiva (salarios, fichajes amortizados, etc.), según sus ingresos y deudas. Lo publica LaLiga de forma oficial cada temporada." },
-                { q: "¿Qué club de fútbol ingresa más en España e Italia?", a: `El Real Madrid, con unos ${formatCompact(revenues[0].amount, locale)} de ingresos en ${REVENUE_SEASON} (Deloitte), único club del mundo por encima de los 1.000 M€. En Italia lidera el Inter (${formatCompact(CLUB_REVENUE.find((c) => c.club === "Inter")!.amount, locale)}).` },
-                { q: "¿Qué club tiene más deuda?", a: `Por deuda financiera bruta, el ${topDebt.club} (${formatCompact(topDebt.amount, locale)}, la mayor entre los clubes que seguimos). En Italia, la ${topNetIt.club} lidera la deuda neta (${formatCompact(topNetIt.amount, locale)}). Datos de las cuentas anuales 2024/25.` },
-                { q: "¿De dónde salen estos datos?", a: "Solo de fuentes oficiales y verificables: el límite salarial lo publica LaLiga; los ingresos, la Deloitte Football Money League; la deuda, las cuentas de cada club. No usamos valores de mercado ni sueldos estimados." },
-              ]
-          ).map((f, i) => (
+          {buildFaqs(it).map((f, i) => (
             <details key={i} className="glass p-4" {...(i === 0 ? { open: true } : {})}>
               <summary className="font-medium cursor-pointer marker:text-cyan">{f.q}</summary>
               <p className="text-sm text-muted mt-2">{f.a}</p>

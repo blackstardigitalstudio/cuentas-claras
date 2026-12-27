@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { formatCompact } from "@/lib/format";
 import { LEAGUES, CLUB_REVENUE } from "@/data/futbol";
 import MundialClient from "../futbol-mundial/MundialClient";
+import { buildFaqs } from "../futbol-mundial/faq";
 import { articleLd, FONTI } from "@/lib/jsonld";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com";
@@ -40,10 +41,7 @@ export const metadata: Metadata = {
 
 const faqLd = {
   "@context": "https://schema.org", "@type": "FAQPage",
-  mainEntity: [
-    { q: "Qual è il campionato di calcio più ricco del mondo?", a: `La ${leagues[0].league}, con circa ${formatCompact(leagues[0].revenue, "it")} di ricavi totali, davanti a ${leagues[1].league} (${formatCompact(leagues[1].revenue, "it")}).` },
-    { q: "Qual è il club di calcio che incassa di più al mondo?", a: `Il ${clubs[0].club}, con ${formatCompact(clubs[0].amount, "it")} (stagione 2024/25, Deloitte): l'unico club al mondo sopra il miliardo di euro.` },
-  ].map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  mainEntity: buildFaqs(true).map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 };
 const breadcrumbLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Cuentas Claras", item: `${SITE}/` }, { "@type": "ListItem", position: 2, name: "Calcio", item: `${SITE}/calcio/` }, { "@type": "ListItem", position: 3, name: "Calcio mondiale", item: `${SITE}/calcio-mondiale/` }] };
 

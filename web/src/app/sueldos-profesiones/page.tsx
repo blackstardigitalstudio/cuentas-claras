@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ProfesionesClient from "./ProfesionesClient";
+import { FAQ_ES } from "./faq";
 import { articleLd, FONTI } from "@/lib/jsonld";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com";
@@ -34,11 +35,7 @@ export const metadata: Metadata = {
 
 const faqLd = {
   "@context": "https://schema.org", "@type": "FAQPage",
-  mainEntity: [
-    { q: "¿Cuánto gana un médico?", a: "En España la media en la sanidad pública ronda los 54.000 € brutos al año (de 35.000 a más de 100.000 según antigüedad). En Italia empieza sobre 60.000 € y los jefes llegan a ~110.000 €." },
-    { q: "¿Cuánto gana un enfermero?", a: "Alrededor de 28.000-29.000 € brutos al año, tanto en España como en Italia. Sube con la antigüedad." },
-    { q: "¿Cuánto gana un profesor?", a: "En España 30.000-38.000 € brutos al año según la comunidad; en Italia unos 30.000 € de funcionario de carrera. Cifras típicas, no fijas." },
-  ].map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  mainEntity: FAQ_ES.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 };
 const breadcrumbLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Cuentas Claras", item: `${SITE}/` }, { "@type": "ListItem", position: 2, name: "Sueldos de profesiones públicas", item: `${SITE}/sueldos-profesiones/` }] };
 

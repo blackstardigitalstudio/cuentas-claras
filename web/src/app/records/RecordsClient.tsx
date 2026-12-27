@@ -8,9 +8,10 @@ import SimpleExplainer from "@/components/SimpleExplainer";
 import ShareBar from "@/components/ShareBar";
 import { formatEuro } from "@/lib/format";
 import type { Rec } from "./records-data";
+import type { Faq } from "./faq";
 
 type CountryData = { records: Rec[]; noDebt: number };
-type Props = { data: { es: CountryData; it: CountryData } };
+type Props = { data: { es: CountryData; it: CountryData }; faqs: { es: Faq[]; it: Faq[] } };
 
 const LABELS: Record<string, { es: [string, string]; it: [string, string]; emoji: string; accent: string }> = {
   salary: { emoji: "💰", accent: "#a5b4fc", es: ["El alcalde mejor pagado", "cobra al año"], it: ["Il sindaco più pagato", "guadagna all'anno"] },
@@ -58,7 +59,7 @@ function CountrySection({ code, cd }: { code: "es" | "it"; cd: CountryData }) {
   );
 }
 
-function Inner({ data }: Props) {
+function Inner({ data, faqs }: Props) {
   const { locale } = useLocale();
   const it = locale === "it";
   return (
@@ -97,6 +98,18 @@ function Inner({ data }: Props) {
 
         <ShareBar className="mt-6" text={it ? "🏆 I record dei soldi pubblici: il sindaco più pagato, la città più indebitata… 👀 dati ufficiali" : "🏆 Los récords del dinero público: el alcalde mejor pagado, la ciudad más endeudada… 👀 datos oficiales"} />
 
+        <section className="mt-10">
+          <h2 className="text-lg font-semibold mb-3">{it ? "Domande frequenti" : "Preguntas frecuentes"}</h2>
+          <div className="space-y-2.5">
+            {faqs[it ? "it" : "es"].map((f, i) => (
+              <details key={i} className="glass p-4" {...(i === 0 ? { open: true } : {})}>
+                <summary className="font-medium cursor-pointer marker:text-cyan">{f.q}</summary>
+                <p className="text-sm text-muted mt-2">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
         <nav className="mt-10 pt-6 border-t border-[var(--panel-border)] flex flex-wrap gap-2">
           {[
             { href: it ? "/stipendi-sindaci/" : "/sueldos-alcaldes/", t: it ? "Stipendi dei sindaci" : "Sueldos de alcaldes" },
@@ -123,10 +136,10 @@ function Inner({ data }: Props) {
   );
 }
 
-export default function RecordsClient({ data, locale }: Props & { locale?: "es" | "it" }) {
+export default function RecordsClient({ data, faqs, locale }: Props & { locale?: "es" | "it" }) {
   return (
     <LocaleProvider force={locale}>
-      <Inner data={data} />
+      <Inner data={data} faqs={faqs} />
     </LocaleProvider>
   );
 }

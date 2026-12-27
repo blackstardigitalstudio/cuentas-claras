@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import FutbolClient from "../futbol/FutbolClient";
+import { buildFaqs } from "../futbol/faq";
 import { upcomingMatches } from "@/data/partite";
 import { articleLd, FONTI } from "@/lib/jsonld";
 
@@ -37,11 +38,7 @@ export const metadata: Metadata = {
 
 const faqLd = {
   "@context": "https://schema.org", "@type": "FAQPage",
-  mainEntity: [
-    { q: "Quale club di calcio incassa di più in Italia?", a: "L'Inter, con circa 552,6 milioni di euro di ricavi nella stagione 2024/25, davanti a Juventus (439,8 milioni) e Milan (438,6 milioni). Dati dai bilanci depositati." },
-    { q: "Quale club ha più debito?", a: "Per debito finanziario lordo il FC Barcelona, il più alto d'Europa. In Italia la Juventus guida il debito finanziario netto. Dati dai bilanci 2024/25." },
-    { q: "Da dove arrivano questi dati?", a: "Solo da fonti ufficiali e verificabili: il tetto salariale dalla LaLiga, i ricavi dalla Deloitte Football Money League, il debito dai bilanci di ogni club. Niente valori di mercato né stipendi stimati dei giocatori." },
-  ].map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  mainEntity: buildFaqs(true).map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 };
 const breadcrumbLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Cuentas Claras", item: `${SITE}/` }, { "@type": "ListItem", position: 2, name: "Calcio", item: `${SITE}/calcio/` }] };
 

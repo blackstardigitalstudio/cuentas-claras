@@ -30,7 +30,7 @@ const DATA = {
   // diciembre (antes: city-extras.ts y rankings-es.json, 2026-11-12).
   ciudades: HOY_LOTE,
   // Comparaciones "A vs B": datos de ciudad (city-extras.ts, rankings-es.json).
-  comparaciones: "2026-11-12",
+  comparaciones: "2026-12-27",
   // Sueldo del alcalde por tamaño (ES): sueldo-alcalde/ y fasce-sindaci.ts.
   tramosEs: "2026-12-26",
   // Stipendio del sindaco per fascia (IT): FasciaClient.tsx toccato a dicembre.
@@ -42,7 +42,7 @@ const DATA = {
 // Páginas temáticas: { ruta: fecha }. Si una ruta no está aquí, va sin lastmod.
 const PAGINAS: Record<string, string> = {
   "/italia/": HOY_LOTE,
-  "/ranking/": "2026-11-12", // usa rankings-es.json
+  "/ranking/": "2026-12-27", // usa rankings-es.json
   "/sueldos-alcaldes/": "2026-12-26",
   "/stipendi-sindaci/": "2026-12-15",
   "/sueldos-politicos/": "2026-12-26",
@@ -69,11 +69,11 @@ const PAGINAS: Record<string, string> = {
   "/quanto-costano-le-elezioni/": "2026-12-15",
   "/cuanto-cuesta-el-carnaval/": "2026-12-24",
   "/quanto-costa-il-carnevale/": "2026-12-24",
-  "/sueldos-profesiones/": HOY_LOTE,
-  "/stipendi-professioni/": HOY_LOTE,
+  "/sueldos-profesiones/": "2026-12-27",
+  "/stipendi-professioni/": "2026-12-27",
   "/deuda-municipios/": "2026-12-26",
-  "/deuda-nacional/": HOY_LOTE,
-  "/debito-pubblico/": HOY_LOTE,
+  "/deuda-nacional/": "2026-12-27",
+  "/debito-pubblico/": "2026-12-27",
   "/fondos-europeos/": HOY_LOTE,
   "/fondi-europei-pnrr/": HOY_LOTE,
   "/spesa-comuni/": HOY_LOTE,
@@ -82,8 +82,8 @@ const PAGINAS: Record<string, string> = {
   "/dove-vanno-i-soldi-pubblici/": "2026-10-21",
   "/cuanto-cobra-un-concejal/": "2026-12-26",
   "/quanto-guadagna-un-consigliere-comunale/": "2026-12-27",
-  "/records/": HOY_LOTE,
-  "/record-soldi-pubblici/": HOY_LOTE,
+  "/records/": "2026-12-27",
+  "/record-soldi-pubblici/": "2026-12-27",
   "/comparar/": "2026-10-04",
   "/confronta/": "2026-10-21",
   "/bulos/": "2026-10-21", // bulos.json
@@ -91,10 +91,10 @@ const PAGINAS: Record<string, string> = {
   "/quien-lo-hace/": "2026-12-15", // enlace a /metodologia/
   "/chi-lo-fa/": "2026-12-15",
   // /widget/crea/: sin historial en git todavía → sin lastmod.
-  "/futbol/": "2026-12-26",
-  "/calcio/": "2026-12-26",
-  "/futbol-mundial/": HOY_LOTE,
-  "/calcio-mondiale/": HOY_LOTE,
+  "/futbol/": "2026-12-27",
+  "/calcio/": "2026-12-27",
+  "/futbol-mundial/": "2026-12-27",
+  "/calcio-mondiale/": "2026-12-27",
   "/deuda-clubes-futbol/": "2026-12-26",
   "/debito-club-calcio/": "2026-12-26",
   "/mundial-2026/": HOY_LOTE,
@@ -102,20 +102,20 @@ const PAGINAS: Record<string, string> = {
   "/champions-league/": "2026-12-26",
   "/premi-champions-league/": "2026-12-26",
   "/eurocopa/": HOY_LOTE,
-  "/premi-europei/": HOY_LOTE,
-  "/jugadores/": HOY_LOTE,
-  "/soldi-giocatori/": HOY_LOTE,
-  "/sueldos-motogp/": "2026-08-26",
-  "/stipendi-motogp/": "2026-08-26",
-  "/tasse-benzina/": "2026-08-26",
+  "/premi-europei/": "2026-12-27",
+  "/jugadores/": "2026-12-27",
+  "/soldi-giocatori/": "2026-12-27",
+  "/sueldos-motogp/": "2026-12-27",
+  "/stipendi-motogp/": "2026-12-27",
+  "/tasse-benzina/": "2026-12-27",
   "/spesa-sanita/": "2026-12-27",
   "/gasto-sanidad/": "2026-12-27",
   "/spese-militari/": "2026-12-27",
   "/gasto-militar/": "2026-12-27",
   "/spesa-pensioni/": "2026-12-27",
   "/gasto-pensiones/": "2026-12-27",
-  "/tasse-stipendio/": HOY_LOTE,
-  "/impuestos-sueldo/": HOY_LOTE,
+  "/tasse-stipendio/": "2026-12-27",
+  "/impuestos-sueldo/": "2026-12-27",
 };
 
 // Las que cambian con cada refresco de noticias (cron cada 2 h).

@@ -27,7 +27,7 @@ import { INPS_2025, SS_NOV_2026, SS_GASTO_2025 } from "./fonti";
 //      pensión media del sistema 1.379,1 € (+4,7%), de jubilación 1.580,6 € (+4,6%).
 // OCSE, Pensions at a Glance 2025: Italia intorno al 16% del PIL, seconda dopo la Grecia.
 const IT_TOT = 372450; // milioni €
-const IT_SANITA = 148522; // per il confronto: quanto costa la sanità in Italia
+const IT_SANITA = 148836; // per il confronto: quanto costa la sanità in Italia
 
 function Inner() {
   const { locale } = useLocale();
@@ -157,8 +157,8 @@ function Inner() {
         <h2 className="text-lg font-semibold mb-2">😮 {t("Para que te hagas una idea", "Per farti un'idea")}</h2>
         <p className="text-sm text-muted">
           {t(
-            `En Italia las pensiones cuestan ${volte} veces toda la sanidad pública: 372.450 M€ en 2025 frente a 148.522 M€ previstos para la sanidad en 2026. Es, con diferencia, la mayor partida de gasto público del país.`,
-            `In Italia le pensioni costano ${volte} volte tutta la sanità pubblica: 372,5 miliardi nel 2025 contro i 148,5 previsti per la sanità nel 2026. È di gran lunga la voce di spesa pubblica più grande del Paese.`,
+            `En Italia las pensiones cuestan ${volte} veces toda la sanidad pública: 372.450 M€ en 2025 frente a 148.836 M€ previstos para la sanidad en 2026. Es, con diferencia, la mayor partida de gasto público del país.`,
+            `In Italia le pensioni costano ${volte} volte tutta la sanità pubblica: 372,5 miliardi nel 2025 contro i 148,8 previsti per la sanità nel 2026. È di gran lunga la voce di spesa pubblica più grande del Paese.`,
           )}
         </p>
         <ShareFact

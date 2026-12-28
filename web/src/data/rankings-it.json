@@ -16,7 +16,7 @@
    "name": "Milano",
    "slug": "milano",
    "gastos": 4401642341,
-   "pop": 1371498
+   "pop": 1371499
   },
   {
    "name": "Torino",
@@ -34,7 +34,7 @@
    "name": "Bologna",
    "slug": "bologna",
    "gastos": 1487999998,
-   "pop": 391686
+   "pop": 390841
   },
   {
    "name": "Genova",
@@ -112,7 +112,7 @@
    "name": "Cagliari",
    "slug": "cagliari",
    "gastos": 350476674,
-   "pop": 0
+   "pop": 146692
   },
   {
    "name": "Bolzano",
@@ -198,9 +198,9 @@
   {
    "name": "Bologna",
    "slug": "bologna",
-   "perCapita": 3799,
+   "perCapita": 3807,
    "gastos": 1487999998,
-   "pop": 391686
+   "pop": 390841
   },
   {
    "name": "Venezia",
@@ -214,7 +214,7 @@
    "slug": "milano",
    "perCapita": 3209,
    "gastos": 4401642341,
-   "pop": 1371498
+   "pop": 1371499
   },
   {
    "name": "Bolzano",
@@ -250,6 +250,13 @@
    "perCapita": 2410,
    "gastos": 6621545232,
    "pop": 2747290
+  },
+  {
+   "name": "Cagliari",
+   "slug": "cagliari",
+   "perCapita": 2389,
+   "gastos": 350476674,
+   "pop": 146692
   },
   {
    "name": "Pordenone",
@@ -390,13 +397,6 @@
    "perCapita": 1805,
    "gastos": 391745735,
    "pop": 217033
-  },
-  {
-   "name": "Lecco",
-   "slug": "lecco",
-   "perCapita": 1760,
-   "gastos": 82949311,
-   "pop": 47125
   }
  ],
  "lowPerCapita": [

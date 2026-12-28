@@ -30,7 +30,7 @@ const DATA = {
   // diciembre (antes: city-extras.ts y rankings-es.json, 2026-11-12).
   ciudades: HOY_LOTE,
   // Comparaciones "A vs B": datos de ciudad (city-extras.ts, rankings-es.json).
-  comparaciones: "2026-12-27",
+  comparaciones: "2026-12-28",
   // Sueldo del alcalde por tamaño (ES): sueldo-alcalde/ y fasce-sindaci.ts.
   tramosEs: "2026-12-26",
   // Stipendio del sindaco per fascia (IT): FasciaClient.tsx toccato a dicembre.

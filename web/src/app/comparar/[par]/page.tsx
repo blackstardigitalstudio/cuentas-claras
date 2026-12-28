@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { COUNTRIES, type RegionData } from "@/lib/data";
 import { formatEuro, formatCompact } from "@/lib/format";
+import { annoDato } from "@/lib/anno-dato";
 import { CMP_ES as TOP } from "@/data/compare-lists";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com";
@@ -37,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // La coda "(comparativa con datos oficiales)" portava il titolo a ~94 caratteri:
     // Google la tagliava comunque. Togliendola il risultato in pagina resta identico.
     title: t,
-    description: `Compara ${p.a.name} y ${p.b.name}: ingresos, gastos, deuda y sueldo del alcalde, con datos oficiales. ${p.a.name} gasta ${formatCompact(p.a.gastos)} y ${p.b.name} ${formatCompact(p.b.gastos)}.`,
+    description: `Compara ${p.a.name} y ${p.b.name}: ingresos, gastos, deuda y sueldo del alcalde, con datos oficiales. ${p.a.name} gasta ${formatCompact(p.a.gastos)} (${annoDato(p.a, "es")}) y ${p.b.name} ${formatCompact(p.b.gastos)} (${annoDato(p.b, "es")}).`,
     alternates: { canonical: `${SITE}/comparar/${par}/` },
     openGraph: { title: t, description: `Ingresos, gastos, deuda y sueldo del alcalde comparados.`, type: "article" },
   };
@@ -54,21 +55,26 @@ export default async function CompararPage({ params }: Props) {
   if (!p) notFound();
   const { a, b } = p;
 
-  const rows: { label: string; av: string; bv: string; hint?: string }[] = [
-    { label: "Gastos (lo que gasta)", av: formatEuro(a.gastos), bv: formatEuro(b.gastos) },
-    { label: "Ingresos (lo que entra)", av: formatEuro(a.ingresos), bv: formatEuro(b.ingresos) },
+  // El año de las cuentas cambia de una ciudad a otra: va escrito bajo cada cifra que depende de él.
+  const an = annoDato(a, "es"), bn = annoDato(b, "es");
+  const ai = an.replace("gasto real", "ingreso real"), bi = bn.replace("gasto real", "ingreso real");
+  const deuda = (r: RegionData) => r.debt && `a 31/12/${r.debt.year}`;
+  const rows: { label: string; av: string; bv: string; an?: string; bn?: string }[] = [
+    { label: "Gastos (lo que gasta)", av: formatEuro(a.gastos), bv: formatEuro(b.gastos), an, bn },
+    { label: "Ingresos (lo que entra)", av: formatEuro(a.ingresos), bv: formatEuro(b.ingresos), an: ai, bn: bi },
   ];
-  if (a.debt || b.debt) rows.push({ label: "Deuda (lo que aún debe)", av: a.debt ? formatEuro(a.debt.amount) : "—", bv: b.debt ? formatEuro(b.debt.amount) : "—" });
+  if (a.debt || b.debt) rows.push({ label: "Deuda (lo que aún debe)", av: a.debt ? formatEuro(a.debt.amount) : "—", bv: b.debt ? formatEuro(b.debt.amount) : "—", an: deuda(a), bn: deuda(b) });
   if (a.poblacion || b.poblacion) rows.push({ label: "Habitantes", av: a.poblacion ? a.poblacion.toLocaleString("es") : "—", bv: b.poblacion ? b.poblacion.toLocaleString("es") : "—" });
   const apcD = perCapita(a, a.debt?.amount), bpcD = perCapita(b, b.debt?.amount);
   if (apcD || bpcD) rows.push({ label: "Deuda por habitante", av: apcD ? formatEuro(apcD) : "—", bv: bpcD ? formatEuro(bpcD) : "—" });
   const apcG = perCapita(a, a.gastos), bpcG = perCapita(b, b.gastos);
-  if (apcG || bpcG) rows.push({ label: "Gasto por habitante", av: apcG ? formatEuro(apcG) : "—", bv: bpcG ? formatEuro(bpcG) : "—" });
-  if (a.mayorSalary || b.mayorSalary) rows.push({ label: "Sueldo del alcalde (año)", av: a.mayorSalary ? formatEuro(a.mayorSalary.amount) : "—", bv: b.mayorSalary ? formatEuro(b.mayorSalary.amount) : "—" });
+  if (apcG || bpcG) rows.push({ label: "Gasto por habitante", av: apcG ? formatEuro(apcG) : "—", bv: bpcG ? formatEuro(bpcG) : "—", an: apcG ? an : undefined, bn: bpcG ? bn : undefined });
+  if (a.mayorSalary || b.mayorSalary) rows.push({ label: "Sueldo del alcalde (cobrado en 2024)", av: a.mayorSalary ? formatEuro(a.mayorSalary.amount) : "—", bv: b.mayorSalary ? formatEuro(b.mayorSalary.amount) : "—" });
 
   // Un solo array: lo que se ve en la página es lo que lee el JSON-LD.
+  const [alto, bajo] = a.gastos >= b.gastos ? [a, b] : [b, a];
   const faqs = [
-    { q: `¿Quién gasta más, ${a.name} o ${b.name}?`, a: `${a.gastos >= b.gastos ? a.name : b.name} gasta más: ${formatEuro(Math.max(a.gastos, b.gastos))} frente a ${formatEuro(Math.min(a.gastos, b.gastos))}.` },
+    { q: `¿Quién gasta más, ${a.name} o ${b.name}?`, a: `${alto.name} gasta más: ${formatEuro(alto.gastos)} (${annoDato(alto, "es")}) frente a ${formatEuro(bajo.gastos)} (${annoDato(bajo, "es")}).` },
   ];
   if (a.debt && b.debt) faqs.push({ q: `¿Quién tiene más deuda, ${a.name} o ${b.name}?`, a: a.debt.amount === b.debt.amount ? `Las dos deben lo mismo: ${formatEuro(a.debt.amount)}.` : `${a.debt.amount > b.debt.amount ? a.name : b.name}, con ${formatEuro(Math.max(a.debt.amount, b.debt.amount))} de deuda viva, frente a ${formatEuro(Math.min(a.debt.amount, b.debt.amount))}.` });
   const faqLd = {
@@ -95,21 +101,31 @@ export default async function CompararPage({ params }: Props) {
       </header>
 
       <div className="glass mt-6 overflow-hidden">
-        <div className="grid grid-cols-[1.4fr_1fr_1fr] text-sm">
-          <div className="px-3 py-2.5 text-muted text-xs uppercase tracking-wide" />
-          <div className="px-3 py-2.5 font-semibold text-center border-l border-[var(--panel-border)]">{a.name}</div>
+        {/* Telefono: la voce sta sopra e le due città si dividono lo schermo (con tre colonne la seconda usciva). */}
+        <div className="grid grid-cols-2 sm:grid-cols-[1.4fr_1fr_1fr] text-sm">
+          <div className="hidden sm:block px-3 py-2.5" />
+          <div className="px-3 py-2.5 font-semibold text-center sm:border-l border-[var(--panel-border)]">{a.name}</div>
           <div className="px-3 py-2.5 font-semibold text-center border-l border-[var(--panel-border)]">{b.name}</div>
           {rows.map((r) => {
             return (
               <div key={r.label} className="contents">
-                <div className="px-3 py-2.5 text-muted border-t border-[var(--panel-border)]">{r.label}</div>
-                <div className="px-3 py-2.5 tabular text-center border-t border-l border-[var(--panel-border)]">{r.av}</div>
-                <div className="px-3 py-2.5 tabular text-center border-t border-l border-[var(--panel-border)]">{r.bv}</div>
+                <div className="col-span-2 sm:col-span-1 px-3 pt-2.5 sm:pb-2.5 text-center sm:text-left text-muted border-t border-[var(--panel-border)]">{r.label}</div>
+                <div className="px-3 py-2.5 tabular text-center sm:border-t sm:border-l border-[var(--panel-border)]">{r.av}{r.an && <span className="block font-sans text-xs text-muted">{r.an}</span>}</div>
+                <div className="px-3 py-2.5 tabular text-center sm:border-t border-l border-[var(--panel-border)]">{r.bv}{r.bn && <span className="block font-sans text-xs text-muted">{r.bn}</span>}</div>
               </div>
             );
           })}
         </div>
       </div>
+
+      {an !== bn && (
+        <p className="text-sm text-muted mt-3">
+          <strong className="text-fg">{a.year !== b.year ? "Ojo con el año." : "Ojo con las cuentas."}</strong>{" "}
+          {a.year !== b.year && "Las cuentas de las dos ciudades no son del mismo año. "}
+          {an.split(" ")[0] !== bn.split(" ")[0] && "Una cifra es lo que se gastó de verdad y la otra lo que se pensaba gastar. "}
+          La comparación vale a grandes rasgos.
+        </p>
+      )}
 
       <div className="mt-6 flex flex-wrap gap-3">
         <Link href={`/es/${a.slug}/`} className="px-4 py-2 rounded-full text-sm font-medium border border-[var(--panel-border)] hover:border-cyan transition">Ficha de {a.name}</Link>

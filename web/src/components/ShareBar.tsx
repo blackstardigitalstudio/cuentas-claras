@@ -43,7 +43,7 @@ export default function ShareBar({ text, url, lang: langProp, className = "" }: 
     try { await navigator.clipboard.writeText(`${msg} ${shareUrl}`); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { /* noop */ }
   };
 
-  const btn = "inline-flex items-center justify-center gap-1.5 h-11 px-3.5rounded-full text-xs font-semibold border border-[var(--panel-border)] hover:border-cyan hover:text-fg transition text-muted";
+  const btn = "inline-flex items-center justify-center gap-1.5 h-11 px-3.5 rounded-full text-xs font-semibold border border-[var(--panel-border)] hover:border-cyan hover:text-fg transition text-muted";
   const links: { name: string; href: string; bg: string }[] = [
     { name: "X", href: `https://twitter.com/intent/tweet?text=${enc(msg)}&url=${enc(shareUrl)}`, bg: "#000" },
     { name: "WhatsApp", href: `https://wa.me/?text=${enc(msg + " " + shareUrl)}`, bg: "#25D366" },

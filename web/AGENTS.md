@@ -1,7 +1,11 @@
 <!-- BEGIN:nextjs-agent-rules -->
-# This is NOT the Next.js you know
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
 <!-- END:nextjs-agent-rules -->
 
 ---
@@ -306,5 +310,26 @@ far finta che parlino di Marbella.
 
 Zona senza notizie: lo si dice e si mostrano le 2 ultime del paese. Mai vuoto.
 
+## 12. Il duello delle monete (gioco quotidiano)
+`/juego-dinero-publico/` ↔ `/gioco-soldi-pubblici/`, più l'invito in home (`InvitoDuello`).
+Cinque duelli al giorno fra due città, uguali per tutti: si calcolano dal giorno, senza server.
+- **Dati:** `scripts/gioco-dati.ts` (prebuild) → `src/data/gioco.json`. Entrano solo cifre
+  della stessa fonte e dello stesso anno: è quello che rende onesto il confronto. Per questo
+  Milano e Bologna (altra fonte) e i comuni con SIOPE 2024 (Napoli, Torino, Firenze…)
+  escono solo nei duelli sullo stipendio. ⚠️ Quando i dati passano al 2026, vanno cambiati insieme il
+  filtro sull'anno, `SPIEGA` e le `FAQ` in `src/app/juego-dinero-publico/testi.ts`.
+- **Regole:** `src/lib/gioco.ts`. `PRIMO_GIORNO` non si tocca: i numeri sono già condivisi.
+- **Monete:** `src/lib/monete.ts`. Ogni moneta vale uguale nelle due pile: l'altezza è il dato.
+- **Risultato e serie** stanno solo nel telefono (`localStorage`, `cc-duello-es` / `cc-duello-it`).
+- **Immagini social:** `node scripts/gen-og-gioco.mjs`.
+
 ## 9. Made in Italy 🇮🇹
 Ogni pagina/README/documento porta la dicitura "Made in Italy".
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

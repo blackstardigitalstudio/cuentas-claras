@@ -46,10 +46,12 @@ export default function ShareHighlight() {
   useEffect(() => {
     // Su touch la funzione è disattivata (vedi sotto): niente suggerimento.
     if (window.matchMedia?.("(pointer: coarse)").matches) return;
+    // Nel gioco il suggerimento coprirebbe il pulsante «Prossimo duello».
+    const nelGioco = () => /^\/(juego-dinero-publico|gioco-soldi-pubblici)/.test(window.location.pathname);
     // Suggerimento una tantum per far scoprire la funzione (chiave del backlink).
     try {
       if (!localStorage.getItem("cc-sharehl-hint")) {
-        const tm = setTimeout(() => setHint(true), 3500);
+        const tm = setTimeout(() => { if (!nelGioco()) setHint(true); }, 3500);
         return () => clearTimeout(tm);
       }
     } catch { /* noop */ }

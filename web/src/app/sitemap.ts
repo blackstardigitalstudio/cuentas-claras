@@ -79,7 +79,7 @@ const PAGINAS: Record<string, string> = {
   "/debito-pubblico/": "2026-12-27",
   "/fondos-europeos/": HOY_LOTE,
   "/fondi-europei-pnrr/": HOY_LOTE,
-  "/spesa-comuni/": HOY_LOTE,
+  "/spesa-comuni/": "2026-12-28", // anno di ogni comune
   "/gasto-por-habitante/": "2026-11-12", // usa rankings-es.json
   "/en-que-se-gasta-el-dinero-publico/": "2026-10-21",
   "/dove-vanno-i-soldi-pubblici/": "2026-10-21",

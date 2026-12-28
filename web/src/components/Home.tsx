@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Explorer from "@/components/Explorer";
+import { InvitoDuello } from "@/components/DuelloMonete";
 import News from "@/components/News";
 import Scoop from "@/components/Scoop";
 import SiteNav from "@/components/SiteNav";
@@ -93,6 +94,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* El duelo de las monedas: el primero de hoy se juega desde aquí. */}
+      <InvitoDuello />
 
       {/* Fútbol — tarjeta destacada, en primer plano */}
       {/* Sin <Reveal>: es lo más grande de la pantalla (LCP) y tiene que verse ya, no tras la hidratación. */}

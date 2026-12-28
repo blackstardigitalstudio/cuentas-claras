@@ -57,6 +57,9 @@ const PAGINAS: Record<string, string> = {
   "/cuanto-cobra-un-jubilado/": "2026-12-26",
   "/quanto-prende-un-pensionato/": "2026-12-26",
   // Cómo trabajamos (método y fuentes).
+  // El duelo de las monedas (28/12/2026): juego diario.
+  "/juego-dinero-publico/": "2026-12-28",
+  "/gioco-soldi-pubblici/": "2026-12-28",
   "/metodologia/": "2026-12-15",
   "/come-lavoriamo/": "2026-12-15",
   "/cuanto-cobra-un-senador/": "2026-12-15",
@@ -146,8 +149,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const quienLangs = { alternates: { languages: { "es-ES": `${SITE}/quien-lo-hace/`, "it-IT": `${SITE}/chi-lo-fa/` } } };
   const metodoLangs = { alternates: { languages: { "es-ES": `${SITE}/metodologia/`, "it-IT": `${SITE}/come-lavoriamo/` } } };
 
+  const juegoLangs = { alternates: { languages: { "es-ES": `${SITE}/juego-dinero-publico/`, "it-IT": `${SITE}/gioco-soldi-pubblici/` } } };
+
   const urls: MetadataRoute.Sitemap = [
     page("/", "daily", 1),
+    page("/juego-dinero-publico/", "daily", 0.8, juegoLangs),
+    page("/gioco-soldi-pubblici/", "daily", 0.8, juegoLangs),
     page("/italia/", "weekly", 0.9),
     page("/ranking/", "weekly", 0.9),
     page("/sueldos-alcaldes/", "weekly", 0.9),

@@ -40,6 +40,7 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# generati dal prebuild/predev (scripts/city-index.ts, scripts/luoghi-notizie.mjs)
+# generati dal prebuild/predev (scripts/city-index.ts, scripts/gioco-dati.ts, scripts/luoghi-notizie.mjs)
 /src/data/city-index.json
+/src/data/gioco.json
 /src/data/news-luoghi.json

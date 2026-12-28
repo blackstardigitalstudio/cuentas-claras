@@ -238,7 +238,8 @@ export default function MascotGuide() {
     ];
   };
 
-  if (hidden) return null;
+  // Nel gioco no: coprirebbe il pulsante che si tocca a ogni duello.
+  if (hidden || is("/juego-dinero-publico", "/gioco-soldi-pubblici")) return null;
   const inTour = tourStep >= 0;
   const steps = TOUR[lang];
   const list = items();

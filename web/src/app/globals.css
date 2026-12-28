@@ -295,3 +295,52 @@ select {
   @starting-style { .news-row { opacity: 0; transform: none; } }
   .news-more:active { transform: none; }
 }
+
+/* ---------------------------------------------------------------- duello delle monete
+   Un solo momento forte: le monete che cadono (canvas). Il resto sta fermo. */
+.duello-vaso {
+  background: linear-gradient(180deg, #0a0e1c, #11172b);
+  -webkit-tap-highlight-color: transparent;
+}
+.duello-lato {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+  transition: background-color 160ms ease, box-shadow 160ms ease;
+}
+.duello-lato + .duello-lato { border-left: 1px solid var(--panel-border); }
+/* Le monete passano dietro ai nomi: l'alone scuro li tiene leggibili. */
+.duello-nome { text-shadow: 0 1px 2px #0a0e1c, 0 0 10px #0a0e1c; }
+.duello-lato[data-stato="suo"] { background: rgba(34, 211, 238, 0.09); box-shadow: inset 0 0 0 2px var(--cyan); }
+.duello-lato[data-stato="vince"] { background: rgba(52, 211, 153, 0.09); box-shadow: inset 0 0 0 2px var(--green); }
+.duello-lato[data-stato="perde"] { background: rgba(244, 114, 182, 0.07); box-shadow: inset 0 0 0 2px var(--magenta); }
+.duello-lato:first-of-type { border-radius: 19px 0 0 19px; }
+.duello-lato:last-of-type { border-radius: 0 19px 19px 0; }
+.duello-lato:focus-visible { outline-offset: -5px; border-radius: 19px; }
+.duello-invito { color: #1d1303; background: var(--amber); transition: transform 140ms var(--ease-out); }
+.duello-lato:active .duello-invito { transform: scale(0.96); }
+.duello-avanti {
+  color: #1d1303;
+  background: var(--amber);
+  touch-action: manipulation;
+  transition: transform 140ms var(--ease-out), background-color 140ms ease;
+}
+.duello-avanti:active { transform: scale(0.98); }
+.duello-altro { border: 1px solid rgba(120, 160, 255, 0.34); color: var(--fg); touch-action: manipulation; transition: border-color 140ms ease; }
+.duello-carta { border: 1px solid rgba(251, 191, 36, 0.42); background: rgba(251, 191, 36, 0.07); touch-action: manipulation; transition: background-color 140ms ease, transform 140ms var(--ease-out); }
+.duello-carta:active { transform: scale(0.98); background: rgba(251, 191, 36, 0.16); }
+@media (hover: hover) and (pointer: fine) {
+  .duello-lato[data-stato=""][aria-disabled="false"]:hover { background: rgba(251, 191, 36, 0.06); }
+  .duello-avanti:hover { background: #fdd05c; }
+  .duello-altro:hover { border-color: var(--cyan); }
+  .duello-carta:hover { background: rgba(251, 191, 36, 0.14); }
+}
+.duello-entra { transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out); }
+@starting-style { .duello-entra { opacity: 0; transform: translateY(6px); } }
+.duello-moneta { animation: duelloMoneta 420ms var(--ease-out) backwards; animation-delay: calc(var(--i) * 70ms); }
+@keyframes duelloMoneta { from { opacity: 0; transform: translateY(-26px) rotate(-70deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .duello-entra { transition: none; }
+  .duello-moneta { animation: none; }
+}

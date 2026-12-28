@@ -332,13 +332,13 @@ const ES = buildCountry(provinceNames.es, CATS_ES, [
   malagaReal as RealCity,
   ...(gobiertoCities as RealCity[]),
 ], extraCitiesEs as RealCity[]);
-// Comuni italiani (oltre Milano/Bologna) dai dati di cassa SIOPE 2025 (RGS-MEF).
+// Comuni italiani (oltre Milano/Bologna) dai dati di cassa SIOPE (RGS-MEF): 2025 dove c'è, se no 2024.
 const IT_SIOPE_SRC = { name: "SIOPE · Ragioneria Generale dello Stato (MEF)", url: "https://bdap-opendata.rgs.mef.gov.it" };
 const itExtras = (itExtraCities as unknown as RealCity[]).map((c) => ({
   ...c,
   provincia: c.name,
   source: IT_SIOPE_SRC,
-  basis: "Dati di cassa SIOPE 2025 (pagamenti e incassi), Ragioneria Generale dello Stato",
+  basis: `Dati di cassa SIOPE ${c.year} (pagamenti e incassi), Ragioneria Generale dello Stato`,
 })) as RealCity[];
 const IT = buildCountry(provinceNames.it, CATS_IT, [milanoReal as RealCity, bolognaReal as RealCity], itExtras);
 

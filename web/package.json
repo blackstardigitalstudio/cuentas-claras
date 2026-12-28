@@ -13,8 +13,8 @@
     "postbuild": "node scripts/fix-lang.mjs && node scripts/fix-prefetch.mjs",
     "etl:alcaldes": "node ../data/etl-alcaldes.mjs",
     "etl:sindaci-it": "node ../data/etl-sindaci-it.mjs",
-    "prebuild": "tsx scripts/city-index.ts && node scripts/luoghi-notizie.mjs && node scripts/province-names.mjs",
-    "predev": "tsx scripts/city-index.ts && node scripts/luoghi-notizie.mjs && node scripts/province-names.mjs",
+    "prebuild": "tsx scripts/city-index.ts && tsx scripts/gioco-dati.ts && node scripts/luoghi-notizie.mjs && node scripts/province-names.mjs",
+    "predev": "tsx scripts/city-index.ts && tsx scripts/gioco-dati.ts && node scripts/luoghi-notizie.mjs && node scripts/province-names.mjs",
     "widget:dati": "tsx scripts/widget-dati.ts"
   },
   "overrides": {

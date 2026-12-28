@@ -76,6 +76,7 @@ Cuentas Claras no es un medio de opinión: publica datos oficiales y los explica
 ## Sobre el sitio / Il sito
 
 - [Quién lo hace](https://www.cuentas-clara.com/quien-lo-hace/) · [Chi lo fa](https://www.cuentas-clara.com/chi-lo-fa/)
+- [El duelo de las monedas](https://www.cuentas-clara.com/juego-dinero-publico/) · [Il duello delle monete](https://www.cuentas-clara.com/gioco-soldi-pubblici/): juego diario gratis, cinco duelos entre ciudades con cifras oficiales
 - [Metodología](https://www.cuentas-clara.com/metodologia/) · [Come lavoriamo](https://www.cuentas-clara.com/come-lavoriamo/): de dónde salen los datos, cada cuánto se actualizan (noticias cada 2 horas, el resto a mano cuando sale el dato oficial) y cómo avisar de un error
 
 ## Feeds

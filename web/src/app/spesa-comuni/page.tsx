@@ -5,6 +5,7 @@ import SiteNav from "@/components/SiteNav";
 import { formatEuro, formatCompact } from "@/lib/format";
 import ranks from "@/data/rankings-it.json";
 import { COUNTRIES } from "@/lib/data";
+import { esPrevisione, fraseTerzi } from "@/lib/anno-dato";
 import { articleLd, FONTI } from "@/lib/jsonld";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com";
@@ -18,7 +19,7 @@ function comune(slug: string) {
   if (!r) throw new Error(`spesa-comuni: "${slug}" è in classifica ma non ha una scheda`);
   return r;
 }
-const previsione = (slug: string) => !!comune(slug).basis?.startsWith("Bilancio di previsione");
+const previsione = (slug: string) => esPrevisione(comune(slug));
 /** «2025», «2024», «previsione 2026»: da mettere accanto a ogni cifra. */
 const anno = (slug: string) => `${previsione(slug) ? "previsione " : ""}${comune(slug).year}`;
 /** Comuni con la spesa ma senza abitanti nei nostri dati: fuori dalla classifica a testa, e lo diciamo. */
@@ -95,8 +96,8 @@ export default function SpesaComuniPage() {
         <p className="text-sm text-muted mt-3 max-w-2xl">
           <strong className="text-fg">Occhio all&apos;anno.</strong> Non per tutti i comuni abbiamo già il 2025: per altri l&apos;ultimo
           dato è del 2024. Lo trovi scritto accanto a ogni nome. Se due comuni sono vicini ma l&apos;anno è diverso, il
-          confronto vale solo a grandi linee. Bologna è una previsione del 2026. E per Milano e Bologna la fonte conta anche
-          i soldi che il comune incassa e gira ad altri: la loro cifra esce un po&apos; più alta.
+          confronto vale solo a grandi linee. Bologna è una previsione del 2026.{" "}
+          {fraseTerzi([comune("milano"), comune("bologna")])}
         </p>
 
         <div className="grid grid-cols-3 gap-3 mt-6">

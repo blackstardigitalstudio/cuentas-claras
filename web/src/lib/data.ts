@@ -241,6 +241,10 @@ type RealCity = {
   poblacion?: number;
 };
 
+// Abitanti ISTAT (POSAS, demo.istat.it) al 1° gennaio dell'anno dei conti, come per gli altri
+// comuni italiani. Stanno qui perché milano.json e bologna.json li riscrive l'ETL.
+const POP_IT: Record<string, number> = { milano: 1_371_499, bologna: 390_841 };
+
 function buildCountry(provinces: string[], cats: CatSet, reals: RealCity[], extras: RealCity[] = []) {
   const names = [...provinces].sort((a, b) => a.localeCompare(b, "es"));
   const regions: Record<string, RegionData> = Object.fromEntries(names.map((n) => [n, buildRegion(n, cats)]));
@@ -290,7 +294,7 @@ function buildCountry(provinces: string[], cats: CatSet, reals: RealCity[], extr
     }
     // Población oficial (INE, padrón 2025) para valores "por habitante" en España.
     // No pisa la de Italia (SIOPE), que ya viene puesta en los extras.
-    if (!r.poblacion && ES_POP[r.slug]) r.poblacion = ES_POP[r.slug];
+    if (!r.poblacion && !r.isSample) r.poblacion = ES_POP[r.slug] ?? POP_IT[r.slug];
     // Nome del sindaco in carica (registro ufficiale del Ministerio).
     const al = (ALCALDES_ES.alcaldes as Record<string, { nombre: string; desde?: string | null }>)[r.slug];
     if (al) r.alcalde = { nombre: NOMBRE_CORRECTO[r.slug] ?? al.nombre, desde: al.desde ?? null, source: ALCALDES_ES.fuente };

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { COUNTRIES, type RegionData } from "@/lib/data";
 import { formatEuro, formatCompact } from "@/lib/format";
+import { annoDato, esPrevisione, fraseTerzi } from "@/lib/anno-dato";
 import { CMP_IT as TOP } from "@/data/compare-lists";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com";
@@ -37,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // La coda "(confronto con dati ufficiali)" portava il titolo a ~86 caratteri:
     // Google la tagliava comunque. Togliendola il risultato in pagina resta identico.
     title: t,
-    description: `Confronta ${p.a.name} e ${p.b.name}: entrate, spese, spesa per abitante e stipendio del sindaco, con dati ufficiali. ${p.a.name} spende ${formatCompact(p.a.gastos, "it")} e ${p.b.name} ${formatCompact(p.b.gastos, "it")}.`,
+    description: `Confronta ${p.a.name} e ${p.b.name}: entrate, spese, spesa per abitante e stipendio del sindaco, con dati ufficiali. ${p.a.name} spende ${formatCompact(p.a.gastos, "it")} (${annoDato(p.a, "it")}) e ${p.b.name} ${formatCompact(p.b.gastos, "it")} (${annoDato(p.b, "it")}).`,
     alternates: { canonical: `${SITE}/confronta/${coppia}/` },
     openGraph: { title: t, description: `Entrate, spese, spesa per abitante e stipendio del sindaco a confronto.`, type: "article", locale: "it_IT" },
   };
@@ -51,19 +52,24 @@ export default async function ConfrontaPage({ params }: Props) {
   if (!p) notFound();
   const { a, b } = p;
 
-  const rows: { label: string; av: string; bv: string }[] = [
-    { label: "Spese (quanto spende)", av: formatEuro(a.gastos), bv: formatEuro(b.gastos) },
-    { label: "Entrate (quanto incassa)", av: formatEuro(a.ingresos), bv: formatEuro(b.ingresos) },
+  // L'anno dei conti cambia da città a città: va scritto sotto ogni cifra che ne dipende.
+  const an = annoDato(a, "it"), bn = annoDato(b, "it");
+  const terzi = fraseTerzi([a, b]);
+  const previsione = [a, b].find(esPrevisione);
+  const rows: { label: string; av: string; bv: string; an?: string; bn?: string }[] = [
+    { label: "Spese (quanto spende)", av: formatEuro(a.gastos), bv: formatEuro(b.gastos), an, bn },
+    { label: "Entrate (quanto incassa)", av: formatEuro(a.ingresos), bv: formatEuro(b.ingresos), an, bn },
   ];
-  if (a.poblacion || b.poblacion) rows.push({ label: "Abitanti", av: a.poblacion ? a.poblacion.toLocaleString("it") : "—", bv: b.poblacion ? b.poblacion.toLocaleString("it") : "—" });
+  if (a.poblacion || b.poblacion) rows.push({ label: "Abitanti", av: a.poblacion ? a.poblacion.toLocaleString("it") : "—", bv: b.poblacion ? b.poblacion.toLocaleString("it") : "—", an: a.poblacion ? `al 1/1/${a.year}` : undefined, bn: b.poblacion ? `al 1/1/${b.year}` : undefined });
   const apcG = perCap(a, a.gastos), bpcG = perCap(b, b.gastos);
-  if (apcG || bpcG) rows.push({ label: "Spesa per abitante", av: apcG ? formatEuro(apcG) : "—", bv: bpcG ? formatEuro(bpcG) : "—" });
-  if (a.debt || b.debt) rows.push({ label: "Debito", av: a.debt ? formatEuro(a.debt.amount) : "—", bv: b.debt ? formatEuro(b.debt.amount) : "—" });
-  if (a.mayorSalary || b.mayorSalary) rows.push({ label: "Stipendio del sindaco (anno)", av: a.mayorSalary ? formatEuro(a.mayorSalary.amount) : "—", bv: b.mayorSalary ? formatEuro(b.mayorSalary.amount) : "—" });
+  if (apcG || bpcG) rows.push({ label: "Spesa per abitante", av: apcG ? formatEuro(apcG) : "—", bv: bpcG ? formatEuro(bpcG) : "—", an: apcG ? an : undefined, bn: bpcG ? bn : undefined });
+  if (a.debt || b.debt) rows.push({ label: "Debito", av: a.debt ? formatEuro(a.debt.amount) : "—", bv: b.debt ? formatEuro(b.debt.amount) : "—", an: a.debt && `dato ${a.debt.year}`, bn: b.debt && `dato ${b.debt.year}` });
+  if (a.mayorSalary || b.mayorSalary) rows.push({ label: "Stipendio del sindaco (all'anno, per legge)", av: a.mayorSalary ? formatEuro(a.mayorSalary.amount) : "—", bv: b.mayorSalary ? formatEuro(b.mayorSalary.amount) : "—" });
 
   // Un solo array: quello che si vede in pagina è quello che legge il JSON-LD.
+  const [alto, basso] = a.gastos >= b.gastos ? [a, b] : [b, a];
   const faqs = [
-    { q: `Chi spende di più, ${a.name} o ${b.name}?`, a: `${a.gastos >= b.gastos ? a.name : b.name} spende di più: ${formatEuro(Math.max(a.gastos, b.gastos))} contro ${formatEuro(Math.min(a.gastos, b.gastos))}.` },
+    { q: `Chi spende di più, ${a.name} o ${b.name}?`, a: `${alto.name} spende di più: ${formatEuro(alto.gastos)} (${annoDato(alto, "it")}) contro ${formatEuro(basso.gastos)} (${annoDato(basso, "it")}).` },
   ];
   const faqLd = {
     "@context": "https://schema.org", "@type": "FAQPage",
@@ -89,19 +95,28 @@ export default async function ConfrontaPage({ params }: Props) {
       </header>
 
       <div className="glass mt-6 overflow-hidden">
-        <div className="grid grid-cols-[1.4fr_1fr_1fr] text-sm">
-          <div className="px-3 py-2.5" />
-          <div className="px-3 py-2.5 font-semibold text-center border-l border-[var(--panel-border)]">{a.name}</div>
+        {/* Telefono: la voce sta sopra e le due città si dividono lo schermo (con tre colonne la seconda usciva). */}
+        <div className="grid grid-cols-2 sm:grid-cols-[1.4fr_1fr_1fr] text-sm">
+          <div className="hidden sm:block px-3 py-2.5" />
+          <div className="px-3 py-2.5 font-semibold text-center sm:border-l border-[var(--panel-border)]">{a.name}</div>
           <div className="px-3 py-2.5 font-semibold text-center border-l border-[var(--panel-border)]">{b.name}</div>
           {rows.map((r) => (
             <div key={r.label} className="contents">
-              <div className="px-3 py-2.5 text-muted border-t border-[var(--panel-border)]">{r.label}</div>
-              <div className="px-3 py-2.5 tabular text-center border-t border-l border-[var(--panel-border)]">{r.av}</div>
-              <div className="px-3 py-2.5 tabular text-center border-t border-l border-[var(--panel-border)]">{r.bv}</div>
+              <div className="col-span-2 sm:col-span-1 px-3 pt-2.5 sm:pb-2.5 text-center sm:text-left text-muted border-t border-[var(--panel-border)]">{r.label}</div>
+              <div className="px-3 py-2.5 tabular text-center sm:border-t sm:border-l border-[var(--panel-border)]">{r.av}{r.an && <span className="block font-sans text-xs text-muted">{r.an}</span>}</div>
+              <div className="px-3 py-2.5 tabular text-center sm:border-t border-l border-[var(--panel-border)]">{r.bv}{r.bn && <span className="block font-sans text-xs text-muted">{r.bn}</span>}</div>
             </div>
           ))}
         </div>
       </div>
+
+      {(an !== bn || terzi) && (
+        <p className="text-sm text-muted mt-3">
+          {an !== bn && <><strong className="text-fg">Occhio all&apos;anno.</strong> I conti delle due città non sono dello stesso anno: il confronto vale a grandi linee. </>}
+          {previsione && `Per ${previsione.name} è una previsione, non quanto ha già speso. `}
+          {terzi}
+        </p>
+      )}
 
       <div className="mt-6 flex flex-wrap gap-3">
         <Link href={`/it/${a.slug}/`} className="px-4 py-2 rounded-full text-sm font-medium border border-[var(--panel-border)] hover:border-cyan transition">Scheda di {a.name}</Link>
@@ -121,7 +136,7 @@ export default async function ConfrontaPage({ params }: Props) {
         </div>
       </section>
 
-      <p className="text-[11px] text-muted mt-8">Dati ufficiali (SIOPE · Ragioneria dello Stato; stipendio sindaco per legge; popolazione ISTAT). Ogni cifra rimanda alla fonte nella scheda della città.</p>
+      <p className="text-[11px] text-muted mt-8">Dati ufficiali (SIOPE · Ragioneria dello Stato, o dati aperti del comune per Milano e Bologna; stipendio sindaco per legge; popolazione ISTAT). Ogni cifra rimanda alla fonte nella scheda della città.</p>
       <footer className="mt-16 pt-8 border-t border-[var(--panel-border)] text-sm text-muted">
         <p><span className="neon-text font-semibold">Cuentas Claras</span> · Made in Italy 🇮🇹</p>
       </footer>

@@ -129,6 +129,18 @@ function Inner({ faq, risposta, polEs, polEsMes, polEsMesa }: { faq: Faq[]; risp
         <a href="https://www.senado.es/web/composicionorganizacion/senadores/regimeneconomico/index.html" target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">{t("Senado, 2026", "Senado, 2026")}</a>.
       </p>
 
+      <section className="mt-8 glass p-5 border border-cyan/25">
+        <h2 className="text-lg font-semibold mb-2">➕ {t("También te preguntas", "Ti chiedi anche")}</h2>
+        <div className="flex flex-wrap gap-3">
+          {(it
+            ? [["/quanto-guadagna-un-presidente-di-regione/", "Presidente di Regione"], ["/pensione-parlamentari-vitalizi/", "Vitalizi e pensioni"], ["/quanto-prende-uno-scrutatore/", "Scrutatore al seggio"]]
+            : [["/cuanto-cobra-un-presidente-autonomico/", "Presidente autonómico"], ["/cuanto-cobra-un-expresidente/", "Expresidente del Gobierno"], ["/cuanto-cobra-una-mesa-electoral/", "Mesa electoral"]]
+          ).map(([href, l]) => (
+            <Link key={href} href={href} className="px-5 py-2.5 min-h-[44px] rounded-full font-medium border border-[var(--panel-border)] hover:border-cyan transition inline-flex items-center">{l} →</Link>
+          ))}
+        </div>
+      </section>
+
       <Section code="it" rows={POL_IT} />
       <p className="text-[11px] text-muted mt-3">
         {t(

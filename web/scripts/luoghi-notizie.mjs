@@ -99,6 +99,9 @@ const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 // Restituisce la posizione del nome nel titolo se c'è (a parola intera, prima
 // lettera maiuscola, non dentro un nome di strada), altrimenti -1.
 function posizione(titolo, nome) {
+  // Scorciatoia: i nomi sono migliaia e quasi nessuno sta nel titolo. Senza questa riga si
+  // compila una espressione regolare per ogni nome e ogni titolo, e lo script dura minuti.
+  if (!titolo.toLowerCase().includes(nome.toLowerCase())) return -1;
   const re = new RegExp("(^|[^\\p{L}])(" + esc(nome) + ")(?![\\p{L}])", "giu");
   let m;
   while ((m = re.exec(titolo))) {

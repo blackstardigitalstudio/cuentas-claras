@@ -56,8 +56,8 @@ export const NATO_2026 = [
 export const NATO_MEDIA_2026 = { europaCanada: 2.53, totale: 2.86 };
 
 // Italia, i conti del Ministero in M€ (dossier Camera DI0219, sul DPP 2026-2028).
-// `ddl2027` è il testo INIZIALE del governo (A.C. 3174): approvato dalla Camera il 22/12/2026,
-// manca il Senato. Da aggiornare dopo il voto. Non si confronta con la cifra NATO né con
+// `ddl2027` è il testo INIZIALE del governo (A.C. 3174): la legge è la 242/2026
+// (30/12/2026), ma il totale definitivo del ministero non è stato trovato al 2/01/2027. Non si confronta con la cifra NATO né con
 // `ordinario2026`: è lo stesso tipo di conto (spese finali, competenza), ma il 2027 è un testo iniziale poi cambiato.
 export const MINISTERO_IT = { ordinario2026: 32415.8, integrato2026: 36789, ddl2027: 38823.1 };
 // Militari, migliaia (NATO, Tabella 7; stime).
@@ -178,7 +178,7 @@ const tenEs = STIPENDI_ES.find((r) => r.grado === "Teniente")!;
 export const FAQ_IT = [
   { q: "Quanto spende l'Italia per la difesa all'anno?", a: `Circa ${mldIt(IT_TOT)} miliardi di euro nel 2026, secondo la stima della NATO. È il ${PIL.it[2026]} del PIL: circa ${numIt(IT_TESTA)} € per ogni abitante. Nel 2025 erano ${mldIt(anno(2025, IT_SERIE))} miliardi (anche questa è una stima NATO), nel 2024 ${mldIt(anno(2024, IT_SERIE))}.` },
   { q: "Quanto spende l'Italia per la difesa in percentuale del PIL?", a: `Il ${PIL.it[2026]} nel 2026 e il ${PIL.it[2025]} nel 2025 (stime NATO). Nel 2014 era l'${PIL.it[2014]}. Il 2025 è il primo anno dal 2014 in cui l'Italia arriva al 2% chiesto dalla NATO.` },
-  { q: "Quanto spenderà l'Italia per la difesa nel 2027?", a: `A ottobre il governo ha proposto ${mldIt(MINISTERO_IT.ddl2027)} miliardi di euro per il Ministero della Difesa nel 2027. Poi il testo è cambiato alla Camera, che l'ha approvato il 22 dicembre 2026: non abbiamo ancora la cifra aggiornata. Manca il voto del Senato. Non confrontarla con i ${mldIt(IT_TOT)} miliardi della NATO: è un altro conto.` },
+  { q: "Quanto spenderà l'Italia per la difesa nel 2027?", a: `A ottobre il governo ha proposto ${mldIt(MINISTERO_IT.ddl2027)} miliardi di euro per il Ministero della Difesa nel 2027. Poi il testo è cambiato in Parlamento. La legge è uscita il 30 dicembre 2026, ma non abbiamo ancora trovato la cifra finale del ministero. Non confrontarla con i ${mldIt(IT_TOT)} miliardi della NATO: è un altro conto.` },
   { q: "Quanto sono cresciute le spese militari negli ultimi 10 anni?", a: `Da ${mldIt(IT_SERIE[0])} miliardi nel 2014 a ${mldIt(IT_TOT)} miliardi nel 2026 (stima NATO): circa ${numIt(IT_VOLTE, 1)} volte tanto. Il salto più grosso è tra il 2024 e il 2025: ${mldIt(IT_SALTO)} miliardi in più in un anno solo.` },
   { q: "Cosa vuol dire il 5% del PIL per la difesa?", a: `Nel giugno 2025 i Paesi NATO hanno promesso di arrivare al 5% del PIL entro il 2035: 3,5% per la difesa vera e 1,5% per spese collegate (infrastrutture, sicurezza informatica, industria). Per l'Italia il 3,5% vorrebbe dire circa ${mldIt(OBIETTIVO.it.core)} miliardi l'anno, il 5% circa ${Math.round(OBIETTIVO.it.tot / 1000)}. È un nostro calcolo sul PIL 2026 stimato dalla NATO.` },
   { q: "Quanto guadagna un soldato italiano?", a: "Un graduato (caporal maggiore) prende di parte fissa circa 25.000 € lordi l'anno, più la tredicesima: circa 2.080 € lordi al mese. Un sergente circa 27.300 €, un tenente circa 33.800 €. Poi si aggiungono anzianità, indennità e missioni. Fonte: tabelle del Ministero della Difesa (DPR 52/2025)." },

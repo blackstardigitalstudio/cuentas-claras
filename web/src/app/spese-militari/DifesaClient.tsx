@@ -337,7 +337,7 @@ function Inner({ aggiornato }: { aggiornato?: ReactNode }) {
         </p>
       </section>
 
-      {/* 2027: cosa si sa davvero. IT: da aggiornare dopo il voto del Senato */}
+      {/* 2027: cosa si sa davvero. IT: legge in vigore; manca il totale definitivo del Ministero della Difesa */}
       <section className="mt-10 glass p-5 border border-cyan/25">
         <h2 className="text-lg font-semibold mb-2">📅 {t("¿Y en 2027? Lo que se sabe del presupuesto de defensa", "E nel 2027? Cosa prevede la manovra per la Difesa")}</h2>
         <div className="country-flip gap-4">
@@ -351,8 +351,8 @@ function Inner({ aggiornato }: { aggiornato?: ReactNode }) {
           <div className="country-it text-sm text-muted space-y-2">
             <p className="font-semibold text-fg">🇮🇹 Italia</p>
             <p>{t(
-              `En octubre el Gobierno propuso ${mld(MINISTERO_IT.ddl2027, false)} para el Ministerio de Defensa en 2027. Después el texto cambió en la Cámara, que lo aprobó el 22 de diciembre: todavía no tenemos la cifra actualizada. Falta el voto del Senado.`,
-              `A ottobre il governo ha proposto ${mld(MINISTERO_IT.ddl2027, true)} per il Ministero della Difesa nel 2027. Poi il testo è cambiato alla Camera, che l'ha approvato il 22 dicembre: non abbiamo ancora la cifra aggiornata. Manca il voto del Senato.`,
+              `En octubre el Gobierno propuso ${mld(MINISTERO_IT.ddl2027, false)} para el Ministerio de Defensa en 2027. Después el texto cambió en el Parlamento. La ley salió el 30 de diciembre, pero todavía no hemos encontrado la cifra final del ministerio.`,
+              `A ottobre il governo ha proposto ${mld(MINISTERO_IT.ddl2027, true)} per il Ministero della Difesa nel 2027. Poi il testo è cambiato in Parlamento. La legge è uscita il 30 dicembre, ma non abbiamo ancora trovato la cifra finale del ministero.`,
             )}</p>
             <p>{t(
               `No la compares con los ${mld(IT_TOT, false)} de la OTAN: es otra cuenta.`,
@@ -361,7 +361,7 @@ function Inner({ aggiornato }: { aggiornato?: ReactNode }) {
           </div>
         </div>
         <p className="text-xs text-muted mt-3">
-          {t("Fuentes: ", "Fonti: ")}<Fonte f={FONTI_DIFESA.prorroga} label={t("Hacienda, 21/12/2026", "Hacienda (Spagna), 21/12/2026")} />, <Fonte f={FONTI_DIFESA.camera} label={t("Cámara de Diputados italiana, 24/11/2026", "Camera dei deputati, 24/11/2026")} />, <a href="https://www.ilpost.it/2026/12/22/approvazione-camera-legge-di-bilancio-2027/" target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">{t("Il Post (voto de la Cámara, 22/12/2026)", "Il Post (voto della Camera, 22/12/2026)")}</a>.
+          {t("Fuentes: ", "Fonti: ")}<Fonte f={FONTI_DIFESA.prorroga} label={t("Hacienda, 21/12/2026", "Hacienda (Spagna), 21/12/2026")} />, <Fonte f={FONTI_DIFESA.camera} label={t("Cámara de Diputados italiana, 24/11/2026", "Camera dei deputati, 24/11/2026")} />, <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2026-12-30;242" target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">{t("ley 242/2026", "legge 242/2026")}</a>.
         </p>
       </section>
 

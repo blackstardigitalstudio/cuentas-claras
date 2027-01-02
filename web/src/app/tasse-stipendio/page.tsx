@@ -16,6 +16,8 @@ export const metadata: Metadata = {
     "quante tasse ti tolgono dallo stipendio",
     "cuneo fiscale Italia",
     "scaglioni IRPEF",
+    "scaglioni IRPEF 2027",
+    "taglio IRPEF 2027",
     "trattenute busta paga",
     "percentuale tasse stipendio",
     "costo del lavoro Italia",
@@ -48,7 +50,8 @@ const artLd = articleLd({
   headline: (metadata.title as string) || "Tasse sullo stipendio",
   lang: "it",
   url: `https://www.cuentas-clara.com/tasse-stipendio/`,
-  source: FONTI.ocse,
+  source: [FONTI.ocse, FONTI.manovra2027],
+  dateModified: "2027-01-02",
   about: "Tasse sullo stipendio",
 });
 

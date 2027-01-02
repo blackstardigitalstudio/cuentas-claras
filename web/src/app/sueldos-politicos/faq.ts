@@ -61,6 +61,10 @@ export const RISPOSTA_IT =
   `Dipende dalla carica. Un deputato prende ${itn(IT_LORDO)} lordi al mese (circa ${itn(IT_LORDO * 12)} l'anno), più ${itn(IT_DIARIA)} al mese di diaria per le spese. ` +
   `Un sindaco prende quello che fissa la legge: da ${itn(sindacoMin)} lordi al mese nei comuni più piccoli a ${itn(BASE_IT)} in una città metropolitana.`;
 
+// Hacienda, «Cuantías retributivas 2027» (efectos 1/01/2027), leída el 2/01/2027. Es el sueldo FIJADO; las
+// cifras de 2025 de arriba son lo PERCIBIDO (Portal de Transparencia). Puede subir otro 0,5% (RDL 14/2025).
+export const GOB_2027 = { pres: 101283.36, vice: 95196.36, min: 89361.36 };
+
 export const FAQ_ES: Faq[] = [
   {
     q: "¿Cuánto cobra un político en España?",
@@ -77,6 +81,10 @@ export const FAQ_ES: Faq[] = [
   {
     q: "¿Quién cobra más: diputado, senador o ministro?",
     a: `El ministro: ${ec(MIN_MES)} brutos al mes (2025, en 12 pagas). Un senador tiene ${ec(SEN_ASIG)} al mes de base, en ${SEN_PAGAS} pagas, y un diputado ${ec(DIP_ASIG)} al mes de base (Senado y Congreso, 2026). A los dos parlamentarios se suma una indemnización para gastos que no paga IRPF. El detalle está en la página de cada cargo.`,
+  },
+  {
+    q: "¿Cuánto cobra el presidente del Gobierno en 2027?",
+    a: `El sueldo fijado para 2027 es de ${ec(GOB_2027.pres)} brutos al año, en 12 pagas. Un vicepresidente tiene ${ec(GOB_2027.vice)} y un ministro, ${ec(GOB_2027.min)}. Es la tabla del Ministerio de Hacienda, con la subida del 4,5%.`,
   },
   {
     q: "¿Cuánto cobra el presidente del Congreso de los Diputados?",

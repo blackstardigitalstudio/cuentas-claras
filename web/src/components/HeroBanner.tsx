@@ -53,9 +53,9 @@ export default function HeroBanner({
 }) {
   const srcSet = photoSrcSet(src);
   return (
-    // Móvil: la altura la decide el texto (figcaption en flujo + altura mínima), así
-    // un titular largo nunca se corta. Desde sm: proporción fija y texto encima.
-    <figure className="relative w-full sm:aspect-[16/6.5] md:aspect-[24/7] overflow-hidden rounded-2xl border border-[var(--panel-border)]">
+    // La altura la decide el texto (figcaption en flujo + altura mínima), también en el
+    // ordenador: con proporción fija, un título de dos líneas más la cifra cortaba el kicker.
+    <figure className="relative w-full overflow-hidden rounded-2xl border border-[var(--panel-border)]">
       <picture>
         {photoSources(src).map((s) => (
           <source key={s.type} type={s.type} srcSet={s.srcSet} sizes={PHOTO_SIZES} />
@@ -68,7 +68,7 @@ export default function HeroBanner({
       <div className="absolute inset-0 mix-blend-overlay opacity-40" style={{ background: `radial-gradient(80% 90% at 0% 100%, ${accent}, transparent 60%)` }} />
       <span className="absolute inset-x-0 top-0 h-[3px]" style={{ background: `linear-gradient(90deg, transparent, ${accent}, ${accent2}, transparent)` }} />
 
-      <figcaption className="relative min-h-[13.5rem] sm:min-h-0 sm:absolute sm:inset-0 flex flex-col justify-end p-5 pt-8 sm:p-7 md:p-9 max-w-[92%]">
+      <figcaption className="relative min-h-[13.5rem] sm:min-h-[15rem] md:min-h-[13.25rem] flex flex-col justify-end p-5 pt-8 sm:p-7 md:p-9 max-w-[92%]">
         {kicker && (
           <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] mb-2.5" style={{ color: accent }}>
             <span className="relative flex h-2 w-2 shrink-0">

@@ -1,5 +1,5 @@
 // Fuente única de las FAQ: la página las pinta y el JSON-LD las repite palabra por palabra.
-// Cifre: OCSE, Taxing Wages 2026 (dati 2025). Scaglioni IRPEF 2026: L. 199/2025, Agenzia delle Entrate.
+// Cifre: OCSE, Taxing Wages 2026 (dati 2025). Scaglioni IRPEF 2027: L. 242/2026, art. 1 c. 29 (Gazzetta n. 302 del 30/12/2026).
 export type Faq = { q: string; a: string };
 
 export const FAQ_IT: Faq[] = [
@@ -7,7 +7,8 @@ export const FAQ_IT: Faq[] = [
   { q: "Che percentuale di tasse si paga sullo stipendio?", a: "Dipende da cosa conti. Sul lordo in busta paga ti tolgono i contributi (circa il 9%) e poi l'IRPEF (23%, 33% o 43% a scaglioni). Ma sul costo totale del lavoro, contando anche la parte pagata dall'azienda, si arriva al 45,8%." },
   { q: "Quanto è il netto di 1.500 euro lordi?", a: "Non esiste una risposta valida per tutti, e diffida di chi te la dà secca: il netto cambia secondo detrazioni, figli a carico e addizionali regionali e comunali, che variano da comune a comune. Per una stima precisa serve un calcolo sulla tua situazione." },
   { q: "Perché in busta paga non vedo tutto?", a: "Perché una parte grossa la paga l'azienda prima ancora di arrivare al tuo lordo, e in busta paga non compare. In Spagna, dove l'OCSE dà il dettaglio, è il 23,4% del costo del lavoro: più di IRPF (13,1%) e contributi del lavoratore (5%) messi insieme." },
-  { q: "Come funzionano gli scaglioni IRPEF?", a: "A scaglioni, non tutto insieme: dal 2026 si paga il 23% fino a 28.000 €, il 33% da 28.001 a 50.000 € e il 43% oltre. Se guadagni 30.000 € non paghi il 33% su tutto: paghi il 23% sui primi 28.000 e il 33% solo sui 2.000 rimanenti." },
+  { q: "Come funzionano gli scaglioni IRPEF?", a: "A scaglioni, non tutto insieme: nel 2027 si paga il 23% fino a 28.000 €, il 33% da 28.001 a 55.000 € e il 43% oltre. Se guadagni 30.000 € non paghi il 33% su tutto: paghi il 23% sui primi 28.000 e il 33% solo sui 2.000 rimanenti." },
+  { q: "Chi ci guadagna con il taglio IRPEF 2027?", a: "Chi paga le tasse su più di 50.000 € l'anno. Il 33% arriva fino a 55.000 € invece di 50.000: si risparmiano al massimo 500 € l'anno (calcolo nostro). Sotto i 50.000 € non cambia niente. Vale solo per il 2027. Fonte: legge 242/2026, art. 1, comma 29." },
 ];
 
 export const FAQ_ES: Faq[] = [

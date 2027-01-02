@@ -128,7 +128,7 @@ export default async function StipendioSindacoPage({ params }: Props) {
     "@type": "FAQPage",
     mainEntity: [
       { q: `Quanto guadagna il sindaco di un comune di ${n} abitanti?`, a: `${eur(lordoMese)} lordi al mese, cioè ${eur(lordoAnno)} lordi all'anno. È il ${f.pct}% del trattamento dei Presidenti di Regione (13.800 € al mese), la percentuale che la legge assegna ai comuni ${f.label}.` },
-      { q: `E al netto quanto prende il sindaco di un comune di ${n} abitanti?`, a: `Circa ${eur(Math.round(nettoStimato / 12))} al mese (${eur(nettoStimato)} l'anno), togliendo l'IRPEF secondo gli scaglioni 2026: 23% fino a 28.000 €, 33% fino a 50.000 €, 43% oltre. È una stima: il netto vero cambia con le addizionali del proprio comune e con le detrazioni personali.` },
+      { q: `E al netto quanto prende il sindaco di un comune di ${n} abitanti?`, a: `Circa ${eur(Math.round(nettoStimato / 12))} al mese (${eur(nettoStimato)} l'anno), togliendo l'IRPEF secondo gli scaglioni 2027: 23% fino a 28.000 €, 33% fino a 55.000 €, 43% oltre. È una stima: il netto vero cambia con le addizionali del proprio comune e con le detrazioni personali.` },
       ...(ruoli.length
         ? [{
             q: `E se il comune di ${n} abitanti è capoluogo?`,

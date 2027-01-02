@@ -19,7 +19,7 @@
 //    tecnica DL 27/2025 (pag. 157-160): stima dello Stato per il referendum dell'8-9/06/2025,
 //    SOLO compensi dei seggi e cartoline all'estero. Restano fuori straordinari delle forze
 //    di polizia, stampa delle schede, logistica, spese dei comuni → «almeno».
-//    ⚠️ NON pubblicare quanto prende il singolo scrutatore (non verificato).
+//    Quanto prende il singolo scrutatore: /quanto-prende-uno-scrutatore/ (verificato il 2/01/2027).
 
 import type { Fonte } from "@/lib/jsonld";
 
@@ -163,7 +163,7 @@ export const FAQ_IT = [
   },
   {
     q: "Quanto costa una sezione elettorale?",
-    a: `${fIt(SEZIONE.referendum)} € per una sezione con il referendum del 2025 (cinque quesiti), ${fIt(SEZIONE.comunali)} € con le sole comunali, ${fIt(SEZIONE.insieme)} € con tutte e due. Sono i soldi per chi fa funzionare il seggio. Un seggio speciale, come quello in ospedale, costa ${SEZIONE.specialeRef} € (${SEZIONE.specialeCom} € con le comunali).`,
+    a: `${fIt(SEZIONE.referendum)} € per una sezione con il referendum del 2025 (cinque quesiti), ${fIt(SEZIONE.comunali)} € con le sole comunali (sempre 2025), ${fIt(SEZIONE.insieme)} € con tutte e due. Sono i soldi per chi fa funzionare il seggio. Un seggio speciale, come quello in ospedale, costa ${SEZIONE.specialeRef} € (${SEZIONE.specialeCom} € con le comunali).`,
   },
   {
     q: "Perché si mandano le cartoline agli italiani all'estero e quanto costano?",

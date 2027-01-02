@@ -60,15 +60,15 @@ export function nEu(n: number): string {
 }
 export const euro = (n: number) => `${nEu(n)} €`;
 
-// IRPEF 2026: tre scaglioni — 23% fino a 28.000 €, 33% da 28.001 a 50.000 €,
-// 43% oltre (L. 199/2025, confermata dall'Agenzia delle Entrate).
+// IRPEF 2027: tre scaglioni — 23% fino a 28.000 €, 33% da 28.001 a 55.000 €,
+// 43% oltre (L. 242/2026, art. 1 c. 29). ⚠️ Vale SOLO per il 2027: ricontrollare a gennaio 2028.
 // ⚠️ È un CALCOLO, non un dato ufficiale sul singolo sindaco: non tiene conto
 // delle detrazioni (che alzano il netto) né delle addizionali regionali e
 // comunali (che lo abbassano, e cambiano da comune a comune). Va sempre
 // presentato come stima, con il metodo in chiaro.
 export const SCAGLIONI_IRPEF = [
   { fino: 28000, aliquota: 0.23 },
-  { fino: 50000, aliquota: 0.33 },
+  { fino: 55000, aliquota: 0.33 },
   { fino: Infinity, aliquota: 0.43 },
 ];
 
@@ -136,8 +136,8 @@ export const FONTE_IT = {
   url: "https://dait.interno.gov.it/documenti/decreto-fl-30-05-2022-all-a.pdf",
 };
 export const FONTE_IRPEF = {
-  name: "Agenzia delle Entrate · aliquote e calcolo dell'IRPEF",
-  url: "https://www.agenziaentrate.gov.it/portale/imposta-sul-reddito-delle-persone-fisiche-irpef-/aliquote-e-calcolo-dell-irpef",
+  name: "Legge 30/12/2026 n. 242 (Bilancio 2027), art. 1 comma 29 · Gazzetta Ufficiale n. 302",
+  url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2026-12-30;242",
 };
 // Nel País Vasco i tetti li fissano gli órganos forales, non lo Stato (Ley 2/2016, art. 31.5).
 export const FUENTE_EUSKADI = { name: "BOE · Ley 2/2016 de Instituciones Locales de Euskadi, art. 31.5", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2016-4171" };

@@ -117,7 +117,7 @@ export default function FasciaClient(p: Props) {
           <div className="glass p-4 space-y-2">
             {[
               { l: "Lordo all'anno (dato di legge)", v: eur(p.lordoAnno), c: "#22d3ee" },
-              { l: "IRPEF secondo gli scaglioni 2026", v: "− " + eur(p.irpef), c: "#f43f5e" },
+              { l: "IRPEF secondo gli scaglioni 2027", v: "− " + eur(p.irpef), c: "#f43f5e" },
               { l: "Resta, prima di addizionali e detrazioni", v: eur(p.nettoStimato), c: "#34d399" },
             ].map((r, i) => (
               <div key={r.l} className={"flex items-baseline justify-between gap-3" + (i === 2 ? " pt-2 border-t border-[var(--panel-border)]" : "")}>
@@ -130,7 +130,7 @@ export default function FasciaClient(p: Props) {
             </p>
           </div>
           <p className="text-[11px] text-muted mt-2">
-            Come l&apos;abbiamo calcolato: IRPEF 2026 al 23% fino a 28.000 €, 33% da 28.001 a 50.000 €, 43% oltre.
+            Come l&apos;abbiamo calcolato: IRPEF 2027 al 23% fino a 28.000 €, 33% da 28.001 a 55.000 €, 43% oltre.
             Non abbiamo tolto le <b>addizionali regionali e comunali</b> (dallo 0,5% al 3,3% circa, cambiano da comune
             a comune: abbassano il netto) né aggiunto le <b>detrazioni</b> (lo alzano). Per questo è una stima e non
             una certezza — chi ti dà una cifra netta secca sta indovinando.
@@ -196,7 +196,7 @@ export default function FasciaClient(p: Props) {
               },
               {
                 q: `E al netto quanto prende il sindaco di un comune di ${ab} abitanti?`,
-                a: `Circa ${eur(Math.round(p.nettoStimato / 12))} al mese (${eur(p.nettoStimato)} l'anno), togliendo l'IRPEF secondo gli scaglioni 2026: 23% fino a 28.000 €, 33% fino a 50.000 €, 43% oltre. È una stima: il netto vero cambia con le addizionali del proprio comune e con le detrazioni personali.`,
+                a: `Circa ${eur(Math.round(p.nettoStimato / 12))} al mese (${eur(p.nettoStimato)} l'anno), togliendo l'IRPEF secondo gli scaglioni 2027: 23% fino a 28.000 €, 33% fino a 55.000 €, 43% oltre. È una stima: il netto vero cambia con le addizionali del proprio comune e con le detrazioni personali.`,
               },
               ...(p.ruoli.length
                 ? [{

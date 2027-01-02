@@ -128,5 +128,5 @@ export const FAQ_IT: Faq[] = [
   { q: "Quanto costa la sanità pubblica a ogni cittadino?", a: "2.388 € a testa nel 2025, secondo l'Istat: circa 199 € al mese. È la media. Non ti arriva nessun conto a casa: si paga con le tasse di tutti." },
   { q: "Quanto si paga di tasca propria per la sanità?", a: "719 € a testa nel 2025, secondo l'Istat. In tutto le famiglie hanno speso 42,4 miliardi: il 22,3% di tutta la spesa sanitaria." },
   { q: "Quale regione spende di più per la sanità?", a: "La Lombardia, con 24,2 miliardi nel 2025. Poi Lazio (13,2) e Campania (12,7). Attento però: sono anche le tre regioni con più abitanti. Il totale non dice chi spende di più a testa." },
-  { q: "Quanto spenderà l'Italia per la sanità nei prossimi anni?", a: "Il governo prevede 151,7 miliardi nel 2027, 155,6 nel 2028 e 160 nel 2029. Rispetto al PIL si passa dal 6,4% del 2026 al 6,3%, e lì si resta fino al 2029. Sono previsioni a leggi invariate: possono cambiare." },
+  { q: "Quanto spenderà l'Italia per la sanità nei prossimi anni?", a: "Il governo prevede 151,7 miliardi nel 2027, 155,6 nel 2028 e 160 nel 2029. Rispetto al PIL si passa dal 6,4% del 2026 al 6,3%, e lì si resta fino al 2029. Sono previsioni fatte prima della Manovra 2027: possono cambiare." },
 ];

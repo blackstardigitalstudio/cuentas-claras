@@ -239,7 +239,7 @@ function CorpoIt() {
       </section>
 
       <section className="mt-10">
-        <Titolo sotto="Il 2025 è già speso. Dal 2026 in poi sono previsioni del governo, se le leggi restano quelle di oggi.">Quanto si spenderà fino al 2029</Titolo>
+        <Titolo sotto="Il 2025 è già speso. Dal 2026 in poi sono previsioni del governo, fatte prima della Manovra 2027.">Quanto si spenderà fino al 2029</Titolo>
         <div className="glass overflow-x-auto">
           <table className="w-full text-sm">
             <caption className="sr-only">Spesa sanitaria pubblica in Italia dal 2025 al 2029</caption>

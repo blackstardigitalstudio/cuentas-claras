@@ -43,7 +43,7 @@ const artLd = articleLd({
   lang: "es",
   url: PAGE_URL,
   description: DESC_ES,
-  source: [FUENTES.boe, FUENTES.boeConv, FUENTES.ssAprobada, FUENTES.moncloa, FUENTES.ss27nov, FUENTES.ine, FUENTES.ley21, FUENTES.gu],
+  source: [FUENTES.boe, FUENTES.boeConv, FUENTES.ssAprobada, FUENTES.moncloa, FUENTES.ss27nov, FUENTES.ine, FUENTES.ley21, FUENTES.gu, FUENTES.manovra, FUENTES.inps2027],
   about: "Revalorización de las pensiones en 2027",
   datePublished: PUBBLICATA,
   dateModified: RIVISTA,

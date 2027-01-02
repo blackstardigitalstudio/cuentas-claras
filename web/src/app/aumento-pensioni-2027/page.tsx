@@ -9,8 +9,8 @@ const PAGE_URL = `${SITE}/aumento-pensioni-2027/`;
 // Versione ITALIANA (gemella di /subida-pensiones-2027/). Ricerche vere (autocompletamento
 // Google, 15/12/2026): «aumento pensioni 2027 tabella», «rivalutazione pensioni 2027 tabella»,
 // «pensione minima 2027». Cifre in ../subida-pensiones-2027/dati.ts.
-// Quando esce la circolare INPS di fine dicembre: sostituire il minimo 2027 calcolato con quello
-// ufficiale e mettere la soglia esatta di 4 volte il minimo.
+// Aggiornata il 2/01/2027 con la legge di Bilancio (242/2026) e la circolare INPS 134/2026.
+// Manca il messaggio INPS sul ricalcolo per chi sta tra 4 e 6 volte il minimo.
 // openGraph.locale "it_IT" è obbligatorio: scripts/fix-lang.mjs lo usa per mettere lang="it".
 export const metadata: Metadata = {
   title: TITLE_IT,
@@ -40,13 +40,13 @@ const breadcrumbLd = {
     { "@type": "ListItem", position: 3, name: "Aumento pensioni 2027", item: PAGE_URL },
   ],
 };
-// Rivista il 26/12/2026: comunicato INPS dell'11/11 e dati spagnoli del BOE.
+// Rivista il 2/01/2027: fasce della legge 242/2026 e minimo della circolare INPS 134/2026.
 const artLd = articleLd({
   headline: TITLE_IT,
   lang: "it",
   url: PAGE_URL,
   description: DESC_IT,
-  source: [FUENTES.gu, FUENTES.inpsCedolino, FUENTES.inpsGennaio, FUENTES.inps2026, FUENTES.camera, FUENTES.boe, FUENTES.boeConv],
+  source: [FUENTES.manovra, FUENTES.inps2027, FUENTES.gu, FUENTES.inpsCedolino, FUENTES.inps2026, FUENTES.camera, FUENTES.boe, FUENTES.boeConv],
   about: "Rivalutazione delle pensioni nel 2027",
   datePublished: PUBBLICATA,
   dateModified: RIVISTA,

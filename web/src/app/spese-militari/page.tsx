@@ -54,7 +54,7 @@ const breadcrumbLd = { "@context": "https://schema.org", "@type": "BreadcrumbLis
 // (2014-2026)», dati al 3/07/2026 (vedi il commento in testa a dati.ts).
 const DATO_NATO_DATE = "2026-07-03";
 // Ultima revisione della pagina (testi e dati nuovi: % del PIL per anno, DPP, manovra 2027).
-const REVISIONE_DATE = "2026-12-27";
+const REVISIONE_DATE = "2027-01-02";
 const artLd = articleLd({
   headline: metadata.title as string,
   lang: "it",

@@ -8,7 +8,7 @@ import SimpleExplainer from "@/components/SimpleExplainer";
 import ShareBar from "@/components/ShareBar";
 import Aggiornato from "@/components/Aggiornato";
 import {
-  FUENTES, PRENSA, SC, SC_VECINO, SC_VOCI, SC_CURIOSI, ES_PARTES, LP, STATO, STATO_MEDIA, SANTHIA,
+  FUENTES, PRENSA, SC, SC_VECINO, SC_VOCI, SC_CURIOSI, ES_PARTES, LP, STATO, STATO_2025, STATO_MEDIA, SANTHIA, SC_2027, CARRO, VELA_2025, VIAREGGIO_2027, DATE_ES, DATE_IT,
   BILANCI_IT, CENTO, SCIACCA, VIAREGGIO_COMUNE, CARNEVALI_IT, FAQ_ES, FAQ_IT, fEs, fIt, eurEs, eurIt,
 } from "./dati";
 
@@ -31,7 +31,7 @@ function Inner() {
   const kpi = it
     ? [
         { v: String(STATO.ammessi), l: `carnevali con il contributo, su ${STATO.domande} domande` },
-        { v: eurIt(STATO.massimo), l: "il massimo: Viareggio e Putignano" },
+        { v: eurIt(STATO.massimo), l: "il massimo, a Putignano" },
         { v: eurIt(STATO_MEDIA), l: "in media a carnevale (conto nostro)" },
       ]
     : [
@@ -70,7 +70,11 @@ function Inner() {
         `¿Y al final? El alcalde habló de ${fEs(SC.gastado, 1)} millones gastados. De ellos, ${fEs(SC.fuera, 1)} millones llegaron de patrocinios, ayudas y puestos de venta. Lo cuenta `,
         `E alla fine? Il sindaco ha parlato di ${fIt(SC.gastado, 1)} milioni spesi. Di questi, ${fIt(SC.fuera, 1)} milioni sono arrivati da sponsor, contributi e bancarelle. Lo racconta `,
       )}<Fonte f={PRENSA.santaCruz} />.</p>
-      <p className="text-xs text-muted mt-3">{t("Fuente: ", "Fonte: ")}<Fonte f={FUENTES.santaCruz} />.</p>
+      <p className="text-sm text-muted mt-2">{t(
+        `¿Y en 2027? El ayuntamiento da ${fEs(SC_2027.fiestas, 1)} millones a toda el área de Fiestas, no solo al Carnaval. Para el Carnaval, el concejal habla de unos ${fEs(SC_2027.prensa, 1)} millones. Lo cuenta `,
+        `E nel 2027? Il comune dà ${fIt(SC_2027.fiestas, 1)} milioni a tutta l'area Feste, non solo al Carnevale. Per il Carnevale l'assessore parla di circa ${fIt(SC_2027.prensa, 1)} milioni. Lo racconta `,
+      )}<Fonte f={PRENSA.sc2027} />.</p>
+      <p className="text-xs text-muted mt-3">{t("Fuentes: ", "Fonti: ")}<Fonte f={FUENTES.santaCruz} />, <Fonte f={FUENTES.sc2027} />.</p>
     </section>
   );
 
@@ -90,18 +94,27 @@ function Inner() {
           `En octubre de 2026 el ayuntamiento puso otros ${eurEs(LP.extra)} para pagar lo que faltaba.`,
           `A ottobre 2026 il comune ha messo altri ${eurIt(LP.extra)} per pagare quello che mancava.`,
         )} <Fonte f={PRENSA.lpExtra} /></li>
-        <li>{t(`Para 2027 se prevén ${LP.previsto2027} millones.`, `Per il 2027 se ne prevedono ${LP.previsto2027}.`)} <Fonte f={PRENSA.lp2027} /></li>
+        <li>{t(
+          `Para 2027 se prevén ${LP.previsto2027} millones. Solo los artistas pasan de ${fEs(LP.artistas2026, 2)} a ${fEs(LP.artistas2027, 1)} millones.`,
+          `Per il 2027 se ne prevedono ${LP.previsto2027}. Solo gli artisti passano da ${fIt(LP.artistas2026, 2)} a ${fIt(LP.artistas2027, 1)} milioni.`,
+        )} <Fonte f={PRENSA.lp2027} /></li>
+        <li>{t(`El concierto de Marc Anthony, en 2026: ${eurEs(LP.marc)}, impuestos incluidos.`, `Il concerto di Marc Anthony, nel 2026: ${eurIt(LP.marc)}, tasse comprese.`)} <Fonte f={PRENSA.marc} /></li>
       </ul>
+      <p className="text-sm text-muted mt-3">{t(
+        `Un trozo sí es oficial: en noviembre de 2025 el pleno añadió ${eurEs(LP.pleno2025)} para organizar el Carnaval de 2026. `,
+        `Un pezzo ufficiale c'è: a novembre 2025 il consiglio comunale ha aggiunto ${eurIt(LP.pleno2025)} per organizzare il Carnevale 2026. `,
+      )}<Fonte f={FUENTES.lpPleno} /></p>
     </section>
   );
 
   const altriEs = (
     <section className="mt-10">
-      <h2 className="text-lg md:text-xl font-semibold">{t("Cádiz, Águilas y Vilanova: solo una parte", "Cadice, Águilas e Vilanova: solo una parte")}</h2>
+      <h2 className="text-lg md:text-xl font-semibold">{t("Cádiz, Badajoz, Águilas y Vilanova: solo una parte", "Cadice, Badajoz, Águilas e Vilanova: solo una parte")}</h2>
       <p className="text-xs text-cyan/70 mb-4">{t("Estas cifras son oficiales, pero no son el coste de toda la fiesta.", "Queste cifre sono ufficiali, ma non sono il costo di tutta la festa.")}</p>
       <ul className="space-y-3">
         {[
-          { c: "Cádiz", v: ES_PARTES.coac, d: t("Lo máximo en premios del COAC 2026, adultos", "Il massimo in premi del concorso COAC 2026, adulti"), f: FUENTES.coac },
+          { c: "Cádiz", v: ES_PARTES.coac, d: t("Lo máximo en premios del COAC 2027, adultos", "Il massimo in premi del concorso COAC 2027, adulti"), f: FUENTES.coac },
+          { c: "Badajoz", v: ES_PARTES.badajoz, d: t("Premios y ayudas de los concursos de 2027. Suma nuestra de seis bases", "Premi e aiuti dei concorsi 2027. Somma nostra di sei bandi"), f: FUENTES.badajoz },
           { c: "Águilas", v: ES_PARTES.aguilas, d: t("Al año, para la Federación de Peñas. Incluye actos de verano", "L'anno, alla federazione dei gruppi. Compresi eventi estivi"), f: FUENTES.aguilas },
           { c: "Vilanova i la Geltrú", v: ES_PARTES.vilanova, d: t("En 2026, para la federación que organiza el Carnaval", "Nel 2026, alla federazione che organizza il Carnevale"), f: FUENTES.vilanova },
         ].map((r) => (
@@ -118,14 +131,14 @@ function Inner() {
     </section>
   );
 
-  // 🇮🇹 Il fondo dello Stato, tutti e 63
+  // 🇮🇹 Il fondo dello Stato, tutti e 85
   const statoIt = (
     <section className="mt-10">
       <h2 className="text-lg md:text-xl font-semibold">🇮🇹 {t("Lo que paga el Estado italiano, pueblo a pueblo", "Quanto dà lo Stato, paese per paese")}</h2>
-      <p className="text-xs text-cyan/70 mb-4">{t(`Los ${STATO.ammessi} carnavales históricos con dinero de 2025, por orden de euros.`, `I ${STATO.ammessi} carnevali storici con i soldi del 2025, in ordine di euro.`)}</p>
+      <p className="text-xs text-cyan/70 mb-4">{t(`Los ${STATO.ammessi} carnavales históricos con dinero de ${STATO.anno}, por orden de euros.`, `Gli ${STATO.ammessi} carnevali storici con i soldi del ${STATO.anno}, in ordine di euro.`)}</p>
       <div className="glass overflow-x-auto max-h-[32rem] overflow-y-auto" tabIndex={0} role="region" aria-label={t("Tabla de los carnavales", "Tabella dei carnevali")}>
         <table className="w-full text-sm">
-          <caption className="sr-only">{t("Ayudas del Estado italiano a los carnavales históricos, 2025", "Contributi dello Stato ai carnevali storici, 2025")}</caption>
+          <caption className="sr-only">{t("Ayudas del Estado italiano a los carnavales históricos, 2026", "Contributi dello Stato ai carnevali storici, 2026")}</caption>
           <thead>
             <tr className="text-left text-xs text-muted">
               <th scope="col" className="px-3 py-2.5 font-medium">{t("Carnaval", "Carnevale")}</th>
@@ -159,9 +172,9 @@ function Inner() {
     <section className="mt-6 glass p-5 border border-cyan/25">
       <h2 className="text-lg font-semibold mb-2">🎭 Il trucco: decide un voto</h2>
       <p className="text-sm text-muted">Una commissione dà un punteggio a ogni carnevale, fino a 100. Sotto {STATO.soglia} non prendi niente. Più punti hai, più soldi arrivano.</p>
-      <p className="text-sm text-muted mt-2">Ci sono due tetti. Lo Stato copre al massimo il {STATO.quotaMax}% delle spese ammesse. E non dà mai più di quello che hai chiesto. Per questo Frosinone ha 75 punti come Sanremo, ma prende meno.</p>
-      <p className="text-sm text-muted mt-2">Dal 2025 il fondo è nuovo, con regole nuove. E per qualcuno i soldi sono molti meno. Santhià aveva {eurIt(SANTHIA.a2024, 2)} per il 2024. Per il 2025 ne ha {eurIt(SANTHIA.a2025, 2)}.</p>
-      <p className="text-xs text-muted mt-2">Fonti: <Fonte f={FUENTES.micDecreto} />, <Fonte f={FUENTES.micPagamenti} />.</p>
+      <p className="text-sm text-muted mt-2">Ci sono due tetti. Lo Stato copre al massimo il {STATO.quotaMax}% delle spese ammesse. E non dà mai più di quello che hai chiesto. Per questo Remanzacco ha 71 punti come Saluzzo, ma prende meno della metà.</p>
+      <p className="text-sm text-muted mt-2">Nel 2026 quasi tutti prendono meno. La torta è quasi uguale, ma le fette sono {STATO.ammessi}: nel 2025 erano {STATO_2025.ammessi}. Santhià aveva {eurIt(SANTHIA.a2024, 2)} per il 2024, con le regole vecchie. Per il 2025 ne ha avuti {eurIt(SANTHIA.a2025, 2)}, per il 2026 {eurIt(SANTHIA.a2026, 2)}.</p>
+      <p className="text-xs text-muted mt-2">Fonti: <Fonte f={FUENTES.micDecreto} />, <Fonte f={FUENTES.micDecreto2025} />, <Fonte f={FUENTES.micPagamenti} />.</p>
     </section>
   );
 
@@ -188,6 +201,11 @@ function Inner() {
           </div>
         ))}
         <div className="glass p-4">
+          <h3 className="font-semibold">Quanto costa un carro?</h3>
+          <p className="text-sm text-muted mt-1">A Putignano, nel 2025, ogni carro ha avuto {eurIt(CARRO.putignano)} di contributo. <Fonte f={FUENTES.putignano2025} label="Bilancio 2025" /></p>
+          <p className="text-sm text-muted mt-2">A Sciacca, per il 2027, sono {eurIt(CARRO.sciacca)} a carro. Lo scrive il <Fonte f={PRENSA.sciacca2027} />.</p>
+        </div>
+        <div className="glass p-4">
           <h3 className="font-semibold">Cento e Sciacca</h3>
           <p className="text-sm text-muted mt-1">Cento, 2026: la Regione mette {eurIt(CENTO.regione)} su un progetto da {eurIt(CENTO.progetto)}. <Fonte f={FUENTES.cento} label="Regione Emilia-Romagna" /></p>
           <p className="text-sm text-muted mt-2">Sciacca, 2026: il Comune ha presentato alla Regione un conto di {eurIt(SCIACCA.spesa, 2)}. La Regione ne ha pagati {eurIt(SCIACCA.regione, 2)}. <Fonte f={FUENTES.sciacca} label="Regione Siciliana" /></p>
@@ -199,8 +217,8 @@ function Inner() {
   const mancaIt = (
     <section className="mt-6 glass p-5 border border-violet-400/25">
       <h2 className="text-lg font-semibold mb-2">🔎 Viareggio e Venezia: cosa manca</h2>
-      <p className="text-sm text-muted"><strong className="text-fg">Viareggio.</strong> Dallo Stato arrivano {eurIt(STATO.massimo, 2)}. Per il Comune la stampa parla di {eurIt(VIAREGGIO_COMUNE)} nel 2026 e cita una delibera. La Regione, dice lo stesso giornale, scende da un milione a 700.000 €. Noi i documenti non li abbiamo ancora letti. <Fonte f={PRENSA.viareggio} /></p>
-      <p className="text-sm text-muted mt-2"><strong className="text-fg">Venezia.</strong> Nessuna cifra ufficiale trovata. E non è nell&apos;elenco dei contributi dello Stato per il 2025.</p>
+      <p className="text-sm text-muted"><strong className="text-fg">Viareggio.</strong> Per il 2027 la Fondazione prevede costi per {eurIt(VIAREGGIO_2027)} (lo scrive <Fonte f={PRENSA.viareggio2027} />). Lo Stato, per il 2026, ne ha assegnati {eurIt(STATO.viareggio, 2)}. Per il Comune la stampa parla di {eurIt(VIAREGGIO_COMUNE)} nel 2026 e cita una delibera. La Regione, dice lo stesso giornale, scende da un milione a 700.000 €. Noi i documenti non li abbiamo ancora letti. <Fonte f={PRENSA.viareggio} /></p>
+      <p className="text-sm text-muted mt-2"><strong className="text-fg">Venezia.</strong> Una cifra solo per il Carnevale non l&apos;abbiamo ancora trovata. Nel 2025 il Comune ha riconosciuto {eurIt(VELA_2025)} a Vela, la sua società, per tutti gli eventi della città insieme. Nell&apos;elenco dei contributi dello Stato Venezia non c&apos;è. <Fonte f={FUENTES.vela} /></p>
     </section>
   );
 
@@ -216,9 +234,22 @@ function Inner() {
   const italiaInBreve = (
     <section className="mt-10 glass p-5 border border-rose-400/25">
       <h2 className="text-lg font-semibold mb-2">🇮🇹 ¿Y en Italia?</h2>
-      <p className="text-sm text-muted">Allí el Estado también pone dinero, pero poco. En 2025 asignó {eurEs(STATO.totale)} a {STATO.ammessi} carnavales. Viareggio, el que más recibió junto a Putignano, se llevó {eurEs(STATO.massimo)}.</p>
+      <p className="text-sm text-muted">Allí el Estado también pone dinero, pero poco. Para 2026 asignó {eurEs(STATO.totale)} a {STATO.ammessi} carnavales. Viareggio, el más famoso, se llevó {eurEs(STATO.viareggio)}.</p>
       <p className="text-sm text-muted mt-2">El resto llega de otros sitios. En Acireale, en 2025, el ayuntamiento puso {eurEs(BILANCI_IT[0].comune)} y las entradas dejaron {eurEs(BILANCI_IT[0].biglietti)}.</p>
       <p className="text-xs text-muted mt-2">Fuentes: <Fonte f={FUENTES.micDecreto} />, <Fonte f={FUENTES.acireale} />.</p>
+    </section>
+  );
+
+  // Quando è: la prima cosa che la gente cerca a gennaio.
+  const quando = (
+    <section className="mt-10 glass p-5 border border-cyan/25">
+      <h2 className="text-lg font-semibold mb-2">📅 {t("¿Cuándo es el Carnaval 2027?", "Quando è il Carnevale 2027?")}</h2>
+      <p className="text-sm text-muted">{t("El Martes de Carnaval cae el 9 de febrero. Pero cada ciudad va a su ritmo:", "Il martedì grasso è il 9 febbraio. Ma ogni città ha le sue date:")}</p>
+      <ul className="mt-3 space-y-2 text-sm">
+        {(it ? DATE_IT : DATE_ES).map((r) => (
+          <li key={r.c}><strong>{r.c}.</strong> <span className="text-muted">{r.d}. <Fonte f={r.f} /></span></li>
+        ))}
+      </ul>
     </section>
   );
 
@@ -238,7 +269,7 @@ function Inner() {
           title={t("¿CUÁNTO CUESTA", "QUANTO COSTA")}
           highlight={t("EL CARNAVAL?", "IL CARNEVALE?")}
           stat={it ? `${fIt(STATO.totale / 1e6, 1)} mln €` : `${fEs(SC.total / 1e6)} M€`}
-          statLabel={t("Santa Cruz de Tenerife, presupuesto de 2026", `dallo Stato a ${STATO.ammessi} carnevali (2025)`)}
+          statLabel={t("Santa Cruz de Tenerife, presupuesto de 2026", `dallo Stato a ${STATO.ammessi} carnevali (2026)`)}
           accent={colore}
           accent2={it ? "#fbbf24" : "#f43f5e"}
         />
@@ -246,7 +277,7 @@ function Inner() {
 
       <header className="pt-5">
         {/* In spagnolo niente riga con la data: il documento di Santa Cruz non ne riporta una certa. */}
-        {it && <Aggiornato date="2025-11-24" source="Ministero della Cultura" sourceUrl={FUENTES.micDecreto.url} locale="it" />}
+        {it && <Aggiornato date="2026-11-26" source="Ministero della Cultura" sourceUrl={FUENTES.micDecreto.url} locale="it" />}
         <p className="text-sm md:text-base text-muted max-w-2xl mt-2">{t(
           `Sales a la calle disfrazado y la fiesta parece gratis. No lo es. En Santa Cruz de Tenerife, el Carnaval de 2026 tenía ${eurEs(SC.total)} en el presupuesto de Fiestas, la entidad del ayuntamiento que lo organiza. Son unos ${SC_VECINO} € por vecino. Aquí ves en qué se van.`,
           `Guardi passare i carri e tiri i coriandoli. Ma chi paga? Lo Stato mette ${eurIt(STATO.totale)}, divisi tra ${STATO.ammessi} carnevali. Il resto? Nei tre bilanci che abbiamo letto arriva da Comune, Regione, biglietti e sponsor. Ecco i conti, paese per paese.`,
@@ -278,11 +309,11 @@ function Inner() {
         ))}
       </div>
 
-      {it ? <>{statoIt}{truccoIt}{bilanciIt}{mancaIt}{spagnaInBreve}</> : <>{santaCruz}{lasPalmas}{altriEs}{italiaInBreve}</>}
+      {it ? <>{statoIt}{truccoIt}{bilanciIt}{mancaIt}{quando}{spagnaInBreve}</> : <>{santaCruz}{lasPalmas}{altriEs}{quando}{italiaInBreve}</>}
 
       <ShareBar className="mt-8" lang={it ? "it" : "es"} text={t(
         `🎭 El Carnaval de Santa Cruz de Tenerife: ${eurEs(SC.total)} en 2026. Solo para artistas, ${eurEs(SC_VOCI[0].eur)}. 👀 Mira en qué se va el resto`,
-        `🎭 Lo Stato divide ${eurIt(STATO.totale)} tra ${STATO.ammessi} carnevali. A Viareggio ne vanno ${eurIt(STATO.massimo)}. 👀 Guarda quanto prende il tuo`,
+        `🎭 Lo Stato divide ${eurIt(STATO.totale)} tra ${STATO.ammessi} carnevali. A Viareggio ne vanno ${eurIt(STATO.viareggio)}. 👀 Guarda quanto prende il tuo`,
       )} />
 
       <section className="mt-10">
@@ -295,7 +326,7 @@ function Inner() {
             </details>
           ))}
         </div>
-        <p className="text-xs text-muted mt-3">{t("Cifras comprobadas el 24/12/2026.", "Cifre controllate il 24/12/2026.")}</p>
+        <p className="text-xs text-muted mt-3">{t("Cifras comprobadas el 2/01/2027.", "Cifre controllate il 2/01/2027.")}</p>
       </section>
 
       <nav className="mt-10 flex flex-wrap gap-3">

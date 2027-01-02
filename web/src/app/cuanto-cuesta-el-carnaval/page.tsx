@@ -8,7 +8,7 @@ const URL = `${SITE}/cuanto-cuesta-el-carnaval/`;
 
 // Versión ESPAÑOLA. Cifre da ./dati.ts: mai a mano.
 const TITLE = "¿Cuánto cuesta el Carnaval? 7 M€ en Santa Cruz: ¿en qué?";
-const DESC = `${eurEs(SC.total)} para el Carnaval de Santa Cruz de Tenerife en 2026. ¿Cuánto va a los artistas y cuánto a los grupos? Con Las Palmas, Cádiz e Italia.`;
+const DESC = `Carnaval 2027: ¿quién lo paga? ${eurEs(SC.total)} en Santa Cruz en 2026, partida a partida. Con Las Palmas, los premios del COAC de Cádiz y Badajoz.`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -18,7 +18,9 @@ export const metadata: Metadata = {
     "presupuesto carnaval santa cruz de tenerife",
     "presupuesto carnaval las palmas",
     "cuánto cuesta el carnaval de cádiz",
-    "premios coac 2026",
+    "premios coac 2027",
+    "presupuesto carnaval 2027",
+    "cuánto cobró marc anthony carnaval las palmas",
     "dinero público carnaval",
   ],
   alternates: {
@@ -45,11 +47,11 @@ const artLd = articleLd({
   headline: TITLE,
   lang: "es",
   url: URL,
-  source: [FUENTES.santaCruz, FUENTES.coac, FUENTES.aguilas, FUENTES.vilanova, FUENTES.micDecreto, FUENTES.acireale],
+  source: [FUENTES.santaCruz, FUENTES.coac, FUENTES.badajoz, FUENTES.sc2027, FUENTES.lpPleno, FUENTES.aguilas, FUENTES.vilanova, FUENTES.micDecreto, FUENTES.acireale],
   about: "Dinero público del Carnaval",
   description: DESC,
   datePublished: "2026-12-24",
-  dateModified: "2026-12-24",
+  dateModified: "2027-01-02",
 });
 
 export default function CuantoCuestaElCarnavalPage() {

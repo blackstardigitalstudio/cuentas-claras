@@ -135,6 +135,9 @@ function Inner() {
         <Link href={it ? "/stipendi-sindaci/" : "/sueldos-alcaldes/"} className="px-5 py-2.5 rounded-full font-medium border border-[var(--panel-border)] hover:border-cyan transition inline-block">
           {t("Los sueldos de los alcaldes", "Gli stipendi dei sindaci")}
         </Link>
+        <Link href={it ? "/quanto-guadagna-un-carabiniere/" : "/sueldo-policia-guardia-civil/"} className="px-5 py-2.5 rounded-full font-medium border border-[var(--panel-border)] hover:border-cyan transition inline-block">
+          {t("Guardia civil y policía, 2027", "Carabiniere e poliziotto, 2027")}
+        </Link>
       </nav>
 
       <footer className="mt-16 pt-8 border-t border-[var(--panel-border)] text-sm text-muted">

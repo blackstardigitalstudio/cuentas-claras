@@ -8,7 +8,7 @@ const URL = `${SITE}/quanto-costa-il-carnevale/`;
 
 // Versione ITALIANA. Cifre da ../cuanto-cuesta-el-carnaval/dati.ts: mai a mano.
 const TITLE = "Quanto costa il Carnevale? 1,4 milioni dallo Stato: a chi?";
-const DESC = `Per il 2025 lo Stato aiuta ${STATO.ammessi} carnevali storici: Viareggio, Putignano, Fano, Cento, Ivrea. Quanto prende ognuno? E quanto mettono Comune e Regione?`;
+const DESC = `Lo Stato aiuta ${STATO.ammessi} carnevali storici: Viareggio, Putignano, Fano, Cento, Ivrea. Quanto prende il tuo? E un carro quanto costa? Con le date del 2027.`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -16,7 +16,9 @@ export const metadata: Metadata = {
   keywords: [
     "quanto costa il carnevale",
     "contributi carnevali storici",
-    "fondo carnevali storici 2025",
+    "fondo carnevali storici 2026",
+    "quanto costa un carro di carnevale",
+    "quanto costa il carnevale di viareggio",
     "carnevale di viareggio contributi",
     "quanto costa il carnevale di venezia",
     "soldi pubblici carnevale",
@@ -45,11 +47,11 @@ const artLd = articleLd({
   headline: TITLE,
   lang: "it",
   url: URL,
-  source: [FUENTES.micDecreto, FUENTES.micPagamenti, FUENTES.micAvviso2026, FUENTES.acireale, FUENTES.putignano, FUENTES.ivrea, FUENTES.cento, FUENTES.sciacca, FUENTES.santaCruz],
+  source: [FUENTES.micDecreto, FUENTES.micDecreto2025, FUENTES.micPagamenti, FUENTES.micAvviso2026, FUENTES.acireale, FUENTES.putignano, FUENTES.putignano2025, FUENTES.vela, FUENTES.ivrea, FUENTES.cento, FUENTES.sciacca, FUENTES.santaCruz],
   about: "Soldi pubblici del Carnevale",
   description: DESC,
   datePublished: "2026-12-24",
-  dateModified: "2026-12-24",
+  dateModified: "2027-01-02",
 });
 
 export default function QuantoCostaIlCarnevalePage() {

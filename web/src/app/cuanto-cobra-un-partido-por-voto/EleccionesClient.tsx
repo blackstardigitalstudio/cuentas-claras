@@ -339,6 +339,9 @@ function Inner() {
         <Link href={it ? "/stipendi-politici/" : "/sueldos-politicos/"} className="px-5 py-2.5 rounded-full font-medium text-[#05070f] bg-gradient-to-r from-cyan to-violet hover:brightness-110 transition inline-block">
           {t("Sueldos de los políticos", "Stipendi dei politici")}
         </Link>
+        <Link href={it ? "/quanto-prende-uno-scrutatore/" : "/cuanto-cobra-una-mesa-electoral/"} className="px-5 py-2.5 rounded-full font-medium border border-[var(--panel-border)] hover:border-cyan transition inline-block">
+          {t("¿Te toca mesa? Cuánto cobras", "Quanto prende uno scrutatore")}
+        </Link>
         <Link href={it ? "/quanto-guadagna-un-deputato/" : "/cuanto-gana-un-diputado/"} className="px-5 py-2.5 rounded-full font-medium border border-[var(--panel-border)] hover:border-cyan transition inline-block">
           {t("¿Cuánto gana un diputado?", "Quanto guadagna un deputato?")}
         </Link>

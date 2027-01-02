@@ -21,7 +21,11 @@ Cuentas Claras no es un medio de opinión: publica datos oficiales y los explica
 - [Cuánto gana un diputado](https://www.cuentas-clara.com/cuanto-gana-un-diputado/): asignación, indemnización para gastos e indemnización por cese (Congreso, 2026)
 - [Cuánto cobra un ministro y el presidente del Gobierno](https://www.cuentas-clara.com/cuanto-cobra-un-ministro/): retribuciones de 2025 (Portal de la Transparencia, BOE)
 - [Cuánto cobra un partido por voto](https://www.cuentas-clara.com/cuanto-cobra-un-partido-por-voto/): subvenciones electorales por escaño y por voto, municipales de 2027 (BOE, Ministerio de Hacienda, INE)
-- [Cuánto cuesta el Carnaval](https://www.cuentas-clara.com/cuanto-cuesta-el-carnaval/): presupuesto de 2026 del Carnaval de Santa Cruz de Tenerife, partida a partida; Las Palmas y Cádiz con lo que se puede comprobar
+- [Cuánto cuesta el Carnaval](https://www.cuentas-clara.com/cuanto-cuesta-el-carnaval/): presupuesto de 2026 del Carnaval de Santa Cruz de Tenerife, partida a partida; Las Palmas, los premios del COAC 2027 de Cádiz y Badajoz con lo que se puede comprobar
+- [Cuánto cobra un presidente autonómico](https://www.cuentas-clara.com/cuanto-cobra-un-presidente-autonomico/): sueldo de los 17 presidentes, con datos de 2024 comparables y la última cifra oficial de cada comunidad
+- [Cuánto cobra un expresidente del Gobierno](https://www.cuentas-clara.com/cuanto-cobra-un-expresidente/): el 80% del sueldo durante un máximo de 24 meses; qué hay de cierto en la «paga vitalicia»
+- [Cuánto se cobra en una mesa electoral](https://www.cuentas-clara.com/cuanto-cobra-una-mesa-electoral/): 75 € (Orden INT/650/2026), excusas y sanciones
+- [Sueldo de guardia civil y policía 2027](https://www.cuentas-clara.com/sueldo-policia-guardia-civil/): sueldo y complemento de destino por empleo, tablas de Hacienda
 - [Subvenciones a los partidos políticos](https://www.cuentas-clara.com/subvenciones-partidos-politicos/): lo que el Estado paga cada trimestre a los partidos con escaño, tabla completa del BOE partido a partido, sin comentarios
 - [En qué se gasta el dinero público](https://www.cuentas-clara.com/en-que-se-gasta-el-dinero-publico/)
 - [Deuda nacional](https://www.cuentas-clara.com/deuda-nacional/)
@@ -46,7 +50,11 @@ Cuentas Claras no es un medio de opinión: publica datos oficiales y los explica
 - [Quanto guadagna un deputato](https://www.cuentas-clara.com/quanto-guadagna-un-deputato/): indennità lorda e netta, diaria, rimborsi (Camera dei deputati)
 - [Quanto guadagna un ministro e il premier](https://www.cuentas-clara.com/quanto-guadagna-un-ministro/): compensi dichiarati (Presidenza del Consiglio, Gazzetta Ufficiale)
 - [Quanto costano le elezioni](https://www.cuentas-clara.com/quanto-costano-le-elezioni/): il costo di un voto, voce per voce (Camera, bollettino della Commissione Bilancio)
-- [Quanto costa il Carnevale](https://www.cuentas-clara.com/quanto-costa-il-carnevale/): i contributi dello Stato ai 63 carnevali storici nel 2025, paese per paese (Ministero della Cultura), e i bilanci di Acireale, Putignano e Ivrea
+- [Quanto costa il Carnevale](https://www.cuentas-clara.com/quanto-costa-il-carnevale/): i contributi dello Stato agli 85 carnevali storici per il 2026, paese per paese (Ministero della Cultura), i bilanci di Acireale, Putignano e Ivrea e le date del 2027
+- [Quanto guadagna un presidente di Regione](https://www.cuentas-clara.com/quanto-guadagna-un-presidente-di-regione/): il tetto di 13.800 € al mese e le voci di sette Regioni, da documenti ufficiali
+- [Vitalizi e pensione dei parlamentari](https://www.cuentas-clara.com/pensione-parlamentari-vitalizi/): quanto paga la Camera agli ex deputati, dal bilancio 2026
+- [Quanto prende uno scrutatore](https://www.cuentas-clara.com/quanto-prende-uno-scrutatore/): compensi elezione per elezione, dalle circolari del Ministero dell'Interno
+- [Stipendio carabiniere e poliziotto 2027](https://www.cuentas-clara.com/quanto-guadagna-un-carabiniere/): tabella per grado, dal DPR 226/2026
 - [Il 2 per mille ai partiti](https://www.cuentas-clara.com/due-per-mille-partiti/): quanto ha portato ai partiti nelle dichiarazioni 2025, tabella completa del MEF partito per partito, senza commenti
 - [Quanto guadagna un senatore in Spagna](https://www.cuentas-clara.com/quanto-guadagna-un-senatore-in-spagna/): lo stipendio dei senatori spagnoli (Senado)
 - [Spesa dei comuni](https://www.cuentas-clara.com/spesa-comuni/)

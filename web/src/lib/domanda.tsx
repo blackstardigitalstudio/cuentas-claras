@@ -48,8 +48,8 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com"
 
 // Stesso punto delle migliaia in tutte e due le lingue: 1.427,87.
 export const num = (n: number, dec = 0) => n.toLocaleString("de-DE", { minimumFractionDigits: dec, maximumFractionDigits: dec });
-/** Euro: con i centesimi solo se ci sono. */
-export const eur = (n: number) => `${num(n, Number.isInteger(n) ? 0 : 2)} €`;
+/** Euro: con i centesimi solo se ci sono. Lo spazio prima di € non va a capo. */
+export const eur = (n: number) => `${num(n, Number.isInteger(n) ? 0 : 2)}\u00a0€`;
 export const r2 = (n: number) => Math.round(n * 100) / 100;
 
 export function metaDomanda(d: Domanda): Metadata {

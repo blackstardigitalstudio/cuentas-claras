@@ -63,7 +63,7 @@ function Inner() {
         <span className="tabular text-lg font-bold text-amber-300 shrink-0">{eur(SC.total)}</span>
       </div>
       <p className="text-sm text-muted mt-3">{t(
-        `Dos detalles curiosos. Los fuegos y el confeti cuestan ${eurEs(SC_CURIOSI.fuegos)}. Los premios a los ganadores de los concursos, ${eurEs(SC_CURIOSI.premios)}.`,
+        `Dos detalles curiosos. Los fuegos artificiales y el confeti cuestan ${eurEs(SC_CURIOSI.fuegos)}. Los premios a los ganadores de los concursos, ${eurEs(SC_CURIOSI.premios)}.`,
         `Due dettagli curiosi. Fuochi e coriandoli costano ${eurIt(SC_CURIOSI.fuegos)}. I premi ai vincitori dei concorsi, ${eurIt(SC_CURIOSI.premios)}.`,
       )}</p>
       <p className="text-sm text-muted mt-2">{t(
@@ -135,12 +135,12 @@ function Inner() {
   const statoIt = (
     <section className="mt-10">
       <h2 className="text-lg md:text-xl font-semibold">🇮🇹 {t("Lo que paga el Estado italiano, pueblo a pueblo", "Quanto dà lo Stato, paese per paese")}</h2>
-      <p className="text-xs text-cyan/70 mb-4">{t(`Los ${STATO.ammessi} carnavales históricos con dinero de ${STATO.anno}, por orden de euros.`, `Gli ${STATO.ammessi} carnevali storici con i soldi del ${STATO.anno}, in ordine di euro.`)}</p>
+      <p className="text-xs text-cyan/70 mb-4">{t(`Los ${STATO.ammessi} carnavales históricos con dinero de ${STATO.anno}, por orden de euros.`, `Gli ${STATO.ammessi} carnevali storici con i soldi del ${STATO.anno}, in ordine di euro. Scorri la tabella per trovare il tuo.`)}</p>
       <div className="glass overflow-x-auto max-h-[32rem] overflow-y-auto" tabIndex={0} role="region" aria-label={t("Tabla de los carnavales", "Tabella dei carnevali")}>
         <table className="w-full text-sm">
           <caption className="sr-only">{t("Ayudas del Estado italiano a los carnavales históricos, 2026", "Contributi dello Stato ai carnevali storici, 2026")}</caption>
           <thead>
-            <tr className="text-left text-xs text-muted">
+            <tr className="text-left text-xs text-muted sticky top-0 bg-[#0b1020]">
               <th scope="col" className="px-3 py-2.5 font-medium">{t("Carnaval", "Carnevale")}</th>
               <th scope="col" className="px-3 py-2.5 font-medium text-right">{t("Puntos", "Punti")}</th>
               <th scope="col" className="px-3 py-2.5 font-medium text-right">{t("Euros", "Euro")}</th>

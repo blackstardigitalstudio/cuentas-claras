@@ -48,26 +48,28 @@ const IT_G: GradoIt[] = [
 const mese = (g: GradoIt) => r2(g[2] / 12 + g[3]);
 const base = mese(IT_G[0]); // 2.468,60
 const capitano = mese(IT_G[14]);
-// Aumento 2027 sul 2026 per chi è all'inizio: stipendio 2026 dallo stesso DPR.
-const SU_2026 = r2((21840.43 - 21618.35) / 12);
+// Aumento 2027 sul 2026 per chi è all'inizio, dallo stesso DPR: stipendio 21.618,35 → 21.840,43 all'anno,
+// indennità 617,52 → 648,56 al mese.
+const SU_STIP = r2((21840.43 - 21618.35) / 12), SU_IND = r2(648.56 - 617.52);
+const SU_2026 = r2(SU_STIP + SU_IND); // 49,55
 
 export const ES: Domanda = {
   lang: "es",
   path: "/sueldo-policia-guardia-civil/",
   gemella: "/quanto-guadagna-un-carabiniere/",
-  title: "Sueldo de guardia civil y policía en 2027: la tabla oficial",
-  description: `De guardia civil a coronel y de policía a comisario: el sueldo de 2027 empleo por empleo, con las tablas de Hacienda. ¿Y qué parte no aparece en ningún sitio?`,
+  title: "Sueldo guardia civil y policía 2027: ¿cuánto es de base?",
+  description: `De guardia civil a coronel y de policía a comisario: el sueldo de 2027 empleo por empleo, con las tablas de Hacienda. ¿Y qué parte de la nómina falta?`,
   keywords: ["sueldo guardia civil 2027", "sueldo policía nacional 2027", "cuánto cobra un guardia civil", "cuánto cobra un policía nacional", "subida guardia civil 2027", "sueldo sargento guardia civil"],
   tema: "Sueldo de un guardia civil y de un policía nacional en 2027",
   hub: { nome: "Sueldos por profesión", path: "/sueldos-profesiones/" },
   hero: { foto: "/photos/spain.jpg", alt: "España", kicker: "👮 Sueldos públicos · 2027", title: "¿CUÁNTO COBRA", highlight: "UN GUARDIA CIVIL?", stat: eur(GC[0][1]), statLabel: "brutos al mes de base, sin el complemento del puesto" },
   dato: { data: "2027-01-01", fonte: F.hacienda },
   pubblicata: "2027-01-02",
-  risposta: `En 2027 un guardia civil y un policía recién llegados tienen ${eur(GC[0][1])} brutos al mes entre sueldo y complemento de destino, según las tablas de Hacienda. Cobran más que eso: falta el complemento específico, y ninguna fuente oficial publica cuánto es en 2027.`,
+  risposta: `En 2027 un guardia civil y un policía nacional que empiezan cobran de base ${eur(GC[0][1])} brutos al mes: sueldo más complemento de destino, según las tablas de Hacienda. En la nómina hay más: falta el complemento específico, y no hemos encontrado ninguna fuente oficial que diga cuánto es en 2027.`,
   spiega: [
     "Piensa en la nómina como una tarta de tres trozos. El primero es el sueldo, igual para todos los funcionarios del mismo grupo. El segundo, el complemento de destino, depende del nivel del puesto.",
     "El tercero es el complemento específico: paga el riesgo, el horario y el puesto. Es un trozo grande y cambia de una persona a otra.",
-    "El truco: muchas webs te dan una cifra exacta con los tres trozos. Algunas usan para el tercero un número del BOE de 2009. Aquí tienes solo lo que se puede comprobar.",
+    "Ojo: el último importe por empleo que hemos encontrado en el BOE es de 2009. Por eso aquí no sumamos el tercer trozo.",
   ],
   blocchi: [
     { titolo: "🟢 Guardia Civil: sueldo de 2027 por empleo", sotto: "Euros brutos. Sueldo más complemento de destino, sin el específico ni los trienios.", tabella: { testa: ["Empleo", "Al año, con 2 extras", "Al mes"], righe: righeEs(GC) }, fonti: [F.hacienda, F.ley29, F.rd950] },
@@ -81,7 +83,7 @@ export const ES: Domanda = {
     { q: "¿Cuánto cobra un guardia civil en 2027?", a: `De base, ${eur(GC[0][1])} brutos al mes: sueldo más complemento de destino. Al año son ${eur(GC[0][2])} con las dos pagas extra. A eso se suman el complemento específico, los trienios y la productividad. Fuente: Ministerio de Hacienda, tablas de 2027.` },
     { q: "¿Cuánto cobra un policía nacional en 2027?", a: `La base es la misma que la de un guardia civil: ${eur(PN[0][1])} brutos al mes. Un subinspector tiene ${eur(PN[2][1])} y un inspector, ${eur(PN[3][1])}. Falta sumar el complemento específico y los trienios.` },
     { q: "¿Cuánto cobra un sargento de la Guardia Civil?", a: `${eur(GC[3][1])} brutos al mes de sueldo y complemento de destino en 2027, lo mismo que un sargento primero. Al año, ${eur(GC[3][2])} con las dos extras. Falta el complemento específico.` },
-    { q: "¿Cuánto es el complemento específico en 2027?", a: "No lo sabemos, y desconfía de quien te dé una cifra exacta. El último importe por empleo que hemos encontrado en el BOE es de 2009. El resto depende del puesto de cada uno." },
+    { q: "¿Cuánto es el complemento específico en 2027?", a: "No hemos encontrado una cifra oficial. El último importe por empleo que hemos encontrado en el BOE es de 2009. El resto depende del puesto de cada uno." },
     { q: "¿Cuánto sube el sueldo de la Guardia Civil y la Policía en 2027?", a: "Hasta un 4,5% desde el 1 de enero de 2027, igual que los demás empleados públicos. Está en el Real Decreto-ley 37/2026." },
     { q: "¿Cuánto es un trienio en la Guardia Civil?", a: `${eur(TRIENIO_C1)} brutos al mes en 2027 para la escala de cabos y guardias, que está en el subgrupo C1. Se suma uno cada tres años.` },
   ],
@@ -113,9 +115,9 @@ export const IT: Domanda = {
   blocchi: [
     { titolo: "📊 Stipendio 2027, grado per grado", sotto: "Euro lordi al mese: stipendio più indennità pensionabile. Somma nostra sulle cifre del decreto. La tredicesima è a parte.", tabella: { testa: ["Carabinieri", "Polizia", "Al mese"], righe: IT_G.map((g) => [g[1], g[0], eur(mese(g))]) }, testi: ["Con gli anni di servizio, appuntati, brigadieri e marescialli hanno importi un po' più alti. I dirigenti non sono in questo decreto."], fonti: [F.dpr] },
     { titolo: "🔍 I due pezzi, separati", sotto: "Stipendio all'anno (12 mesi) e indennità pensionabile al mese, dal 1° gennaio 2027. Lordi.", tabella: { testa: ["Grado", "Stipendio all'anno", "Indennità al mese"], righe: [0, 3, 5, 8, 11, 14].map((i) => [`${IT_G[i][1]} / ${IT_G[i][0]}`, eur(IT_G[i][2]), eur(IT_G[i][3])]) }, fonti: [F.dpr] },
-    { titolo: "📈 Quanto sale nel 2027?", tono: "cyan", testi: [`Poco, per chi è all'inizio: lo stipendio cresce di ${eur(SU_2026)} lordi al mese rispetto al 2026 (calcolo nostro). Il contratto 2025-2027 sale a tappe, e quella del 2026 era stata più grande.`], fonti: [F.dpr] },
-    { titolo: "🤔 E il netto?", tono: "amber", testi: ["Non te lo diamo, e c'è un motivo: una cifra netta ufficiale non esiste. Cambia con i figli, le detrazioni, la regione e il comune dove vivi. Chi ti dà un netto secco sta indovinando."], link: { href: "/tasse-stipendio/", t: "Quante tasse ti tolgono dallo stipendio" } },
-    { titolo: "🇪🇸 E in Spagna?", tono: "violet", testi: [`Un guardia civil ha ${eur(GC[0][1])} lordi al mese di base nel 2027. Sembra molto meno, ma manca un pezzo: il complemento legato al posto, che in Spagna nessuno pubblica. Per questo le due cifre non si confrontano.`], fonti: [F.hacienda], link: { href: "/sueldo-policia-guardia-civil/", t: "La tabella spagnola" } },
+    { titolo: "📈 Quanto sale nel 2027?", tono: "cyan", testi: [`Chi è all'inizio prende ${eur(SU_2026)} lordi in più al mese rispetto al 2026: ${eur(SU_STIP)} di stipendio e ${eur(SU_IND)} di indennità (calcolo nostro). È l'ultima tappa del contratto 2025-2027.`], fonti: [F.dpr] },
+    { titolo: "🤔 E il netto?", tono: "amber", testi: ["Non te lo diamo, e c'è un motivo: una cifra netta ufficiale non esiste. Cambia con i figli, le detrazioni, la regione e il comune dove vivi. Ogni cifra netta che trovi è una stima."], link: { href: "/tasse-stipendio/", t: "Quante tasse ti tolgono dallo stipendio" } },
+    { titolo: "🇪🇸 E in Spagna?", tono: "violet", testi: [`Un guardia civil ha ${eur(GC[0][1])} lordi al mese di base nel 2027. Sembra molto meno, ma manca un pezzo: il complemento legato al posto, che per il 2027 non abbiamo trovato pubblicato. Per questo le due cifre non si confrontano.`], fonti: [F.hacienda], link: { href: "/sueldo-policia-guardia-civil/", t: "La tabella spagnola" } },
   ],
   condividi: `👮 Quanto prende un carabiniere nel 2027? ${eur(base)} lordi al mese all'inizio. E un maresciallo? La tabella dalla Gazzetta Ufficiale 👀`,
   faq: [

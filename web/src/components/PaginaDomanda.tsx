@@ -39,11 +39,11 @@ function Sezione({ b, it }: { b: Blocco; it: boolean }) {
       {b.sotto && <p className="text-xs text-cyan/70 mt-1 mb-4">{b.sotto}</p>}
       {b.tabella && (
         <div className="glass overflow-x-auto" tabIndex={0} role="region" aria-label={b.titolo}>
-          <table className="w-full text-sm">
+          <table className="w-full text-[13px] sm:text-sm">
             <thead>
               <tr className="text-left text-xs text-muted align-bottom">
                 {b.tabella.testa.map((h, i) => (
-                  <th key={h} scope="col" className={`px-3 py-2.5 font-medium ${i ? "text-right" : ""}`}>{h}</th>
+                  <th key={h} scope="col" className={`px-2 sm:px-3 py-2.5 font-medium first:pl-3 last:pr-3 ${i ? "text-right" : ""}`}>{h}</th>
                 ))}
               </tr>
             </thead>
@@ -52,9 +52,9 @@ function Sezione({ b, it }: { b: Blocco; it: boolean }) {
                 <tr key={r[0]} className="border-t border-white/5">
                   {r.map((c, i) =>
                     i === 0 ? (
-                      <th key={i} scope="row" className="px-3 py-2.5 font-medium text-left">{c}</th>
+                      <th key={i} scope="row" className="px-2 pl-3 sm:px-3 py-2.5 font-medium text-left">{c}</th>
                     ) : (
-                      <td key={i} className={`tabular px-3 py-2.5 text-right ${i === r.length - 1 ? "font-semibold text-emerald-300" : "text-muted"}`}>{c}</td>
+                      <td key={i} className={`px-2 sm:px-3 last:pr-3 py-2.5 text-right ${/^\d/.test(c) ? "tabular tracking-tight" : ""} ${i === r.length - 1 ? "font-semibold text-emerald-300" : "text-muted"}`}>{c}</td>
                     ),
                   )}
                 </tr>

@@ -4,7 +4,7 @@
 // 🇪🇸 Colonna 2024 = ISPA, unico confronto omogeneo (il País Vasco non ha mandato i dati). Colonna «última» =
 //    legge di bilancio o portale di ogni comunità, con il suo ANNO: anni diversi, mai fare classifica su quella.
 //    Galicia e C. Valenciana: la stampa dà oltre 10.000 € in più della legge (forse l'anzianità): si usa la legge.
-//    Canarias e Navarra 2027: la legge dà la cifra di partenza, poi può salire con il +4,5% statale.
+//    Canarias e Navarra 2027: la legge dà la cifra di partenza e aggiunge da sola il +4,5% statale.
 //    ⚠️ Da aggiornare gennaio-marzo 2027, quando escono le tabelle nuove.
 // 🇮🇹 Tetto 13.800 € al mese (DL 174/2012), rimborsi compresi. Solo regioni con fonte ufficiale aperta.
 //    🚫 Niente classifica delle 20 regioni: 10 non hanno una fonte ufficiale leggibile o recente.
@@ -46,6 +46,10 @@ const CCAA: [string, number | null, number | null, string][] = [
 ];
 const cat = CCAA[0], mad = CCAA[1], and = CCAA[5], cant = CCAA[15], pv = CCAA[16];
 
+// Canarias y Navarra 2027: la ley fija la cifra y añade la subida estatal (4,5%, RDL 37/2026). Cálculo nuestro.
+const con45 = (n: number) => Math.round(n * 104.5) / 100;
+const CAN = CCAA[13][2] as number, NAV = CCAA[8][2] as number;
+
 const TETTO = 13800;
 // [regione, carica + funzione, rimborso spese, totale al mese]
 const REG: [string, number, number, number][] = [
@@ -63,27 +67,27 @@ export const ES: Domanda = {
   tema: "Sueldo de los presidentes autonómicos",
   hub: { nome: "Sueldos de políticos", path: "/sueldos-politicos/" },
   hero: { foto: "/photos/spain.jpg", alt: "España", kicker: "🏛️ Sueldos públicos · Autonomías", title: "¿CUÁNTO COBRA", highlight: "TU PRESIDENTE?", stat: eur(cat[2] as number), statLabel: "al año en Cataluña, el sueldo más alto (2026)" },
-  dato: { data: "2026-12-31", fonte: F.nav },
+  dato: { data: "2026-12-31", fonte: { name: "informe ISPA (2024) y boletines de cada comunidad", url: F.ispa.url } },
   pubblicata: "2027-01-02",
-  risposta: `Depende mucho de dónde vivas. El presidente de la Generalitat de Cataluña tiene ${eur(cat[2] as number)} brutos al año (2026). El de Cantabria, ${eur(cant[2] as number)} (2026): casi la mitad. En Madrid son ${eur(mad[2] as number)} y en Andalucía ${eur(and[2] as number)}, los dos de 2026.`,
+  risposta: `Depende mucho de dónde vivas. El presidente de la Generalitat de Cataluña cobra ${eur(cat[2] as number)} brutos al año (2026). El de Cantabria, ${eur(cant[2] as number)} (2026): casi la mitad. En Madrid son ${eur(mad[2] as number)} y en Andalucía ${eur(and[2] as number)}, los dos de 2026.`,
   spiega: [
     "No hay una ley que diga cuánto cobra un presidente autonómico. Cada comunidad pone su cifra, casi siempre en sus presupuestos.",
     "Por eso dos presidentes con el mismo trabajo pueden cobrar cantidades muy distintas.",
-    "El truco: la cifra de la ley suele ir sin la antigüedad. Por eso a veces un periódico da un número más alto.",
+    "Ojo: la cifra de la ley suele ir sin la antigüedad. Por eso a veces un periódico da un número más alto.",
   ],
   blocchi: [
-    { titolo: "📊 Los 17, comunidad por comunidad", sotto: "Euros brutos al año. La columna de 2024 sirve para comparar: sale del mismo informe del ministerio. La última cifra lleva su año.", tabella: { testa: ["Comunidad", "En 2024", "Última cifra oficial"], righe: CCAA.map(([c, a, b, y]) => [c, a ? `${num(a)} €` : "sin dato", b ? `${eur(b)} (${y})` : "no publicada"]) }, testi: ["«No publicada» quiere decir que no hemos encontrado una cifra oficial posterior a 2024. El País Vasco no mandó sus datos al informe.", "En Canarias y Navarra, la cifra de 2027 es la de partida: sus leyes dejan que suba con el sueldo de los funcionarios."], fonti: [F.ispa, F.cat, F.pv, F.mad, F.ext, F.and, F.nav, F.gal, F.val, F.bal, F.can, F.cant] },
-    { titolo: "🤔 ¿Alguno cobra más que el presidente del Gobierno?", tono: "amber", testi: [`Sí. El presidente del Gobierno tiene ${eur(PRES_GOB)} en 2027. Por encima están Cataluña (${eur(cat[2] as number)}), el País Vasco (${eur(pv[2] as number)}) y, por poco, Madrid (${eur(mad[2] as number)}), las tres con la cifra de 2026.`], fonti: [F.hacienda], link: { href: "/sueldos-politicos/", t: "¿Cuánto cobra un político?" } },
-    { titolo: "🗳️ Por qué ahora", tono: "cyan", testi: ["El 23 de mayo de 2027 hay elecciones municipales, y muchas comunidades votan el mismo día. El sueldo no lo decide quien gana en las urnas ese domingo: está escrito en los presupuestos de cada comunidad."], link: { href: "/cuanto-cobra-una-mesa-electoral/", t: "¿Y si te toca mesa electoral?" } },
+    { titolo: "📊 Los 17, comunidad por comunidad", sotto: "Euros brutos al año, sin céntimos. La columna de 2024 sirve para comparar: sale del mismo informe del ministerio. La última cifra lleva su año.", tabella: { testa: ["Comunidad", "En 2024", "Última cifra oficial"], righe: CCAA.map(([c, a, b, y]) => [c, a ? `${num(a)}\u00a0€` : "sin dato", b ? `${num(b)}\u00a0€ (${y})` : "no encontrada"]) }, testi: ["«No encontrada»: no hemos visto una cifra oficial posterior a 2024. El País Vasco no mandó sus datos al informe.", `En Canarias y Navarra, la cifra de 2027 es la de antes de la subida. Sus leyes le suman el aumento de los funcionarios. Con el 4,5% serían unos ${eur(con45(CAN))} y ${eur(con45(NAV))} (cálculo nuestro).`], fonti: [F.ispa, F.cat, F.pv, F.mad, F.ext, F.and, F.nav, F.gal, F.val, F.bal, F.can, F.cant] },
+    { titolo: "🤔 ¿Alguno cobra más que el presidente del Gobierno?", tono: "amber", testi: [`Sí. El presidente del Gobierno cobra ${eur(PRES_GOB)} en 2027. Por encima están Cataluña (${eur(cat[2] as number)}), el País Vasco (${eur(pv[2] as number)}) y, por poco, Madrid (${eur(mad[2] as number)}), las tres con la cifra de 2026. De Aragón, que tenía ${num(CCAA[2][1] as number)} € en 2024, no hemos encontrado una cifra más nueva.`], fonti: [F.hacienda], link: { href: "/sueldos-politicos/", t: "¿Cuánto cobra un político?" } },
+    { titolo: "🗳️ Por qué ahora", tono: "cyan", testi: ["El 23 de mayo de 2027 hay elecciones municipales, y muchas comunidades votan el mismo día. El sueldo no cambia solo porque cambie el presidente: está escrito en los presupuestos de cada comunidad."], link: { href: "/cuanto-cobra-una-mesa-electoral/", t: "¿Y si te toca mesa electoral?" } },
     { titolo: "🇮🇹 ¿Y en Italia?", tono: "violet", testi: [`Allí hay un techo para todos: ${eur(TETTO)} brutos al mes, con los gastos incluidos. Cada región decide cuánto pone por debajo.`], fonti: [F.tetto], link: { href: "/quanto-guadagna-un-presidente-di-regione/", t: "Las regiones italianas" } },
   ],
-  condividi: `🏛️ El presidente de Cataluña tiene ${eur(cat[2] as number)} al año. El de Cantabria, casi la mitad. ¿Y el tuyo? 👀 Datos oficiales`,
+  condividi: `🏛️ El presidente de Cataluña cobra ${eur(cat[2] as number)} al año. El de Cantabria, casi la mitad. ¿Y el tuyo? 👀 Datos oficiales`,
   faq: [
     { q: "¿Qué presidente autonómico cobra más?", a: `El de Cataluña: ${eur(cat[2] as number)} brutos al año en 2026. También era el más alto en 2024, el último año en que se pueden comparar casi todos.` },
     { q: "¿Cuánto cobra el presidente de la Comunidad de Madrid?", a: `${eur(mad[2] as number)} brutos en 2026. Según el portal de transparencia, la cifra está congelada.` },
     { q: "¿Cuánto cobra el presidente de la Junta de Andalucía?", a: `${eur(and[2] as number)} brutos en 2026, en 12 meses. Está en el BOJA del 22 de enero de 2026.` },
     { q: "¿Cuánto cobra el lehendakari?", a: `${eur(pv[2] as number)} brutos en 2026, en 14 pagas. Está en el boletín oficial del País Vasco.` },
-    { q: "¿Cuánto cobra el presidente de Canarias?", a: `La ley de presupuestos de 2027 pone ${eur(CCAA[13][2] as number)} brutos al año. La misma ley deja que suba con el aumento de los funcionarios.` },
+    { q: "¿Cuánto cobra el presidente de Canarias?", a: `La ley de presupuestos de 2027 pone ${eur(CCAA[13][2] as number)} brutos al año, y le suma la subida de los funcionarios. Con el 4,5% serían unos ${eur(con45(CAN))} (cálculo nuestro).` },
     { q: "¿Quién decide el sueldo de un presidente autonómico?", a: "Su propia comunidad. Casi siempre va en la ley de presupuestos que vota el parlamento autonómico." },
   ],
   altre: [
@@ -105,14 +109,14 @@ export const IT: Domanda = {
   hero: { foto: "/photos/italy.jpg", alt: "Italia", kicker: "🏛️ Stipendi pubblici · Regioni", title: "QUANTO GUADAGNA", highlight: "UN PRESIDENTE DI REGIONE?", stat: eur(TETTO), statLabel: "lordi al mese: il tetto, rimborsi compresi" },
   dato: { data: "2026-12-14", fonte: F.lazio },
   pubblicata: "2027-01-02",
-  risposta: `Un presidente di Regione può prendere fino a ${eur(TETTO)} lordi al mese, rimborsi spese compresi. È il tetto fissato nel 2012. Campania, Puglia e Calabria ci arrivano. L'Emilia-Romagna si ferma a ${eur(REG[6][3])}. Il Lazio lo supera di poco, con ${eur(REG[0][3])}.`,
+  risposta: `Un presidente di Regione può prendere fino a ${eur(TETTO)} lordi al mese, rimborsi spese compresi. È il tetto fissato nel 2012. Campania, Puglia e Calabria ci arrivano. L'Emilia-Romagna si ferma a ${eur(REG[6][3])}. Il Lazio lo supera di poco, con ${eur(REG[0][3])}. Sotto trovi le sette Regioni di cui abbiamo letto i documenti.`,
   spiega: [
     "Ogni Regione decide da sola quanto dare al suo presidente, ma dentro un tetto uguale per tutti.",
     "La cifra ha due parti. Una è lo stipendio per la carica. L'altra è un rimborso fisso per le spese, che arriva ogni mese.",
     "Il trucco: quando leggi un totale, dentro c'è anche il rimborso. Non è tutto stipendio.",
   ],
   blocchi: [
-    { titolo: "📊 Regione per Regione, voce per voce", sotto: "Euro lordi al mese. Solo le Regioni di cui abbiamo letto un documento ufficiale.", tabella: { testa: ["Regione", "Carica e funzione", "Rimborso fisso", "Totale"], righe: REG.map(([r, c, s, t]) => [r, eur(c), eur(s), eur(t)]) }, testi: ["Alcune pagine ufficiali sono vecchie: quella della Calabria è del 2013, quella del Friuli-Venezia Giulia del 2018, il testo del Piemonte del 2021. Lo scriviamo nelle fonti. Le somme, dove la Regione non le dà, sono nostre.", "In Emilia-Romagna può aggiungersi un forfait per le missioni."], fonti: [F.lazio, F.campania, F.puglia, F.calabria, F.fvg, F.piemonte, F.er] },
+    { titolo: "📊 Regione per Regione, voce per voce", sotto: "Euro lordi al mese, arrotondati. Lo stipendio è la somma di carica e funzione. Solo le Regioni di cui abbiamo letto un documento ufficiale.", tabella: { testa: ["Regione", "Stipendio", "Rimborso", "Totale"], righe: REG.map(([r, c, s, t]) => [r, num(c), num(s), num(t)]) }, testi: ["Alcune pagine ufficiali sono vecchie: quella della Calabria è del 2013, quella del Friuli-Venezia Giulia del 2018, il testo del Piemonte del 2021. Lo scriviamo nelle fonti. Le somme, dove la Regione non le dà, sono nostre.", "In Emilia-Romagna può aggiungersi un extra fisso per le trasferte."], fonti: [F.lazio, F.campania, F.puglia, F.calabria, F.fvg, F.piemonte, F.er] },
     { titolo: "📏 Da dove viene il tetto", tono: "cyan", testi: [`Nel 2012 lo Stato ha messo un limite: ${eur(TETTO)} lordi al mese tra carica, funzione e rimborso. Alcune Regioni lo aggiornano con l'inflazione. Per questo il Lazio è un po' sopra.`, "Quel numero conta anche per il tuo sindaco: il suo stipendio è una percentuale di quei 13.800 €."], fonti: [F.tetto], link: { href: "/stipendi-sindaci/", t: "Quanto prende il tuo sindaco" } },
     { titolo: "❓ E le altre Regioni?", tono: "amber", testi: ["Una tabella ufficiale con tutte e venti non esiste. Di Veneto e Lombardia abbiamo trovato solo documenti del 2013. Delle altre, niente di ufficiale che si possa leggere o che sia recente. Le classifiche che trovi in giro non coincidono tra loro, quindi non ne facciamo una."] },
     { titolo: "🇪🇸 E in Spagna?", tono: "violet", testi: [`Lì un tetto comune non c'è. In Catalogna il presidente ha ${eur(cat[2] as number)} lordi l'anno, in Cantabria ${eur(cant[2] as number)} (2026).`], fonti: [F.cat, F.cant], link: { href: "/cuanto-cobra-un-presidente-autonomico/", t: "Le 17 comunità spagnole" } },

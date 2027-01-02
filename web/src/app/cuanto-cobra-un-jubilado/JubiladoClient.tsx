@@ -146,16 +146,17 @@ function Inner({ faq, risposta }: { faq: Faq[]; risposta: string }) {
       <div className="mt-6 glass p-5 border border-amber-400/25">
         <h3 className="text-base font-semibold mb-2">🧓 {t("¿Y el «pensionista social»? El assegno sociale", "E il pensionato sociale? L'assegno sociale")}</h3>
         <p className="text-sm text-muted">{t(
-          `Es la ayuda para quien no llegó a tener una pensión propia y tiene pocos ingresos. En 2026 vale ${e2(ASSEGNO_SOCIALE)} al mes, en 13 pagas, y no paga impuestos. Entera solo si no tienes ingresos. Si no estás casado, tus ingresos deben quedar por debajo de ${e2(ASSEGNO_SOGLIA)} al año. Si estás casado, los de la pareja por debajo de ${e2(ASSEGNO_SOGLIA_CONIUGI)}.`,
-          `È l'aiuto per chi non è arrivato ad avere una pensione sua e ha pochi redditi. Nel 2026 vale ${e2(ASSEGNO_SOCIALE)} al mese, per 13 mensilità, ed è senza tasse. Lo prendi intero solo se non hai redditi. Se non sei sposato, il tuo reddito deve stare sotto ${e2(ASSEGNO_SOGLIA)} l'anno. Se sei sposato, quello della coppia sotto ${e2(ASSEGNO_SOGLIA_CONIUGI)}.`,
+          `Es la ayuda para quien no llegó a tener una pensión propia y tiene pocos ingresos. En 2027 vale ${e2(ASSEGNO_SOCIALE)} al mes, en 13 pagas, y no paga impuestos. Entera solo si no tienes ingresos. Si no estás casado, tus ingresos deben quedar por debajo de ${e2(ASSEGNO_SOGLIA)} al año. Si estás casado, los de la pareja por debajo de ${e2(ASSEGNO_SOGLIA_CONIUGI)}.`,
+          `È l'aiuto per chi non è arrivato ad avere una pensione sua e ha pochi redditi. Nel 2027 vale ${e2(ASSEGNO_SOCIALE)} al mese, per 13 mensilità, ed è senza tasse. Lo prendi intero solo se non hai redditi. Se non sei sposato, il tuo reddito deve stare sotto ${e2(ASSEGNO_SOGLIA)} l'anno. Se sei sposato, quello della coppia sotto ${e2(ASSEGNO_SOGLIA_CONIUGI)}.`,
         )}</p>
         <p className="text-sm text-muted mt-2">{t(
           `Pensiones y assegni sociales pagados por el INPS: ${n0(IT_SOCIALI)}. Todas las prestaciones sin cotizaciones juntas (con las de invalidez civil) dan ${e1(IT_ASS.media)} de media al mes.`,
           `Pensioni e assegni sociali pagati dall'INPS: ${n0(IT_SOCIALI)}. Tutte le prestazioni senza contributi messe insieme (con quelle agli invalidi civili) fanno ${e1(IT_ASS.media)} in media al mese.`,
         )}</p>
         <p className="text-xs text-muted mt-2">
-          {t("Fuente: ", "Fonte: ")}<Fonte f={FUENTES.inpsAssegno} label={t("INPS, assegno sociale 2026", "INPS, assegno sociale 2026")} />
-          {t(". La cifra de 2027 llega con la circular del INPS sobre 2027: ", ". La cifra 2027 arriva con la circolare INPS sul 2027: ")}
+          {t("Fuente: ", "Fonte: ")}<Fonte f={FUENTES.inpsAssegno} label={t("INPS, cómo funciona", "INPS, come funziona")} />
+          {" · "}<Fonte f={FUENTES.inps2027} label={t("importes de 2027, circular 134/2026, anexo 2", "importi 2027, circolare 134/2026, allegato 2")} />
+          {" · "}
           <Link href={it ? "/aumento-pensioni-2027/" : "/subida-pensiones-2027/"} className="underline hover:text-fg">{t("subida de 2027", "aumento 2027")}</Link>.
         </p>
       </div>
@@ -208,10 +209,10 @@ function Inner({ faq, risposta }: { faq: Faq[]; risposta: string }) {
             "Pensa a un salvadanaio. Ogni mese che lavori, una parte della busta paga va all'INPS. Quei soldi non restano lì per te: pagano le pensioni di oggi. In cambio, quando vai in pensione tocca a te.",
           )}</p>
           <p>{it
-            ? `Quanto prendi dipende da quanto hai versato e da quando esci. Chi ha cominciato a lavorare dal 1996 ha un conto che cresce con i contributi: all'uscita diventa un assegno al mese, e più tardi esci, più alto è l'assegno. Chi ha contributi di prima ha una parte calcolata sugli ultimi stipendi. Per la pensione di vecchiaia servono ${IT_ETA} anni nel 2026 e almeno ${IT_ANNI_MIN} anni di contributi.`
-            : `Lo que cobras depende de dos cosas: cuánto cotizaste en tus últimos años de trabajo (eso es la «base reguladora») y cuántos años cotizaste en total. Más años, más porcentaje de esa base. Hacen falta al menos ${ES_ANNI_MIN} años cotizados. En 2026 te jubilas a los 65 si llevas 38 años y 3 meses cotizados; si no, a los 66 años y 10 meses.`}</p>
+            ? `Quanto prendi dipende da quanto hai versato e da quando esci. Chi ha cominciato a lavorare dal 1996 ha un conto che cresce con i contributi: all'uscita diventa un assegno al mese, e più tardi esci, più alto è l'assegno. Chi ha contributi di prima ha una parte calcolata sugli ultimi stipendi. Per la pensione di vecchiaia servono ${IT_ETA} nel 2027 e almeno ${IT_ANNI_MIN} anni di contributi.`
+            : `Lo que cobras depende de dos cosas: cuánto cotizaste en tus últimos años de trabajo (eso es la «base reguladora») y cuántos años cotizaste en total. Más años, más porcentaje de esa base. Hacen falta al menos ${ES_ANNI_MIN} años cotizados. En 2027 te jubilas a los 65 si llevas 38 años y 6 meses cotizados; si no, a los 67.`}</p>
           <p>{it
-            ? `Il trucco: una pensione bassa non vuol dire un pensionato povero. A fine 2025 c'erano ${m1(IT_PRESTAZIONI)} di pensioni per ${m1(IT_PENSIONATI)} di persone: tanti ne prendono due, per esempio la propria e quella di reversibilità. Delle ${n0(IT_SOTTO750)} pensioni sotto i 750 €, solo ${n0(IT_SOTTO750_REDDITO)} sono aiuti legati a un reddito basso. Per alcune pensioni basse c'è l'«integrazione al minimo»: nel 2026 il minimo è ${e2(MINIMO_IT)} al mese, valore provvisorio INPS.`
+            ? `Il trucco: una pensione bassa non vuol dire un pensionato povero. A fine 2025 c'erano ${m1(IT_PRESTAZIONI)} di pensioni per ${m1(IT_PENSIONATI)} di persone: tanti ne prendono due, per esempio la propria e quella di reversibilità. Delle ${n0(IT_SOTTO750)} pensioni sotto i 750 €, solo ${n0(IT_SOTTO750_REDDITO)} sono aiuti legati a un reddito basso. Per alcune pensioni basse c'è l'«integrazione al minimo»: nel 2027 il minimo è ${e2(MINIMO_IT)} al mese, valore provvisorio INPS.`
             : `El truco: si tu pensión sale muy baja, el Estado te la sube hasta la mínima. Es el «complemento a mínimos», y lo cobran ${n0(ES_MINIMOS)} pensiones: una de cada cinco (${ES_MINIMOS_PCT}%). Por eso la media no lo cuenta todo.`}</p>
         </SimpleExplainer>
       </div>
@@ -230,8 +231,8 @@ function Inner({ faq, risposta }: { faq: Faq[]; risposta: string }) {
       <section className="mt-10 glass p-5 border border-violet-400/25">
         <h2 className="text-lg font-semibold mb-2">📅 {t("¿Y en 2027?", "E nel 2027?")}</h2>
         <p className="text-sm text-muted">{t(
-          `En España las pensiones contributivas suben un ${pct(ES_GEN)}% el 1 de enero de 2027: está en el BOE del 16/12/2026 y el Congreso lo convalidó el 22/12/2026. En Italia suben un ${pct(IT_PEREQ)}% provisional (decreto en la Gazzetta Ufficiale del 24/11/2026); las cifras del mínimo llegan con la circular del INPS.`,
-          `In Italia le pensioni salgono del ${pct(IT_PEREQ)}% provvisorio dal 1° gennaio 2027 (decreto in Gazzetta Ufficiale del 24/11/2026). Minimo e assegno sociale 2027 arrivano con la circolare INPS. In Spagna salgono del ${pct(ES_GEN)}%: il decreto è nel BOE del 16/12/2026 e il Congreso l'ha confermato il 22/12/2026.`,
+          `En España las pensiones contributivas suben un ${pct(ES_GEN)}% el 1 de enero de 2027: está en el BOE del 16/12/2026 y el Congreso lo convalidó el 22/12/2026. En Italia suben un ${pct(IT_PEREQ)}% provisional (decreto en la Gazzetta Ufficiale del 24/11/2026); el mínimo queda en ${e2(MINIMO_IT)} al mes y las pensiones altas suben menos.`,
+          `In Italia le pensioni salgono del ${pct(IT_PEREQ)}% provvisorio dal 1° gennaio 2027 (decreto in Gazzetta Ufficiale del 24/11/2026). Il minimo diventa ${e2(MINIMO_IT)} al mese e le pensioni alte salgono di meno. In Spagna salgono del ${pct(ES_GEN)}%: il decreto è nel BOE del 16/12/2026 e il Congreso l'ha confermato il 22/12/2026.`,
         )}</p>
         <div className="mt-3 flex flex-wrap gap-3">
           <Link href={it ? "/aumento-pensioni-2027/" : "/subida-pensiones-2027/"} className="px-5 py-2.5 rounded-full font-medium text-[#05070f] bg-gradient-to-r from-cyan to-violet hover:brightness-110 transition inline-block">

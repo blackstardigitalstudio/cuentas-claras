@@ -28,11 +28,12 @@ const ES_SPLIT = [
   { esL: "IRPF (el que ves en la nómina)", itL: "IRPF (quello che vedi in busta paga)", v: 13.1, hidden: false },
   { esL: "Cotizaciones que pagas TÚ", itL: "Contributi che paghi TU", v: 5.0, hidden: false },
 ];
-// Scaglioni IRPEF 2026: seconda aliquota scesa dal 35% al 33% (L. 199/2025, Agenzia delle Entrate).
+// Scaglioni IRPEF 2027: il 33% arriva fino a 55.000 € (50.000 nel 2026), SOLO per il 2027.
+// Legge 242/2026, art. 1 c. 29, letta in Gazzetta il 2/01/2027. Nel 2028, senza una legge nuova, si torna a 50.000.
 const IRPEF = [
   { r: "Fino a 28.000 €", a: 23 },
-  { r: "Da 28.001 a 50.000 €", a: 33 },
-  { r: "Oltre 50.000 €", a: 43 },
+  { r: "Da 28.001 a 55.000 €", a: 33 },
+  { r: "Oltre 55.000 €", a: 43 },
 ];
 
 function Inner() {
@@ -154,7 +155,7 @@ function Inner() {
       {/* Scaglioni IRPEF — solo versione italiana, è la tabella che si cerca */}
       {it && (
         <section className="mt-10">
-          <h2 className="text-lg md:text-xl font-semibold">🇮🇹 Gli scaglioni IRPEF</h2>
+          <h2 className="text-lg md:text-xl font-semibold">🇮🇹 Gli scaglioni IRPEF 2027</h2>
           <p className="text-[11px] text-cyan/70 mb-4">L&apos;aliquota non si applica a tutto lo stipendio: sale solo sulla parte che supera ogni soglia.</p>
           <ol className="space-y-1.5">
             {IRPEF.map((s) => (
@@ -166,9 +167,20 @@ function Inner() {
           </ol>
           <p className="text-[11px] text-muted mt-3">
             Attenzione all&apos;errore più comune: se guadagni 30.000 € non paghi il 33% su tutto. Paghi il 23% sui primi
-            28.000 e il 33% solo sui 2.000 che restano. Aliquote 2026 (L. 199/2025), fonte:{" "}
-            <a href={FONTI.irpef.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">Agenzia delle Entrate</a>.
+            28.000 e il 33% solo sui 2.000 che restano. Fonte:{" "}
+            <a href={FONTI.manovra2027.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">legge 242/2026, art. 1, comma 29</a>.
           </p>
+          <div className="glass p-4 mt-4 border border-cyan/25">
+            <h3 className="text-sm font-semibold">Cosa cambia nel 2027, e per chi</h3>
+            <p className="text-sm text-muted mt-1">
+              Il 33% adesso arriva fino a 55.000 €. Nel 2026 si fermava a 50.000. Se il reddito su cui paghi le tasse sta sotto
+              i 50.000 € non ti cambia niente. Sopra, risparmi 10 € ogni 100 € in più, fino a un massimo di{" "}
+              <b className="text-fg">500 € l&apos;anno</b> da 55.000 € in su (calcolo nostro).
+            </p>
+            <p className="text-sm text-muted mt-2">
+              Il dettaglio che sfugge: la legge lo dice solo per il 2027. Nel 2028, senza una legge nuova, si torna a 50.000.
+            </p>
+          </div>
         </section>
       )}
 

@@ -34,7 +34,7 @@ const DATA = {
   // Sueldo del alcalde por tamaño (ES): sueldo-alcalde/ y fasce-sindaci.ts.
   tramosEs: "2026-12-26",
   // Stipendio del sindaco per fascia (IT): FasciaClient.tsx toccato a dicembre.
-  fasceIt: "2026-12-26",
+  fasceIt: "2027-01-02",
   // Partidos y clubes (/futbol/<par>/, /calcio/<par>/): ParClient.tsx tocado a diciembre.
   futbolPares: HOY_LOTE,
 } as const;
@@ -52,10 +52,10 @@ const PAGINAS: Record<string, string> = {
   "/subvenciones-partidos-politicos/": "2026-12-15",
   "/due-per-mille-partiti/": "2026-12-15",
   // Pensiones para ti (15/12/2026): subida 2027 y cuánto cobra un jubilado.
-  "/subida-pensiones-2027/": "2026-12-26",
-  "/aumento-pensioni-2027/": "2026-12-26",
-  "/cuanto-cobra-un-jubilado/": "2026-12-26",
-  "/quanto-prende-un-pensionato/": "2026-12-26",
+  "/subida-pensiones-2027/": "2027-01-02",
+  "/aumento-pensioni-2027/": "2027-01-02",
+  "/cuanto-cobra-un-jubilado/": "2027-01-02",
+  "/quanto-prende-un-pensionato/": "2027-01-02",
   // Cómo trabajamos (método y fuentes).
   // El duelo de las monedas (28/12/2026): juego diario.
   "/juego-dinero-publico/": "2026-12-28",
@@ -64,8 +64,8 @@ const PAGINAS: Record<string, string> = {
   "/come-lavoriamo/": "2026-12-15",
   "/cuanto-cobra-un-senador/": "2026-12-15",
   "/quanto-guadagna-un-senatore-in-spagna/": "2026-12-15",
-  "/cuanto-gana-un-diputado/": "2026-12-26",
-  "/quanto-guadagna-un-deputato/": "2026-12-26",
+  "/cuanto-gana-un-diputado/": "2027-01-02",
+  "/quanto-guadagna-un-deputato/": "2027-01-02",
   "/cuanto-cobra-un-ministro/": "2026-12-15",
   "/quanto-guadagna-un-ministro/": "2026-12-15",
   "/cuanto-cobra-un-partido-por-voto/": "2026-12-15",
@@ -113,11 +113,11 @@ const PAGINAS: Record<string, string> = {
   "/tasse-benzina/": "2026-12-27",
   "/spesa-sanita/": "2026-12-27",
   "/gasto-sanidad/": "2026-12-27",
-  "/spese-militari/": "2026-12-27",
-  "/gasto-militar/": "2026-12-27",
+  "/spese-militari/": "2027-01-02",
+  "/gasto-militar/": "2027-01-02",
   "/spesa-pensioni/": "2026-12-27",
   "/gasto-pensiones/": "2026-12-27",
-  "/tasse-stipendio/": "2026-12-27",
+  "/tasse-stipendio/": "2027-01-02",
   "/impuestos-sueldo/": "2026-12-27",
 };
 

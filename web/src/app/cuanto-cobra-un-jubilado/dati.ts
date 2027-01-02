@@ -25,10 +25,11 @@
 //    - Requisiti vecchiaia: scheda INPS (aggiornata 12/06/2026, FUENTES.inpsVecchiaia).
 //
 // Mai numeri scritti a mano nei testi: tutto parte dalle costanti qui sotto.
+// Assegno sociale, minimo ed età 2027: INPS, circolare n. 134 del 30/12/2026 e allegato 2, tabella B
+// (FUENTES.inps2027), letti il 2/01/2027. Le medie delle pensioni restano quelle del 1/01/2026.
 // 2027: qui solo la percentuale già ufficiale (ES_GEN, IT_PEREQ, importate da
 // ../subida-pensiones-2027/dati: Consejo de Ministros 15/12/2026 e Gazzetta Ufficiale n. 274
-// del 24/11/2026). Importi minimi e assegno sociale 2027 stanno su /subida-pensiones-2027/ e
-// /aumento-pensioni-2027/ (BOE del 16/12/2026; la circolare INPS 2027 al 26/12/2026 non è uscita).
+// del 24/11/2026). Gli importi minimi spagnoli stanno su /subida-pensiones-2027/.
 
 import type { Fonte } from "@/lib/jsonld";
 import { ES_GEN, IT_PEREQ } from "../subida-pensiones-2027/dati";
@@ -43,6 +44,7 @@ export const FUENTES = {
   inpsCasellario: { name: "INPS · Osservatorio su prestazioni pensionistiche e beneficiari, dati 2025 (15/10/2026)", url: "https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.10.osservatorio-su-prestazioni-pensionistiche-e-beneficiari-i-dati-2025.html" },
   inpsAssegno: { name: "INPS · Assegno sociale", url: "https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.assegno-sociale-50184.assegno-sociale.html" },
   inpsMinimo: { name: "INPS · Pensioni 2026: i nuovi importi (22/12/2025)", url: "https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2025.12.pensioni-2026-i-nuovi-importi-e-le-date-di-pagamento.html" },
+  inps2027: { name: "INPS · Circolare n. 134 del 30/12/2026 e allegato 2, rinnovo delle pensioni per il 2027", url: "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/12/Circolare_16459/Allegati/18147_Circolare-numero-134-del-30-12-2026.pdf" },
   inpsVecchiaia: { name: "INPS · Pensione di vecchiaia: requisiti", url: "https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.pensione-di-vecchiaia.html" },
 } satisfies Record<string, Fonte>;
 
@@ -119,12 +121,12 @@ const MENS_IT = 13;
 export const IT_PENSIONATI = 16405073;
 export const IT_PRESTAZIONI = 23181898;
 
-// Assegno sociale e minimo 2026.
-export const ASSEGNO_SOCIALE = 546.24; // € al mese, 13 mensilità, senza IRPEF
-export const ASSEGNO_SOGLIA = 7101.12; // reddito annuo sotto cui spetta (non sposato)
-export const ASSEGNO_SOGLIA_CONIUGI = 14202.24;
-export const MINIMO_IT = 611.85; // trattamento minimo 2026, valore provvisorio
-export const IT_ETA = "67";
+// Assegno sociale e minimo 2027 (INPS, circolare 134/2026, allegato 2, tabella B).
+export const ASSEGNO_SOCIALE = 563.72; // € al mese, 13 mensilità, senza IRPEF
+export const ASSEGNO_SOGLIA = 7328.36; // reddito annuo sotto cui spetta (non sposato)
+export const ASSEGNO_SOGLIA_CONIUGI = 14656.72;
+export const MINIMO_IT = 631.43; // trattamento minimo 2027, provvisorio (INPS, circolare 134/2026)
+export const IT_ETA = "67 anni e un mese";
 export const IT_ANNI_MIN = 20;
 
 // ── Calcoli nostri ──────────────────────────────────────────────────
@@ -170,14 +172,14 @@ export const KEYWORDS_IT = [
   "pensione media Italia",
   "quanto prende un pensionato sociale",
   "pensione media INPS",
-  "assegno sociale 2026",
+  "assegno sociale 2027",
   "pensione di reversibilità media",
   "pensione media di vecchiaia",
 ];
 
 // ── Risposta diretta (in alto: è quella che citano Google e le IA) ──
 export const RISPOSTA_ES = `Un jubilado cobra de media ${eur1(ES_JUB.media)} brutos al mes en noviembre de 2026, dato de la Seguridad Social, en 14 pagas. Si contamos todas las pensiones (también viudedad, incapacidad y orfandad), la media baja a ${eur1(ES_TOT.media)}. Y depende mucho de dónde cotizaste: ${eur1(ES_RG.media)} si eras asalariado, ${eur1(ES_AUT.media)} si eras autónomo.`;
-export const RISPOSTA_IT = `Una pensione pagata dall'INPS vale in media ${eur1(IT_TOT.media, true)} lordi al mese, dato INPS al 1° gennaio 2026. Chi è in pensione di vecchiaia o anticipata prende in media ${eur1(IT_VEC.media, true)}. Chi ha solo l'assegno sociale prende ${eur2(ASSEGNO_SOCIALE, true)} al mese nel 2026. E quasi una pensione su due sta sotto i 750 €.`;
+export const RISPOSTA_IT = `Una pensione pagata dall'INPS vale in media ${eur1(IT_TOT.media, true)} lordi al mese, dato INPS al 1° gennaio 2026. Chi è in pensione di vecchiaia o anticipata prende in media ${eur1(IT_VEC.media, true)}. Chi ha solo l'assegno sociale prende ${eur2(ASSEGNO_SOCIALE, true)} al mese nel 2027. E quasi una pensione su due sta sotto i 750 €.`;
 
 // ── FAQ (stesso testo nel JSON-LD e sulla pagina) ───────────────────
 export type Faq = { q: string; a: string };
@@ -220,7 +222,7 @@ export const FAQ_IT: Faq[] = [
   },
   {
     q: "Quanto prende un pensionato sociale?",
-    a: `L'assegno sociale nel 2026 vale ${eur2(ASSEGNO_SOCIALE, true)} al mese per 13 mensilità, senza tasse. Spetta per intero a chi non ha redditi; se non sei sposato, il tuo reddito deve stare sotto ${eur2(ASSEGNO_SOGLIA, true)} l'anno. Fonte: INPS. L'importo 2027 arriva con la circolare INPS sul 2027.`,
+    a: `L'assegno sociale nel 2027 vale ${eur2(ASSEGNO_SOCIALE, true)} al mese per 13 mensilità, senza tasse. Spetta per intero a chi non ha redditi; se non sei sposato, il tuo reddito deve stare sotto ${eur2(ASSEGNO_SOGLIA, true)} l'anno. Fonte: INPS, circolare n. 134 del 30/12/2026.`,
   },
   {
     q: "Quanto prende in media una pensione di reversibilità?",
@@ -232,7 +234,7 @@ export const FAQ_IT: Faq[] = [
   },
   {
     q: "Quanto aumentano le pensioni nel 2027?",
-    a: `Del ${numIt(IT_PEREQ, 1)}% provvisorio dal 1° gennaio 2027 (decreto in Gazzetta Ufficiale del 24/11/2026). Minimo e assegno sociale 2027 arrivano con la circolare INPS. Tutto nella nostra pagina sull'aumento delle pensioni 2027.`,
+    a: `Del ${numIt(IT_PEREQ, 1)}% provvisorio dal 1° gennaio 2027 (decreto in Gazzetta Ufficiale del 24/11/2026). Il minimo diventa ${eur2(MINIMO_IT, true)} al mese, l'assegno sociale ${eur2(ASSEGNO_SOCIALE, true)}. Sopra 4 volte il minimo l'aumento è più basso. Tutto nella nostra pagina sull'aumento delle pensioni 2027.`,
   },
 ];
 

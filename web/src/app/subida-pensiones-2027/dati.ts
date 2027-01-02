@@ -37,11 +37,16 @@
 //    regime a fasce dell'art. 1, c. 478, L. 160/2019: 100% fino a 4 volte il minimo, 90% tra 4 e
 //    5 volte, 75% oltre 5 volte. Aumento extra per chi prende il minimo (L. 207/2024, c. 177):
 //    +2,2 punti nel 2025 e +1,3 punti nel 2026, e basta: per il 2027 la legge non lo prevede.
-// ⚠️ Trattamento minimo 2027 = 611,85 × 1,032 → CALCOLO NOSTRO, provvisorio: la cifra ufficiale
-//    arriva con la circolare INPS di fine dicembre. La Manovra 2027 è ancora in Parlamento: non
-//    si scrive niente di quello che propone finché non è legge.
-//    Ricontrollato il 26/12/2026: circolare INPS 2027 non ancora in archivio (l'INPS la dava «di prossima
-//    pubblicazione» il 18/12), Manovra approvata dalla Camera il 22/12 (C. 3174-bis) e ora al Senato (S. 2132). Restano le cifre provvisorie.
+//    Queste fasce valgono fino al 2026: per il 2027 c'è la legge 242/2026, qui sotto.
+// 🔹 Legge 30/12/2026 n. 242 (Bilancio 2027), art. 1 comma 234, GU n. 302 del 30/12/2026, S.O. 48/L
+//    (FUENTES.manovra), letta il 2/01/2027: nel 2027 100% fino a 4 volte il minimo; sopra, la
+//    percentuale ridotta vale «con riferimento all'importo complessivo» (su TUTTA la pensione, non a
+//    scaglioni): 90% fino a 5 volte, 60% fino a 6, 47% fino a 8, 37% fino a 10, 32% oltre.
+//    Clausola di salvaguardia: chi sta poco sopra una soglia non può finire sotto chi sta alla soglia.
+// 🔹 INPS, circolare n. 134 del 30/12/2026 (FUENTES.inps2027): minimo 2027 = 631,43 €/mese e
+//    8.208,59 €/anno (provvisorio, come il +3,2%); soglie calcolate sul minimo 2026 (4 volte = 2.447,40 €).
+//    ⚠️ A gennaio l'INPS ha pagato con le percentuali del disegno di legge (85% e 53% al posto di
+//    90% e 60%): il ricalcolo non ha ancora una data. Ricontrollare.
 // 🔹 INPS, comunicato stampa 11/11/2026 (FUENTES.inpsGennaio): aumento dalla rata di gennaio 2027
 //    per tutti; se la legge cambia le regole, conguaglio dopo.
 
@@ -62,14 +67,16 @@ export const FUENTES = {
   rdl2_2023: { name: "BOE · Real Decreto-ley 2/2023 (pensiones mínimas y no contributivas)", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2023-6967" },
   gu: { name: "Gazzetta Ufficiale n. 274 del 24/11/2026 · DM 13/11/2026, perequazione delle pensioni dal 1° gennaio 2027", url: "https://www.gazzettaufficiale.it/atto/serie_generale/caricaDettaglioAtto/originario?atto.dataPubblicazioneGazzetta=2026-11-24&atto.codiceRedazionale=26A06133" },
   inps2026: { name: "INPS · Pensioni 2026: i nuovi importi (circolare n. 153 del 19/12/2025)", url: "https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2025.12.pensioni-2026-i-nuovi-importi-e-le-date-di-pagamento.html" },
+  manovra: { name: "Legge 30/12/2026 n. 242 (Bilancio 2027), art. 1 comma 234 · Gazzetta Ufficiale n. 302 del 30/12/2026", url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2026-12-30;242" },
+  inps2027: { name: "INPS · Circolare n. 134 del 30/12/2026, rinnovo delle pensioni per il 2027", url: "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/12/Circolare_16459/Allegati/18147_Circolare-numero-134-del-30-12-2026.pdf" },
   camera: { name: "Camera dei deputati · Temi, politiche previdenziali (21/11/2026)", url: "https://temi.camera.it/temi/politiche-previdenziali-1.html" },
 } satisfies Record<string, Fonte>;
 
 // Date dei DATI (ISO), per «Aggiornato al…» e dateModified.
 export const DATA_ES = "2026-12-24"; // BOE: Real Decreto-ley 46/2026 (16/12) y convalidación (24/12)
-export const DATA_IT = "2026-11-24"; // Gazzetta Ufficiale n. 274
+export const DATA_IT = "2026-12-30"; // legge di Bilancio in Gazzetta e circolare INPS 134/2026
 export const PUBBLICATA = "2026-12-15";
-export const RIVISTA = "2026-12-26"; // ultima revisione vera delle pagine (dateModified)
+export const RIVISTA = "2027-01-02"; // ultima revisione vera delle pagine (dateModified)
 
 // ── 🇪🇸 España ──────────────────────────────────────────────────────
 export const ES_GEN = 3.5; // % pensiones contributivas
@@ -115,19 +122,38 @@ export const ES_MIN_SOLO_MES = { 2026: r2(ES_MIN_SOLO[2026] / ES_PAGAS), 2027: r
 export const ES_MIN_CONY_MES = { 2026: r2(ES_MIN_CONY[2026] / ES_PAGAS), 2027: r2(ES_MIN_CONY[2027] / ES_PAGAS) }; // 1.256,6 → 1.434,9
 export const alMes = (anno: number) => r2(anno / ES_PAGAS); // € al mes en 14 pagas (cálculo nuestro)
 export const ES_MEDIA_JUB_2027 = Math.round(ES_MEDIA_JUB * (1 + ES_GEN / 100)); // ~1.636
-export const IT_TM_2027 = r2(IT_TM_2026 * (1 + IT_PEREQ / 100)); // 631,43 (provvisorio)
+export const IT_TM_2027 = 631.43; // INPS, circolare 134/2026 (provvisorio come il +3,2%)
+export const IT_TM_2027_ANNO = 8208.59; // INPS, circolare 134/2026
 export const IT_TM_DIFF = r2(IT_TM_2027 - IT_TM_2026); // 19,58
-export const IT_4X_OGGI = r2(IT_TM_2026 * 4); // 2.447,40: solo per dare un'idea della soglia
+export const IT_4X = r2(IT_TM_2026 * 4); // 2.447,40: soglia scritta dall'INPS (circolare 134/2026)
+// Legge 242/2026, art. 1 c. 234: quota dell'aumento secondo la pensione TOTALE, su tutto l'importo.
+export const IT_FASCE = [
+  { fino: 4, quota: 100 },
+  { fino: 5, quota: 90 },
+  { fino: 6, quota: 60 },
+  { fino: 8, quota: 47 },
+  { fino: 10, quota: 37 },
+  { fino: Infinity, quota: 32 },
+].map((f) => ({ ...f, soglia: f.fino === Infinity ? Infinity : r2(IT_TM_2026 * f.fino), pct: r2((IT_PEREQ * f.quota) / 100) }));
+// Aumento lordo al mese. Con la clausola di salvaguardia: chi è poco sopra una soglia arriva
+// almeno a quella soglia con l'aumento pieno della fascia sotto.
+export function aumentoIT(n: number): number {
+  const i = IT_FASCE.findIndex((f) => n <= f.soglia);
+  const base = (n * IT_FASCE[i].quota * IT_PEREQ) / 10000;
+  if (i === 0) return r2(base);
+  const sotto = IT_FASCE[i - 1];
+  const garantito = sotto.soglia * (1 + (sotto.quota * IT_PEREQ) / 10000) - n;
+  return r2(Math.max(base, garantito));
+}
 export const sube = (n: number, pct: number) => r2(n * pct / 100);
 
-// Tabelle per importo: solo dove la regola è certa (sotto il tetto per la Spagna, sotto
-// 4 volte il minimo per l'Italia, qualunque sia la base che userà l'INPS).
+// Tabelle per importo (Spagna: sotto il tetto massimo; Italia: tutte le fasce della legge 242/2026).
 export const ES_ESEMPI = [800, 1000, 1200, 1500, 2000, 2500];
-export const IT_ESEMPI = [600, 800, 1000, 1500, 2000, 2400];
+export const IT_ESEMPI = [800, 1000, 1500, 2000, 2400, 2800, 3500, 4500, 6000];
 
 // Formati. "de-DE" per lo spagnolo: mette il punto anche sui numeri a 4 cifre.
 export const numEs = (n: number, dec = 0) => n.toLocaleString("de-DE", { minimumFractionDigits: dec, maximumFractionDigits: dec });
-export const numIt = (n: number, dec = 0) => n.toLocaleString("it-IT", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+export const numIt = (n: number, dec = 0) => n.toLocaleString("de-DE", { minimumFractionDigits: dec, maximumFractionDigits: dec });
 export const eur = (n: number, it = false) => `${(it ? numIt : numEs)(n, Number.isInteger(n) ? 0 : 2)} €`;
 export const pct = (n: number, it = false) => `${(it ? numIt : numEs)(n, Number.isInteger(n) ? 0 : 1)}%`;
 
@@ -135,7 +161,7 @@ export const pct = (n: number, it = false) => `${(it ? numIt : numEs)(n, Number.
 export const TITLE_ES = `Subida pensiones 2027: +${pct(ES_GEN)}, tabla y pensión mínima`;
 export const TITLE_IT = `Aumento pensioni 2027: +${pct(IT_PEREQ, true)}, tabella e pensione minima`;
 export const DESC_ES = `Las pensiones suben un ${pct(ES_GEN)} el 1 de enero de 2027: ya está en el BOE. Las mínimas, hasta un ${pct(ES_CONY)}. Tabla con jubilación, viudedad y no contributiva, y cuánto te sube a ti.`;
-export const DESC_IT = `Dal 1° gennaio 2027 le pensioni salgono del ${pct(IT_PEREQ, true)} (decreto in Gazzetta Ufficiale del 24/11/2026). Tabella per importo, pensione minima 2027 e quando arriva l'aumento.`;
+export const DESC_IT = `Dal 1° gennaio 2027 le pensioni salgono del ${pct(IT_PEREQ, true)}, ma sopra ${numIt(IT_4X, 2)} € al mese di meno: lo dice la Manovra 2027. Tabella per importo e pensione minima.`;
 
 export const KEYWORDS_ES = [
   "subida pensiones 2027",
@@ -159,7 +185,7 @@ export const KEYWORDS_IT = [
 
 // ── Risposta diretta (in alto: è quella che citano Google e le IA) ──
 export const RISPOSTA_ES = `Las pensiones contributivas suben un ${pct(ES_GEN)} el 1 de enero de 2027: lo fija el Real Decreto-ley 46/2026, publicado en el BOE el 16 de diciembre y convalidado por el Congreso el 22. Las mínimas suben en torno al ${pct(ES_MIN)}, y un ${pct(ES_CONY)} si tienes cónyuge a cargo. Las no contributivas y el Ingreso Mínimo Vital, un ${pct(ES_PNC)}.`;
-export const RISPOSTA_IT = `Dal 1° gennaio 2027 le pensioni aumentano del ${pct(IT_PEREQ, true)}: lo fissa il decreto MEF-Lavoro del 13 novembre 2026, in Gazzetta Ufficiale il 24 novembre 2026. L'aumento è pieno fino a 4 volte il minimo INPS e più basso sopra. È provvisorio: se l'inflazione vera del 2026 sarà diversa, la differenza si sistema nel 2028.`;
+export const RISPOSTA_IT = `Dal 1° gennaio 2027 le pensioni aumentano del ${pct(IT_PEREQ, true)}: lo fissa il decreto MEF-Lavoro del 13 novembre 2026, in Gazzetta Ufficiale il 24 novembre 2026. L'aumento è pieno fino a ${eur(IT_4X, true)} lordi al mese. Sopra scende per gradini, fino a circa l'1% per le pensioni più alte: lo dice la legge di Bilancio 2027. Il ${pct(IT_PEREQ, true)} è provvisorio: se l'inflazione vera del 2026 sarà diversa, la differenza si sistema nel 2028.`;
 
 // ── FAQ (stesso testo nel JSON-LD e nella pagina) ───────────────────
 export type Faq = { q: string; a: string };
@@ -195,7 +221,7 @@ export const FAQ_ES: Faq[] = [
   },
   {
     q: "¿Y en Italia cuánto suben las pensiones en 2027?",
-    a: `Un ${pct(IT_PEREQ)} provisional desde el 1 de enero de 2027, según el decreto publicado en la Gazzetta Ufficiale el 24/11/2026. Es entero hasta 4 veces la pensión mínima del INPS y menos por encima.`,
+    a: `Un ${pct(IT_PEREQ)} provisional desde el 1 de enero de 2027, según el decreto publicado en la Gazzetta Ufficiale el 24/11/2026. Es entero hasta ${eur(IT_4X)} brutos al mes (4 veces la mínima del INPS). Por encima, la ley de Presupuestos italiana de 2027 lo recorta: del ${pct(IT_FASCE[1].quota)} del aumento al ${pct(IT_FASCE[5].quota)} en las pensiones más altas.`,
   },
 ];
 
@@ -205,16 +231,16 @@ export const FAQ_IT: Faq[] = [
     a: `Del ${pct(IT_PEREQ, true)} dal 1° gennaio 2027. Lo fissa il decreto MEF-Lavoro del 13/11/2026, in Gazzetta Ufficiale n. 274 del 24/11/2026. È provvisorio: l'ISTAT ha stimato gli ultimi tre mesi del 2026 e l'eventuale differenza si sistema nel 2028.`,
   },
   {
-    q: "Quanto sarà la pensione minima nel 2027?",
-    a: `Il trattamento minimo 2026 è ${eur(IT_TM_2026, true)} al mese (INPS). Con il ${pct(IT_PEREQ, true)} diventa ${eur(IT_TM_2027, true)}: è un nostro calcolo, provvisorio. La cifra ufficiale arriva con la circolare INPS, che al 26/12/2026 non è ancora uscita.`,
+    q: "Quanto è la pensione minima nel 2027?",
+    a: `Il trattamento minimo 2026 è ${eur(IT_TM_2026, true)} al mese (INPS). Nel 2027 diventa ${eur(IT_TM_2027, true)}, cioè ${eur(IT_TM_2027_ANNO, true)} l'anno in ${IT_MENS} mensilità. Lo scrive l'INPS nella circolare n. 134 del 30/12/2026. È provvisorio, come il ${pct(IT_PEREQ, true)}.`,
   },
   {
     q: "L'aumento del 3,2% vale per tutte le pensioni?",
-    a: `Pieno solo fino a 4 volte il minimo INPS. Sulla parte tra 4 e 5 volte si prende il 90% dell'aumento, sulla parte sopra 5 volte il 75% (legge 160/2019, comma 478). Sono le regole in vigore oggi. La Manovra 2027 può cambiarle: la Camera l'ha approvata il 22/12/2026, manca il voto del Senato.`,
+    a: `No. È pieno fino a ${eur(IT_4X, true)} lordi al mese, cioè 4 volte il minimo. Sopra conta la pensione totale: 90% dell'aumento fino a ${eur(IT_FASCE[1].soglia, true)}, 60% fino a ${eur(IT_FASCE[2].soglia, true)}, 47% fino a ${eur(IT_FASCE[3].soglia, true)}, 37% fino a ${eur(IT_FASCE[4].soglia, true)}, 32% oltre. La percentuale ridotta vale su tutta la pensione, non solo sulla parte in più. Lo dice la legge di Bilancio 2027 (legge 242/2026, comma 234).`,
   },
   {
     q: "Quando arriva l'aumento delle pensioni?",
-    a: "Con la pensione di gennaio 2027: il 4 gennaio alle Poste, il 5 in banca (INPS, 18/12/2026). L'ha confermato l'INPS l'11 novembre 2026: vale per tutti, anche sopra 4 volte il minimo. Se la Manovra cambia le regole, la differenza si sistema dopo con un conguaglio.",
+    a: "Con la pensione di gennaio 2027: il 4 gennaio alle Poste, il 5 in banca (INPS, 18/12/2026). Quasi tutti quelli che prendono tra 4 e 6 volte il minimo a gennaio trovano qualche euro meno del dovuto: l'INPS ha fatto i conti prima della legge, con l'85% e il 53% invece del 90% e del 60%. La circolare INPS prevede di rifare i conti, ma non dice ancora quando.",
   },
   {
     q: `Quanto prendo in più con una pensione di ${eur(1000, true)}?`,

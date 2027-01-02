@@ -13,7 +13,7 @@ import {
   ES_GEN, ES_MIN, ES_CONY, ES_PNC, ES_IPC_NOV, ES_PAGAS, ES_MIN_SOLO, ES_MIN_CONY, ES_MIN_SOLO_MES, ES_MIN_CONY_MES,
   ES_2026, ES_PNC_2026, ES_PNC_2027, ES_MAX_2027, ES_MIN_MENOR65, ES_VIUDEDAD_2027, alMes, ES_BRECHA_2027, ES_MEDIA_JUB, ES_MEDIA_JUB_2027, ES_EXTRA_JUB, ES_EXTRA_SIST, ES_PERSONAS, ES_PENSIONES,
   ES_CLASES_PASIVAS, ES_TOT_PENSIONES, ES_PERS_MIN, ES_PERS_PNC, ES_PERS_IMV, ES_ESEMPI,
-  IT_PEREQ, IT_PEREQ_2026, IT_TM_2026, IT_TM_2027, IT_TM_DIFF, IT_4X_OGGI, IT_MENS, IT_EXTRA_MIN_2026, IT_ESEMPI,
+  IT_PEREQ, IT_PEREQ_2026, IT_TM_2026, IT_TM_2027, IT_TM_2027_ANNO, IT_TM_DIFF, IT_4X, IT_FASCE, aumentoIT, IT_MENS, IT_EXTRA_MIN_2026, IT_ESEMPI,
   eur, pct, sube, numEs, numIt, type Faq,
 } from "./dati";
 
@@ -52,16 +52,13 @@ function Calcolatrice({ it }: { it: boolean }) {
             <p className="text-xs text-muted">{t(`${e(sube(n, ES_GEN))} más al mes, ${e(sube(n, ES_GEN) * ES_PAGAS)} al año en 14 pagas`, `${e(sube(n, ES_GEN))} in più al mese, ${e(sube(n, ES_GEN) * ES_PAGAS)} l'anno in 14 mensilità`)}</p>
           </div>
           <div className="country-it rounded-xl bg-white/5 p-3">
-            <p className="text-xs text-muted">🇮🇹 {t("Pensión en Italia", "Pensione in Italia")} (+{pct(IT_PEREQ, it)})</p>
-            {n <= IT_ESEMPI[IT_ESEMPI.length - 1] ? (
-              <>
-                <p className="tabular text-xl font-semibold text-emerald-300 mt-1">{e(n + sube(n, IT_PEREQ))}</p>
-                <p className="text-xs text-muted">{t(`${e(sube(n, IT_PEREQ))} más al mes, ${e(sube(n, IT_PEREQ) * IT_MENS)} al año en 13 pagas`, `${e(sube(n, IT_PEREQ))} in più al mese, ${e(sube(n, IT_PEREQ) * IT_MENS)} l'anno in 13 mensilità`)}</p>
-              </>
-            ) : (
-              <p className="text-sm text-muted mt-1">{t(
-                `Con las reglas de hoy, al menos ${e(sube(n, IT_PEREQ * 0.75))} más al mes. Los Presupuestos de 2027, ahora en el Senado italiano, pueden bajar esta cifra para las pensiones altas. Por encima de unas 4 veces la mínima, una parte sube menos: la cifra exacta depende del umbral oficial del INPS.`,
-                `Con le regole in vigore oggi, almeno ${e(sube(n, IT_PEREQ * 0.75))} in più al mese. La Manovra 2027, ora al Senato, può abbassare questa cifra per le pensioni alte. Sopra circa 4 volte il minimo una parte sale di meno: la cifra esatta dipende dalla soglia ufficiale INPS.`,
+            <p className="text-xs text-muted">🇮🇹 {t("Pensión en Italia", "Pensione in Italia")} (+{pct(Math.round((aumentoIT(n) / n) * 1000) / 10, it)})</p>
+            <p className="tabular text-xl font-semibold text-emerald-300 mt-1">{e(n + aumentoIT(n))}</p>
+            <p className="text-xs text-muted">{t(`${e(aumentoIT(n))} más al mes, ${e(aumentoIT(n) * IT_MENS)} al año en 13 pagas`, `${e(aumentoIT(n))} in più al mese, ${e(aumentoIT(n) * IT_MENS)} l'anno in 13 mensilità`)}</p>
+            {n > IT_4X && (
+              <p className="text-xs text-muted mt-1">{t(
+                `Pasas de ${e(IT_4X)}: la ley de Presupuestos italiana de 2027 te recorta la subida.`,
+                `Superi ${e(IT_4X)}: la legge di Bilancio 2027 ti riduce l'aumento.`,
               )}</p>
             )}
           </div>
@@ -233,9 +230,9 @@ function Inner({ faq, risposta }: { faq: Faq[]; risposta: string }) {
             {IT_ESEMPI.map((n) => (
               <tr key={n} className="border-t border-white/5">
                 <td className="py-2 pr-2 tabular">{e(n)}</td>
-                <td className="py-2 px-2 text-right tabular font-semibold text-emerald-300">{e(n + sube(n, IT_PEREQ))}</td>
-                <td className="py-2 px-2 text-right tabular">+{e(sube(n, IT_PEREQ))}</td>
-                <td className="py-2 pl-2 text-right tabular">+{e(Math.round(sube(n, IT_PEREQ) * IT_MENS * 100) / 100)}</td>
+                <td className="py-2 px-2 text-right tabular font-semibold text-emerald-300">{e(n + aumentoIT(n))}</td>
+                <td className="py-2 px-2 text-right tabular">+{e(aumentoIT(n))}</td>
+                <td className="py-2 pl-2 text-right tabular">+{e(Math.round(aumentoIT(n) * IT_MENS * 100) / 100)}</td>
               </tr>
             ))}
           </tbody>
@@ -243,28 +240,35 @@ function Inner({ faq, risposta }: { faq: Faq[]; risposta: string }) {
       </div>
       <p className="text-xs text-muted mt-3">
         {t(
-          `Cálculo nuestro: +${p(IT_PEREQ)} entero, 13 pagas. Vale hasta 4 veces la mínima del INPS, por eso la tabla para en ${e(IT_ESEMPI[IT_ESEMPI.length - 1])}. Fuente del porcentaje: `,
-          `Calcolo nostro: +${p(IT_PEREQ)} pieno, 13 mensilità. Vale fino a 4 volte il minimo INPS, per questo la tabella si ferma a ${e(IT_ESEMPI[IT_ESEMPI.length - 1])}. Fonte della percentuale: `,
+          `Cálculo nuestro con las reglas de la ley, en 13 pagas. Hasta ${e(IT_4X)} sube el ${p(IT_PEREQ)} entero; por encima, menos. Fuentes: `,
+          `Calcolo nostro con le regole della legge, in 13 mensilità. Fino a ${e(IT_4X)} sale del ${p(IT_PEREQ)} pieno; sopra, di meno. Fonti: `,
         )}
-        <Fonte f={FUENTES.gu} label={t("Gazzetta Ufficiale n. 274, 24/11/2026", "Gazzetta Ufficiale n. 274, 24/11/2026")} />.
+        <Fonte f={FUENTES.gu} label="Gazzetta Ufficiale n. 274, 24/11/2026" />{" · "}<Fonte f={FUENTES.manovra} label={t("ley 242/2026, apartado 234", "legge 242/2026, comma 234")} />.
       </p>
 
       <h3 className="text-base font-semibold mt-8 mb-2">{t("¿Sube igual para todos? No", "Sale uguale per tutti? No")}</h3>
       <div className="glass p-4 space-y-2 text-sm">
-        <p className="flex justify-between gap-3"><span>{t("Hasta 4 veces la mínima", "Fino a 4 volte il minimo")}</span><span className="tabular font-semibold text-emerald-300">100% → +{p(IT_PEREQ)}</span></p>
-        <p className="flex justify-between gap-3"><span>{t("La parte entre 4 y 5 veces", "La parte tra 4 e 5 volte")}</span><span className="tabular font-semibold">90% → +{num(Math.round(IT_PEREQ * 0.9 * 100) / 100, 2)}%</span></p>
-        <p className="flex justify-between gap-3"><span>{t("La parte por encima de 5 veces", "La parte sopra 5 volte")}</span><span className="tabular font-semibold">75% → +{p(Math.round(IT_PEREQ * 0.75 * 100) / 100)}</span></p>
+        {IT_FASCE.map((f, i) => (
+          <p key={f.quota} className="flex justify-between gap-3">
+            <span>{f.soglia === Infinity
+              ? t(`Más de ${e(IT_FASCE[i - 1].soglia)}`, `Oltre ${e(IT_FASCE[i - 1].soglia)}`)
+              : t(`Hasta ${e(f.soglia)} al mes`, `Fino a ${e(f.soglia)} al mese`)}</span>
+            <span className={`tabular font-semibold whitespace-nowrap ${i === 0 ? "text-emerald-300" : ""}`}>{f.quota}% → +{num(f.pct, 2)}%</span>
+          </p>
+        ))}
       </div>
       <p className="text-sm text-muted mt-3">{t(
-        `Va por tramos, como el IRPF: solo la parte que pasa el umbral sube menos. Para hacerte una idea: 4 veces la mínima de hoy (${e(IT_TM_2026)}) son ${e(IT_4X_OGGI)} brutos al mes. El umbral exacto de 2027 lo publicará el INPS en su circular.`,
-        `Va a scaglioni, come l'IRPEF: sale di meno solo la parte sopra la soglia. Per darti un'idea: 4 volte il minimo di oggi (${e(IT_TM_2026)}) fa ${e(IT_4X_OGGI)} lordi al mese. La soglia esatta del 2027 la scriverà l'INPS nella sua circolare.`,
+        `Ojo, que no va por tramos como el IRPF. Cuenta tu pensión total: si pasas un umbral, el porcentaje más bajo se aplica a toda la pensión. Solo hay una red: si pasas por poco, no puedes quedar por debajo de quien está justo en el umbral.`,
+        `Attenzione: non va a scaglioni come l'IRPEF. Conta la tua pensione totale: se superi una soglia, la percentuale più bassa vale su tutta la pensione. C'è solo una rete: se la superi di poco, non puoi finire sotto chi sta giusto sulla soglia.`,
       )}</p>
       <p className="text-xs text-muted mt-2">
-        {t("Reglas de la ley 160/2019, art. 1, apartado 478. Fuente: ", "Regole della legge 160/2019, art. 1, comma 478. Fonte: ")}
-        <Fonte f={FUENTES.camera} label={t("Cámara de Diputados de Italia", "Camera dei deputati, Temi")} />
+        {t("Porcentajes de 2027: ", "Percentuali del 2027: ")}
+        <Fonte f={FUENTES.manovra} label={t("ley 242/2026, art. 1, apartado 234", "legge 242/2026, art. 1, comma 234")} />
+        {t(". Umbrales: ", ". Soglie: ")}
+        <Fonte f={FUENTES.inps2027} label={t("INPS, circular 134 del 30/12/2026", "INPS, circolare 134 del 30/12/2026")} />
         {t(
-          ". Son las reglas en vigor hoy. Los Presupuestos 2027 pueden cambiarlas: la Cámara de Diputados italiana los aprobó el 22/12/2026 y falta el Senado. Si las cambian, lo pondremos aquí.",
-          ". Sono le regole in vigore oggi. La Manovra 2027 può cambiarle: la Camera l'ha approvata il 22/12/2026 e manca il Senato. Se le cambia, lo scriviamo qui.",
+          ". En enero el INPS paga con los porcentajes del proyecto de ley (85% y 53% en lugar de 90% y 60%), porque la ley aún no había salido. Falta el ajuste: la circular lo prevé, pero no da fecha.",
+          ". A gennaio l'INPS paga con le percentuali del disegno di legge (85% e 53% invece di 90% e 60%), perché la legge non era ancora uscita. Manca il ricalcolo: la circolare lo prevede, ma non dà una data.",
         )}
       </p>
 
@@ -273,20 +277,20 @@ function Inner({ faq, risposta }: { faq: Faq[]; risposta: string }) {
           <h3 className="text-sm font-semibold">{t("Pensión mínima 2027 en Italia", "Pensione minima 2027")}</h3>
           <p className="tabular text-2xl font-semibold text-emerald-300 mt-1">{e(IT_TM_2027)}</p>
           <p className="text-xs text-muted mt-1">{t(
-            `Cálculo nuestro, provisional: ${e(IT_TM_2026)} de 2026 + ${p(IT_PEREQ)}. Son ${e(IT_TM_DIFF)} más al mes. La cifra oficial llega con la circular del INPS, que a 26/12/2026 aún no ha salido.`,
-            `Calcolo nostro, provvisorio: ${e(IT_TM_2026)} del 2026 + ${p(IT_PEREQ)}. Sono ${e(IT_TM_DIFF)} in più al mese. La cifra ufficiale arriva con la circolare INPS, che al 26/12/2026 non è ancora uscita.`,
+            `Al mes, en 13 pagas: ${e(IT_TM_2027_ANNO)} al año. En 2026 eran ${e(IT_TM_2026)}: son ${e(IT_TM_DIFF)} más al mes. Cifra del INPS, provisional como el ${p(IT_PEREQ)}.`,
+            `Al mese, per 13 mensilità: ${e(IT_TM_2027_ANNO)} l'anno. Nel 2026 era ${e(IT_TM_2026)}: sono ${e(IT_TM_DIFF)} in più al mese. Cifra dell'INPS, provvisoria come il ${p(IT_PEREQ)}.`,
           )}</p>
           <p className="text-xs text-muted mt-2">{t(
-            `Ojo: en 2026 quien cobraba la mínima tuvo además ${num(IT_EXTRA_MIN_2026, 1)} puntos extra (ley 207/2024). Esa ley lo prevé solo para 2025 y 2026: para 2027 haría falta una ley nueva.`,
-            `Attenzione: nel 2026 chi prendeva il minimo ha avuto anche ${num(IT_EXTRA_MIN_2026, 1)} punti in più (legge 207/2024). Quella legge lo prevede solo per il 2025 e il 2026: per il 2027 serve una legge nuova.`,
+            `Ojo: en 2026 quien cobraba la mínima tuvo además ${num(IT_EXTRA_MIN_2026, 1)} puntos extra (ley 207/2024). Esa ley lo prevé solo para 2025 y 2026, y en la de Presupuestos de 2027 no hemos encontrado otro.`,
+            `Attenzione: nel 2026 chi prendeva il minimo ha avuto anche ${num(IT_EXTRA_MIN_2026, 1)} punti in più (legge 207/2024). Quella legge lo prevede solo per il 2025 e il 2026, e nella Manovra 2027 non ne abbiamo trovato un altro.`,
           )}</p>
-          <p className="text-xs text-muted mt-2"><Fonte f={FUENTES.inps2026} label={t("INPS, mínima 2026", "INPS, minimo 2026")} />{" · "}<Fonte f={FUENTES.camera} label={t("Cámara, ley 207/2024", "Camera, legge 207/2024")} /></p>
+          <p className="text-xs text-muted mt-2"><Fonte f={FUENTES.inps2027} label={t("INPS, mínima 2027", "INPS, minimo 2027")} />{" · "}<Fonte f={FUENTES.inps2026} label={t("INPS, mínima 2026", "INPS, minimo 2026")} />{" · "}<Fonte f={FUENTES.camera} label={t("Cámara, ley 207/2024", "Camera, legge 207/2024")} /></p>
         </div>
         <div className="glass p-4 border border-cyan/25">
           <h3 className="text-sm font-semibold">📅 {t("¿Cuándo llega?", "Quando arriva?")}</h3>
           <p className="text-sm text-muted mt-1">{t(
-            "Con la pensión de enero de 2027: el día 4 en Correos y el 5 en el banco (INPS, 18/12/2026). La subida llega ya para todos, también para las pensiones altas: el INPS lo confirmó el 11/11/2026. Si los Presupuestos cambian las reglas, la diferencia se ajusta después.",
-            "Con la pensione di gennaio 2027: il 4 gennaio alle Poste, il 5 in banca (INPS, 18/12/2026). L'aumento c'è subito per tutti, anche per le pensioni alte: l'INPS l'ha confermato l'11/11/2026. Se la Manovra cambia le regole, la differenza si sistema dopo con un conguaglio.",
+            "Con la pensión de enero de 2027: el día 4 en Correos y el 5 en el banco (INPS, 18/12/2026). La subida llega en enero también a las pensiones altas. Casi todos los que cobran entre 4 y 6 veces la mínima verán en enero unos euros menos de lo debido: falta el ajuste del INPS.",
+            "Con la pensione di gennaio 2027: il 4 gennaio alle Poste, il 5 in banca (INPS, 18/12/2026). L'aumento arriva a gennaio anche per le pensioni alte. Quasi tutti quelli che prendono tra 4 e 6 volte il minimo a gennaio trovano qualche euro meno del dovuto: manca il ricalcolo dell'INPS.",
           )}</p>
           <p className="text-sm text-muted mt-2">{t(
             `¿Y si la inflación real sale distinta? El ${p(IT_PEREQ)} usa una estimación del ISTAT para octubre, noviembre y diciembre. La diferencia se ajusta en 2028. La de 2026 (${p(IT_PEREQ_2026)}) ya es definitiva y coincide con la provisional: no hay nada que devolver ni que cobrar.`,
@@ -320,8 +324,8 @@ function Inner({ faq, risposta }: { faq: Faq[]; risposta: string }) {
       <header className="pt-4">
         <Aggiornato
           date={it ? DATA_IT : DATA_ES}
-          source={it ? "Gazzetta Ufficiale" : "BOE"}
-          sourceUrl={it ? FUENTES.gu.url : FUENTES.boe.url}
+          source={it ? "Gazzetta Ufficiale, legge 242/2026" : "BOE"}
+          sourceUrl={it ? FUENTES.manovra.url : FUENTES.boe.url}
           locale={it ? "it" : "es"}
         />
         {/* La risposta diretta va in alto: è quella che citano Google e le IA. */}
@@ -339,8 +343,8 @@ function Inner({ faq, risposta }: { faq: Faq[]; risposta: string }) {
             `È quello che fa la legge ogni gennaio. In Italia l'aumento è l'inflazione dell'anno, ancora stimata: ${p(IT_PEREQ)}. In Spagna è la media dei prezzi degli ultimi dodici mesi: ${p(ES_GEN)}.`,
           )}</p>
           <p>{t(
-            `El truco: las pensiones más bajas no suben igual. En España las mínimas suben más, hasta un ${p(ES_CONY)}. En Italia las más altas suben menos, porque por encima de 4 veces la mínima una parte no se revaloriza entera.`,
-            `Il trucco: le pensioni non salgono tutte uguali. In Italia quelle alte salgono meno, perché sopra 4 volte il minimo una parte non si rivaluta per intero. In Spagna, al contrario, le minime salgono di più: fino al ${p(ES_CONY)}.`,
+            `El truco: las pensiones más bajas no suben igual. En España las mínimas suben más, hasta un ${p(ES_CONY)}. En Italia las más altas suben menos: por encima de ${e(IT_4X)} al mes la subida se recorta, y el recorte vale para toda la pensión.`,
+            `Il trucco: le pensioni non salgono tutte uguali. In Italia quelle alte salgono meno: sopra ${e(IT_4X)} al mese l'aumento si riduce, e la riduzione vale su tutta la pensione. In Spagna, al contrario, le minime salgono di più: fino al ${p(ES_CONY)}.`,
           )}</p>
         </SimpleExplainer>
       </div>
@@ -361,7 +365,7 @@ function Inner({ faq, risposta }: { faq: Faq[]; risposta: string }) {
         </div>
         <div className="country-it glass p-4 text-center">
           <p className="tabular text-xl md:text-2xl font-semibold text-cyan">{e(IT_TM_2027)}</p>
-          <p className="text-[11px] text-muted mt-1">{t("mínima en Italia 2027 (cálculo nuestro)", "minimo INPS 2027 (calcolo nostro)")}</p>
+          <p className="text-[11px] text-muted mt-1">{t("mínima en Italia 2027 (provisional)", "minimo INPS 2027 (provvisorio)")}</p>
         </div>
       </div>
 

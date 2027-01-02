@@ -9,7 +9,7 @@ const URL_ES = `${SITE}/cuanto-gana-un-diputado/`;
 
 // Versione ITALIANA. Le ricerche vere: «quanto guadagna un deputato», «stipendio deputato netto»,
 // «quanto guadagna un parlamentare», «diaria parlamentari». Il sito finora non dava il netto.
-// Cifre calcolate da ../cuanto-gana-un-diputado/dati.ts (Camera; bloccate fino al 31/12/2026).
+// Cifre calcolate da ../cuanto-gana-un-diputado/dati.ts (Camera; bloccate fino al 31/12/2027).
 export const metadata: Metadata = {
   title: TITLE_IT,
   description: DESC_IT,
@@ -53,7 +53,7 @@ const artLd = articleLd({
   description: DESC_IT,
   lang: "it",
   url: URL_IT,
-  source: [FUENTES.camera, FUENTES.cameraTabella4],
+  source: [FUENTES.camera, FUENTES.cameraBoc, FUENTES.cameraTabella4],
   about: "Stipendio dei deputati della Camera",
 });
 

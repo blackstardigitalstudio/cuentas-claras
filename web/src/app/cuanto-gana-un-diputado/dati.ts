@@ -15,7 +15,8 @@
 // 🇪🇸 Senado, Régimen económico (15/09/2026): base del senatore, solo per confronto.
 // 🇮🇹 Camera dei deputati, «Il trattamento economico dei deputati» (FUENTES.camera),
 //    ultimo aggiornamento della pagina 15/04/2024; gli adeguamenti sono bloccati «fino a tutto
-//    il 2026». ⚠️ RICONTROLLARE A GENNAIO 2027: dal 1/1/2027 le cifre possono cambiare.
+//    il 2026». Blocco prorogato al 31/12/2027: Ufficio di Presidenza della Camera, Bollettino
+//    n. 20, letto il 2/01/2027 (FUENTES.cameraBoc). ⚠️ Ricontrollare a gennaio 2028.
 //    Collaboratori: Tabella 4 al 31/10/2025 (FUENTES.cameraTabella4, PDF della Camera).
 
 import type { Fonte } from "@/lib/jsonld";
@@ -26,6 +27,7 @@ export const FUENTES = {
   senado: { name: "Senado · Régimen económico de los senadores (15/09/2026)", url: "https://www.senado.es/web/composicionorganizacion/senadores/regimeneconomico/index.html" },
   boeDisolucion: { name: "BOE-A-2026-20742 · Real Decreto de disolución de las Cortes Generales (6/10/2026)", url: "https://www.boe.es/boe/dias/2026/10/06/pdfs/BOE-A-2026-20742.pdf" },
   camera: { name: "Camera dei deputati · Il trattamento economico dei deputati", url: "https://www.camera.it/deputati/trattamento-economico" },
+  cameraBoc: { name: "Camera dei deputati · Bollettino degli Organi Collegiali n. 20 (novembre-dicembre 2024), proroga del blocco fino al 31/12/2027", url: "https://documenti.camera.it/leg19/boc/pdf/0020/leg.19.boc.0020.pdf" },
   cameraTabella4: { name: "Camera dei deputati · Collaboratori dei deputati, Tabella 4 (31/10/2025)", url: "https://www.camera.it/sites/deputati/files/deputati/trattamento_economico/Trattamento_ec_depp_31_10_2025.pdf" },
 } satisfies Record<string, Fonte>;
 
@@ -56,10 +58,12 @@ export const CESE_MAX = Math.round(DIP_ASIG * CESE_MAX_MESI * 100) / 100; // 80.
 export const SEN_ASIG = 3417.54;
 export const SEN_DIFF = Math.round((SEN_ASIG - DIP_ASIG) * 100) / 100; // 50,55 (calcolo)
 
-// ── ITALIA (Camera, valido fino al 31/12/2026: ricontrollare a gennaio 2027) ──
+// ── ITALIA (Camera, valido fino al 31/12/2027: ricontrollare a gennaio 2028) ──
 export const IT_LORDO = 10435; // indennità lorda mensile, ferma dal 2012
 export const IT_LORDO_ANNO = IT_LORDO * 12; // 125.220 (calcolo)
 export const IT_SENZA_TAGLI = 16393.12; // quanto sarebbe senza riduzioni e sospensioni
+// Netti scritti dalla Camera (pagina del 15/04/2024): tornano con le aliquote IRPEF 2024 (35% fino a
+// 50.000 €). Con quelle 2027 il netto sale di circa 78 € al mese (calcolo nostro): la pagina lo dice.
 export const IT_NETTO = 5290.71; // netto mensile × 12, prima delle addizionali regionali e comunali
 export const IT_NETTO_ADD = 5000; // «circa 5.000 euro» con le addizionali medie (dicitura della Camera)
 export const IT_RIT_FINE_MANDATO = 784.14; // ritenuta mensile per l'assegno di fine mandato
@@ -100,7 +104,7 @@ export const DESC_IT = `Un deputato prende ${eurIt(IT_LORDO)} lordi al mese, cir
 
 // ── Risposta diretta (subito sotto l'hero) ──
 export const RISPOSTA_ES = `Un diputado cobra ${eurEs(DIP_ASIG)} brutos al mes de base, igual para todos. Encima recibe una indemnización para gastos que no paga IRPF: ${eurEs(DIP_IND_FUERA)} si viene de fuera de Madrid, ${eurEs(DIP_IND_MADRID)} si es diputado por Madrid.`;
-export const RISPOSTA_IT = `Un deputato prende ${eurIt(IT_LORDO)} lordi al mese. In tasca gli arrivano ${eurIt(IT_NETTO)} prima delle addizionali, circa ${eurIt(IT_NETTO_ADD)} dopo. A parte ci sono la diaria (${eurIt(IT_DIARIA)}) e il rimborso per le spese di mandato (${eurIt(IT_RIMBORSO)}): non sono stipendio.`;
+export const RISPOSTA_IT = `Un deputato prende ${eurIt(IT_LORDO)} lordi al mese. In tasca gli arrivano ${eurIt(IT_NETTO)} prima delle addizionali, circa ${eurIt(IT_NETTO_ADD)} dopo. A parte ci sono la diaria (${eurIt(IT_DIARIA)}) e il rimborso per le spese di mandato (${eurIt(IT_RIMBORSO)}): non sono stipendio. I netti sono quelli scritti dalla Camera, con le tasse del 2024.`;
 
 // ── FAQ: identiche nella pagina e nel JSON-LD (le legge da qui sia il client sia page.tsx) ──
 export const FAQ_ES = [
@@ -133,7 +137,7 @@ export const FAQ_ES = [
 export const FAQ_IT = [
   {
     q: "Quanto guadagna un deputato al mese netto?",
-    a: `${eurIt(IT_NETTO)} al mese, per 12 mesi, prima delle addizionali regionali e comunali. Con quelle, circa ${eurIt(IT_NETTO_ADD)}: lo dice la Camera. Il lordo è ${eurIt(IT_LORDO)}. Chi ha anche un altro lavoro prende meno: ${eurIt(IT_LORDO_ALTRO_LAVORO)} lordi, circa ${eurIt(IT_NETTO_ALTRO_LAVORO)} netti.`,
+    a: `${eurIt(IT_NETTO)} al mese, per 12 mesi, prima delle addizionali regionali e comunali. Con quelle, circa ${eurIt(IT_NETTO_ADD)}: lo dice la Camera. Il lordo è ${eurIt(IT_LORDO)}. Chi ha anche un altro lavoro prende meno: ${eurIt(IT_LORDO_ALTRO_LAVORO)} lordi, circa ${eurIt(IT_NETTO_ALTRO_LAVORO)} netti. La Camera li ha calcolati con le aliquote del 2024: con l'IRPEF 2027 il netto è un po' più alto.`,
   },
   {
     q: "Quanto prende un parlamentare in Italia tra stipendio, diaria e rimborsi?",

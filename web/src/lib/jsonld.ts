@@ -84,6 +84,7 @@ export const FONTI = {
   dmInterno: { name: "Ministero dell'Interno · DM 30/05/2022, indennità amministratori locali", url: "https://dait.interno.gov.it/documenti/decreto-fl-30-05-2022-all-a.pdf" },
   accise: { name: "Camera dei deputati · Accise sui carburanti", url: "https://temi.camera.it/leg19/temi/19_tl18_accise.html" },
   irpef: { name: "Agenzia delle Entrate · aliquote e calcolo dell'IRPEF", url: "https://www.agenziaentrate.gov.it/portale/imposta-sul-reddito-delle-persone-fisiche-irpef-/aliquote-e-calcolo-dell-irpef" },
+  manovra2027: { name: "Legge 30/12/2026 n. 242, Bilancio 2027 · Gazzetta Ufficiale n. 302 del 30/12/2026", url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2026-12-30;242" },
   ley31: { name: "Ley 31/2022 de Presupuestos Generales del Estado (disp. adic. 27ª)", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2022-22128" },
   topes2027: { name: "Ministerio de Hacienda · Cuantías retributivas 2027 (Real Decreto-ley 37/2026)", url: "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%c3%91O%202027/Cuant%c3%adas%20retributivas%202027.pdf" },
   lbrl: { name: "Ley 7/1985, Reguladora de las Bases del Régimen Local", url: "https://www.boe.es/buscar/act.php?id=BOE-A-1985-5392" },

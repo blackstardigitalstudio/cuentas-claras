@@ -57,14 +57,14 @@ function Inner() {
     { k: t("Total al mes, por Madrid", "Totale al mese, a Madrid"), sub: t("antes de impuestos · suma nuestra", "prima delle tasse · somma nostra"), v: eur(DIP_TOT_MADRID) },
   ];
 
-  // 🇮🇹 Il deputato, voce per voce (Camera; valido fino al 31/12/2026).
+  // 🇮🇹 Il deputato, voce per voce (Camera; valido fino al 31/12/2027).
   const righeIt: Riga[] = [
     { k: t("Sueldo (indennità), bruto", "Stipendio (indennità), lordo"), sub: t(`${eur(IT_LORDO_ANNO)} al año · congelado desde 2012`, `${eur(IT_LORDO_ANNO)} l'anno · fermo dal 2012`), v: eur(IT_LORDO), c: "#f43f5e" },
     { k: t("− Pensión", "− Pensione"), sub: t(`${numEs(IT_PENSIONE_PCT, 2)}% del bruto · cálculo nuestro`, `${numEs(IT_PENSIONE_PCT, 2)}% del lordo · calcolo nostro`), v: `−${eur(IT_RIT_PENSIONE)}` },
     { k: t("− Indemnización de fin de mandato", "− Assegno di fine mandato"), sub: t("se la paga él mismo", "se lo paga da solo"), v: `−${eur(IT_RIT_FINE_MANDATO)}` },
     { k: t("− Asistencia sanitaria", "− Assistenza sanitaria integrativa"), v: `−${eur(IT_RIT_SANITA)}` },
     { k: t("− IRPF y recargos regionales y municipales", "− IRPEF e addizionali regionali e comunali"), sub: t("impuestos sobre la renta", "tasse sul reddito"), v: t("el resto", "il resto") },
-    { k: t("Neto, antes de los recargos", "Netto, prima delle addizionali"), sub: t("12 meses", "per 12 mesi"), v: eur(IT_NETTO), c: "#34d399" },
+    { k: t("Neto, antes de los recargos", "Netto, prima delle addizionali"), sub: t("12 meses, con los impuestos de 2024", "per 12 mesi, con le tasse del 2024"), v: eur(IT_NETTO), c: "#34d399" },
     { k: t("Neto con los recargos medios", "Netto con le addizionali medie"), v: `~${eur(IT_NETTO_ADD)}`, c: "#34d399" },
   ];
   const extraIt: Riga[] = [
@@ -162,8 +162,8 @@ function Inner() {
       <p className="text-xs text-muted mt-3">
         {t("Fuentes: ", "Fonti: ")}<Fonte f={FUENTES.camera} label={t("Cámara de Diputados italiana, «Il trattamento economico dei deputati»", "Camera dei deputati, Il trattamento economico dei deputati")} />, <Fonte f={FUENTES.cameraTabella4} label={t("Cámara, colaboradores a 31/10/2025", "Camera, collaboratori al 31/10/2025")} />.
         {t(
-          " Las cifras están congeladas hasta el 31/12/2026. Quien decide es la propia Cámara, con un techo fijado por la ley 1261/1965: una doceava parte del sueldo máximo de un presidente de sección del Tribunal Supremo italiano.",
-          " Le cifre sono bloccate fino al 31/12/2026. Gli importi li fissa l'Ufficio di Presidenza della Camera, con un tetto messo dalla legge 1261/1965 (art. 1): un dodicesimo dello stipendio annuo massimo di un presidente di sezione della Cassazione.",
+          " Las cifras están congeladas hasta el 31/12/2027. Quien decide es la propia Cámara, con un techo fijado por la ley 1261/1965: una doceava parte del sueldo máximo de un presidente de sección del Tribunal Supremo italiano.",
+          " Le cifre sono bloccate fino al 31/12/2027. Gli importi li fissa l'Ufficio di Presidenza della Camera, con un tetto messo dalla legge 1261/1965 (art. 1): un dodicesimo dello stipendio annuo massimo di un presidente di sezione della Cassazione.",
         )}
       </p>
     </section>
@@ -233,7 +233,7 @@ function Inner() {
           <div className="text-sm text-muted space-y-2">
             <p><span className="font-semibold text-fg">Assegno di fine mandato.</span> È come una liquidazione: l&apos;80% del lordo mensile per ogni anno di mandato, o frazione di almeno sei mesi. Vuol dire {eur(IT_FINE_MANDATO_ANNO)} per anno. Dopo una legislatura intera di 5 anni, {eur(IT_FINE_MANDATO_5)} (calcolo nostro, come esempio). Lo finanzia lui, con i {eur(IT_RIT_FINE_MANDATO)} che gli trattengono ogni mese.</p>
             <p><span className="font-semibold text-fg">Pensione.</span> Dal 1° gennaio 2012 il vitalizio non c&apos;è più: la pensione si calcola sui contributi versati, come per tutti. Arriva a 65 anni con almeno 5 anni effettivi di mandato. Ogni anno di mandato in più abbassa l&apos;età di un anno, fino a 60.</p>
-            <p className="text-xs">Fonte: <Fonte f={FUENTES.camera} label="Camera dei deputati, Il trattamento economico dei deputati" />.</p>
+            <p className="text-xs">Fonte: <Fonte f={FUENTES.camera} label="Camera dei deputati, Il trattamento economico dei deputati" />, <Fonte f={FUENTES.cameraBoc} label="Bollettino n. 20 del 2024 (blocco fino al 31/12/2027)" />.</p>
           </div>
         ) : (
           <div className="text-sm text-muted space-y-2">

@@ -39,7 +39,7 @@ function Section({ code, rows }: { code: "es" | "it"; rows: Pro[] }) {
   return (
     <section className="mt-8">
       <h2 className="text-lg md:text-xl font-semibold mb-1">{flag} {heading}</h2>
-      <p className="text-[11px] text-cyan/70 mb-4">{it ? "Stipendio tipico lordo all'anno." : "Sueldo típico bruto al año."}</p>
+      <p className="text-[11px] text-cyan/70 mb-4">{it ? "Lordo all'anno. Leggi la nota: non tutte comprendono le stesse voci." : "Bruto al año. Lee la nota de cada cifra: no todas incluyen lo mismo."}</p>
       <ol className="space-y-1.5">
         {rows.map((r) => (
           <li key={r.es} className="glass flex items-center gap-3 px-3 py-2.5">
@@ -97,8 +97,8 @@ function Inner() {
       <div className="mt-5">
         <SimpleExplainer title={t("En cristiano", "In parole semplici")} by={t("te lo explica Claro", "te lo spiega Claro")}>
           <p>{t(
-            "Un médico, un profesor o un policía trabajan para el Estado: su sueldo lo pagas tú con tus impuestos. No hay una cifra única: depende de la región, de los años trabajados y del puesto. Aquí ves lo que se cobra de forma típica.",
-            "Un medico, un prof o un poliziotto lavorano per lo Stato: il loro stipendio lo paghi tu con le tue tasse. Non c'è una cifra unica: dipende dalla regione, dagli anni di lavoro e dal ruolo. Qui vedi quanto si prende in media.",
+            "Un médico, un profesor o un policía trabajan para el Estado: su sueldo lo pagas tú con tus impuestos. No hay una cifra única: depende de la región, de los años trabajados y del puesto. Aquí ves una cifra de partida para cada uno, con su nota.",
+            "Un medico, un prof o un poliziotto lavorano per lo Stato: il loro stipendio lo paghi tu con le tue tasse. Non c'è una cifra unica: dipende dalla regione, dagli anni di lavoro e dal ruolo. Qui vedi una cifra di partenza per ognuno, con la sua nota.",
           )}</p>
         </SimpleExplainer>
       </div>
@@ -118,7 +118,7 @@ function Inner() {
       </p>
 
       <Section code="it" rows={PRO_IT} />
-      <p className="text-[11px] text-muted mt-3">{t("Fuente: CCNL (contratos del sector público) y datos oficiales.", "Fonte: CCNL (contratti del settore pubblico) e dati ufficiali.")}</p>
+      <p className="text-[11px] text-muted mt-3">{t("Fuente: contratos del sector público (ARAN), decreto 226/2026 y datos oficiales. Cada página enlaza su documento.", "Fonte: contratti del settore pubblico (ARAN), decreto 226/2026 e dati ufficiali. Ogni pagina linka il suo documento.")}</p>
 
       <ShareBar className="mt-6" text={t("💼 En España un médico de la pública cobra ~54.000 €/año; en Italia empieza en ~60.000 €. Un enfermero, desde unos 28.000 € en Italia y 30.400 € en Madrid. 👀 Sueldos públicos típicos, con fuente", "💼 In Spagna un medico pubblico prende ~54.000 €/anno; in Italia parte da ~60.000 €. Un infermiere, da circa 28.000 € in Italia e 30.400 € a Madrid. 👀 Stipendi pubblici tipici, con fonte")} />
 

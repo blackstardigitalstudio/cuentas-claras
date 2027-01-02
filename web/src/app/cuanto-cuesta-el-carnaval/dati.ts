@@ -40,6 +40,7 @@ export const FUENTES = {
   centoDate: { name: "Cento Carnevale d'Europa · Edizione 2027", url: "https://www.carnevalecento.com/" },
   fanoDate: { name: "Carnevale di Fano · Edizione 2027", url: "https://www.carnevaledifano.com/" },
   toscana: { name: "Regione Toscana · Legge regionale 32/2026, art. 27", url: "https://raccoltanormativa.consiglio.regione.toscana.it/articolo?urndoc=urn:nir:regione.toscana:legge:2026-11-25;32" },
+  toscana2025: { name: "Legge regionale 45/2025, art. 59", url: "https://raccoltanormativa.consiglio.regione.toscana.it/class/download_doc.php?id=5a3d416f-ec0f-11f0-b084-005056959b60&ext=pdf" },
   cadizFechas: { name: "Ayuntamiento de Cádiz · Carnaval 2027", url: "https://institucional.cadiz.es/evento/carnaval-de-c%C3%A1diz-2027" },
   vela: { name: "Vela S.p.A. (Comune di Venezia) · Bilancio 2025", url: "https://vela.avmspa.it/sites/default/files/bilancio%20vela%20-%20no%20signed_low.pdf" },
   ivrea: { name: "Fondazione dello Storico Carnevale di Ivrea · Relazione al bilancio 2025-2026", url: "https://www.storicocarnevaleivrea.it/media/fm/source/Bilanci/2025-2026/Relazione%20di%20Missione%20al%20Bilancio%20Consuntivo%20dell%E2%80%99esercizio%202025-2026.pdf" },

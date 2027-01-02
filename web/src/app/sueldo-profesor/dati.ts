@@ -53,17 +53,17 @@ export const ES: Domanda = {
   hero: { foto: "/photos/spain.jpg", alt: "España", kicker: "🏫 Sueldos públicos · Escuela", title: "¿CUÁNTO COBRA", highlight: "UN PROFESOR?", stat: eur(mad[2]), statLabel: "brutos al mes en un instituto de Madrid, al empezar (2026)" },
   dato: { data: "2027-01-01", fonte: F.hacienda },
   pubblicata: "2027-01-02",
-  risposta: `En Madrid, un profesor de instituto que empieza cobraba ${eur(mad[2])} brutos al mes en 2026, y un maestro ${eur(mad[1])}. En el País Vasco son unos 500 € más. Para 2027, la parte que es igual en casi toda España sube a ${eur(BASE27.sec)} y ${eur(BASE27.maestro)}; falta que cada comunidad publique la suya.`,
+  risposta: `En Madrid, un profesor de instituto que empezaba en 2026 cobraba ${eur(mad[2])} brutos al mes, y un maestro, ${eur(mad[1])}. En el País Vasco, entre 460 y 600 € más. Aparte hay dos pagas extra. Para 2027, falta que cada comunidad publique su tabla.`,
   spiega: [
     "La nómina de un profesor tiene dos partes. Una la fija el Estado y es la misma en casi todas partes. La otra la pone cada comunidad, y ahí está la diferencia.",
     "Un maestro da clase en infantil y primaria. Un profesor de secundaria, en el instituto. Están en grupos distintos, y por eso cobran distinto.",
     "Luego están los años: cada tres se suma un trienio, y cada seis un sexenio si has hecho formación.",
   ],
   blocchi: [
-    { titolo: "📊 Seis comunidades, al empezar", sotto: "Euros brutos en un mes normal de 2026, sin trienios, sexenios ni cargos. Suma nuestra con las tablas de cada comunidad.", tabella: { testa: ["Comunidad", "Maestro", "Secundaria"], righe: CCAA.map(([c, a, b]) => [c, eur(a), eur(b)]) }, testi: ["En el País Vasco entran varios complementos que se cobran desde el primer día, por eso sale más alto.", "Navarra, Murcia y Baleares reparten la nómina de otra forma, así que no las ponemos en la misma tabla. De las demás no hemos encontrado la tabla oficial completa."], fonti: [F.madrid, F.galicia, F.valencia, F.cyl, F.aragon, F.pv] },
+    { titolo: "📊 Seis comunidades, al empezar", sotto: "Euros brutos en un mes normal de 2026, sin trienios ni cargos. Suma nuestra con las tablas de cada comunidad.", tabella: { testa: ["Comunidad", "Maestro", "Secundaria"], righe: CCAA.map(([c, a, b]) => [c, eur(a), eur(b)]) }, testi: ["En el País Vasco se cobran desde el primer día dos sexenios, 316,77 €, y otro complemento: están incluidos. En las demás, los sexenios no están.", "Navarra, Murcia y Baleares reparten la nómina de otra forma, así que no las ponemos en la misma tabla. De las demás no hemos encontrado la tabla oficial completa."], fonti: [F.madrid, F.galicia, F.valencia, F.cyl, F.aragon, F.pv] },
     { titolo: "📈 Qué se sabe de 2027", tono: "cyan", testi: [`La parte común ya está publicada: ${eur(BASE27.maestro)} al mes para un maestro y ${eur(BASE27.sec)} para secundaria. Son el sueldo y el complemento de destino, con la subida del 4,5%.`, "La parte de cada comunidad sale entre enero y marzo. Hasta entonces, sumar una cifra de 2027 con otra de 2026 daría un número falso."], fonti: [F.hacienda, F.niveles] },
     { titolo: "🎓 Los sexenios: lo que suma cada uno", sotto: "Euros brutos al mes que añade el primero, el tercero y el cuarto sexenio, en 2026.", tabella: { testa: ["Comunidad", "1.º", "3.º", "4.º"], righe: SEX.map(([c, v]) => [c, num(v[0], 2), num(v[2], 2), num(v[3], 2)]) }, testi: ["Se van sumando. En Madrid, con los cinco sexenios, son " + eur(r2(SEX[0][1].reduce((a, b) => a + b, 0))) + " más al mes."], fonti: [F.madrid, F.valencia, F.galicia, F.cyl, F.aragon] },
-    { titolo: "🇮🇹 ¿Y en Italia?", tono: "violet", testi: [`Allí el sueldo es igual en todo el país. En 2027 un maestro empieza con ${eur(INIZIO.pri)} brutos al mes y un profesor de instituto con ${eur(INIZIO.sec)}, más una paga extra. Sube solo con los años.`], fonti: [F.aran], link: { href: "/stipendio-insegnante/", t: "La tabla italiana, año a año" } },
+    { titolo: "🇮🇹 ¿Y en Italia?", tono: "violet", testi: [`Allí el sueldo es igual en casi todo el país (Trento y Bolzano tienen reglas propias). En 2027 un maestro empieza con ${eur(INIZIO.pri)} brutos al mes y un profesor de instituto con ${eur(INIZIO.sec)}, más una paga extra. Sube solo con los años.`], fonti: [F.aran], link: { href: "/stipendio-insegnante/", t: "La tabla italiana, año a año" } },
   ],
   condividi: `🏫 Un profesor de instituto empieza con ${eur(mad[2])} brutos al mes en Madrid. ¿Y en tu comunidad? 👀`,
   faq: [
@@ -94,7 +94,7 @@ export const IT: Domanda = {
   pubblicata: "2027-01-02",
   risposta: `Nel 2027 un insegnante di scuola primaria parte da ${eur(INIZIO.pri)} lordi al mese. Alle medie e alle superiori si parte da ${eur(INIZIO.sec)}. A fine carriera, dopo 35 anni, si arriva a ${eur(FINE.pri)} alla primaria e a ${eur(FINE.sup)} alle superiori. In più c'è la tredicesima.`,
   spiega: [
-    "Lo stipendio di un insegnante non dipende da quanto è bravo né da dove lavora. Dipende da due cose: la scuola in cui insegna e gli anni di servizio.",
+    "Lo stipendio di un insegnante non dipende da quanto è bravo. Dipende dal tipo di scuola e dagli anni di servizio. Trento e Bolzano hanno regole proprie.",
     "Ogni tot anni si sale di un gradino. I gradini sono sei, e l'ultimo arriva dopo 35 anni.",
     "Le cifre qui comprendono lo stipendio e un extra fisso che prendono tutti, ogni mese, per dodici mesi.",
   ],

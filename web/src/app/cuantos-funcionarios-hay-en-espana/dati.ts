@@ -12,6 +12,7 @@ import { num, type Domanda } from "@/lib/domanda";
 const F = {
   hacienda: { name: "Ministerio de Hacienda · Estadística de empleo del sector público (30/12/2026)", url: "https://www.hacienda.gob.es/es-ES/Prensa/Noticias/paginas/2026/20261230-np-estadistica-empleo-2026.aspx" },
   epsap: { name: "Función Pública · EPSAP, enero de 2026", url: "https://digital.gob.es/content/dam/portal-mtdfp/funcion-publica/rcp/notaepsap/Noticia_EPSAP_Enero_26.pdf" },
+  boletin: { name: "Función Pública · EPSAP, boletín de enero de 2026 (tabla 1.1)", url: "https://digital.gob.es/content/dam/portal-mtdfp/funcion-publica/rcp/boletin/2026_01/revision-agosto-2026/EPSAP_Enero_2026%20.pdf" },
   ine: { name: "INE · Población a 1/10/2026", url: "https://www.ine.es/dyngs/Prensa/ECP3T26.htm" },
   epa: { name: "INE · EPA, tercer trimestre de 2026", url: "https://www.ine.es/dyngs/Prensa/EPA3T26.htm" },
   eurostat: { name: "Eurostat · gov_10a_main (21/10/2026)", url: "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_main/default/table" },
@@ -41,14 +42,14 @@ export const ES: Domanda = {
   path: "/cuantos-funcionarios-hay-en-espana/",
   gemella: "/quanti-dipendenti-pubblici-in-italia/",
   title: "¿Cuántos funcionarios hay en España? ¿Y en tu comunidad?",
-  description: "No todos los que trabajan para lo público son funcionarios. Cuántos son de verdad, comunidad por comunidad, cuánto cuestan y cómo está Alemania.",
+  description: "No todos los que trabajan para lo público son funcionarios. Cuántos lo son, cuántos empleados públicos hay en tu comunidad y cuánto cuestan.",
   keywords: ["cuántos funcionarios hay en españa", "cuántos funcionarios hay en españa por comunidades", "funcionarios por habitante", "empleados públicos españa 2026", "funcionarios españa vs alemania", "cuánto cuestan los funcionarios"],
   tema: "Cuántos funcionarios y empleados públicos hay en España",
   hub: { nome: "En qué se gasta el dinero público", path: "/en-que-se-gasta-el-dinero-publico/" },
   hero: { foto: "/photos/justice.jpg", alt: "Edificio institucional", kicker: "🏛️ Empleo público · 2026", title: "¿CUÁNTOS", highlight: "FUNCIONARIOS HAY?", stat: `${num(TOT / 1e6, 1)} millones`, statLabel: "de personas trabajan para lo público, funcionarios o no" },
   dato: { data: "2026-12-30", fonte: F.hacienda },
   pubblicata: "2027-01-02",
-  risposta: `Para lo público trabajan ${num(TOT)} personas en España, dato de septiembre de 2026. Pero funcionarios de carrera, los que aprobaron una oposición para siempre, son menos: ${num(CARRERA)} en enero de 2026. El resto tiene contrato laboral, es interino o trabaja en una empresa pública.`,
+  risposta: `Para lo público trabajan ${num(TOT)} personas en España, dato de septiembre de 2026. Pero funcionarios de carrera, los que tienen plaza fija por oposición, son menos: ${num(CARRERA)} en enero de 2026. Los demás son laborales, interinos u otro personal, también de empresas públicas.`,
   spiega: [
     "La gente dice «funcionario» para hablar de cualquiera que cobra de una administración. No es lo mismo.",
     "Una enfermera con plaza, un profesor interino, un conductor de autobús municipal: los tres cobran dinero público, y cada uno tiene un contrato distinto.",
@@ -56,12 +57,12 @@ export const ES: Domanda = {
   ],
   blocchi: [
     { titolo: "📊 Comunidad por comunidad", sotto: "Personas que trabajan para cualquier administración, septiembre de 2026. Ordenadas por cuántas hay por cada 1.000 habitantes (cálculo nuestro).", tabella: { testa: ["Comunidad", "Personas", "Por 1.000 hab."], righe: CCAA.map(([c, n, x]) => [c, num(n), num(x, 1)]) }, testi: ["La media de España es de 74,8. Madrid sube porque allí están los ministerios. Ceuta y Melilla pasan de 140, pero son ciudades muy pequeñas con mucha presencia del Estado."], fonti: [F.hacienda, F.ine] },
-    { titolo: "🏫 ¿Para quién trabajan?", sotto: "Septiembre de 2026.", tabella: { testa: ["Administración", "Personas"], righe: [["Comunidades autónomas", num(2202110)], ["Estado y Seguridad Social", num(772428)], ["Ayuntamientos y otros entes locales", num(759232)]] }, testi: ["Seis de cada diez dependen de una comunidad: es normal, porque allí están los colegios y los hospitales. En total, unas 870.900 personas trabajan en educación y 866.400 en sanidad.", "Tres de cada diez tienen un puesto temporal, contando a los interinos."], fonti: [F.hacienda] },
+    { titolo: "🏫 ¿Para quién trabajan?", sotto: "Septiembre de 2026.", tabella: { testa: ["Administración", "Personas"], righe: [["Comunidades autónomas", num(2202110)], ["Estado y Seguridad Social", num(772428)], ["Ayuntamientos y otros entes locales", num(759232)]] }, testi: ["Seis de cada diez dependen de una comunidad: es normal, porque allí están los colegios y los hospitales. En total, unas 870.900 personas trabajan en educación y 866.400 en sanidad.", "Tres de cada diez tienen un puesto temporal, contando a los interinos.", `¿Y los funcionarios de carrera? ${num(CARRERA)} en enero de 2026, según el registro de Función Pública.`], fonti: [F.hacienda, F.boletin] },
     { titolo: "💶 Cuánto cuestan", sotto: "Lo que pagan las administraciones por su personal en 2025, cotizaciones incluidas. Miles de millones de euros y peso en la economía (PIB).", tabella: { testa: ["País", "Miles de M€", "% del PIB"], righe: COSTE.map(([e, , v, p]) => [e, num(v, 1), `${num(p, 1)}%`]) }, fonti: [F.eurostat] },
     { titolo: "🇩🇪 ¿Más o menos que en Alemania?", sotto: "Empleados públicos por cada 100 personas que trabajan.", tabella: { testa: ["País", "De cada 100"], righe: OCC.map(([e, , v]) => [e, occ(v)]) }, testi: ["Es una comparación aproximada. Cada país cuenta a su manera y los años son distintos. La cifra de España incluye las empresas públicas."], fonti: [F.destatis, F.rgs, F.epa, F.dgafp] },
     { titolo: "🇮🇹 ¿Y en Italia?", tono: "violet", testi: [`Allí son ${num(IT_TOT)} a finales de 2024, con más población que España. El grupo más grande, con diferencia, es el de la escuela.`], fonti: [F.rgs], link: { href: "/quanti-dipendenti-pubblici-in-italia/", t: "Italia, región por región" } },
   ],
-  condividi: `🏛️ En España trabajan para lo público ${num(TOT)} personas, pero funcionarios de carrera son menos de la mitad. ¿Y en tu comunidad? 👀`,
+  condividi: `🏛️ En España trabajan para lo público ${num(TOT)} personas. Funcionarios de carrera son ${num(CARRERA)}. ¿Y en tu comunidad? 👀`,
   faq: [
     { q: "¿Cuántos funcionarios hay en España?", a: `Funcionarios de carrera, ${num(CARRERA)} en enero de 2026. Si cuentas a todos los que trabajan para lo público, son ${num(TOT)} en septiembre de 2026.` },
     { q: "¿Por qué hay dos cifras oficiales distintas?", a: `Porque cuentan cosas distintas. La de Hacienda, ${num(TOT)}, incluye todo el sector público. La de Función Pública, ${num(EPSAP)} en enero de 2026, cuenta a quien trabaja para las administraciones y usa otro registro.` },
@@ -100,7 +101,7 @@ export const IT: Domanda = {
     { titolo: "📊 Regione per regione", sotto: "A fine 2024. Ordinate per quanti ce ne sono ogni 100.000 abitanti.", tabella: { testa: ["Regione", "Persone", "Ogni 100.000 ab."], righe: REG.map(([r, n, x]) => [r, num(n), num(x)]) }, testi: ["Il Lazio sta in alto perché a Roma ci sono i ministeri. Valle d'Aosta, Trento e Bolzano gestiscono da sole servizi che altrove fa lo Stato."], fonti: [F.rgs] },
     { titolo: "💶 Quanto costano", sotto: "Quello che le amministrazioni pagano per il personale nel 2025, contributi compresi. Miliardi di euro e peso sull'economia (PIL).", tabella: { testa: ["Paese", "Miliardi", "% del PIL"], righe: [COSTE[1], COSTE[0], COSTE[2], COSTE[3]].map(([, i, v, p]) => [i, num(v, 1), `${num(p, 1)}%`]) }, fonti: [F.eurostat] },
     { titolo: "🇩🇪 Più o meno che in Germania?", sotto: "Dipendenti pubblici ogni 100 persone che lavorano.", tabella: { testa: ["Paese", "Ogni 100"], righe: OCC.map(([, i, v]) => [i, occ(v)]) }, testi: ["È un confronto indicativo: ogni Paese conta a modo suo e gli anni sono diversi. La cifra della Spagna comprende le aziende pubbliche."], fonti: [F.destatis, F.rgs, F.epa, F.dgafp] },
-    { titolo: "🇪🇸 E in Spagna?", tono: "violet", testi: [`Lì sono ${num(TOT)}, contando anche le aziende pubbliche, con meno abitanti dell'Italia. Quelli entrati con un concorso a vita, però, sono ${num(CARRERA)}.`], fonti: [F.hacienda, F.epsap], link: { href: "/cuantos-funcionarios-hay-en-espana/", t: "La Spagna, comunità per comunità" } },
+    { titolo: "🇪🇸 E in Spagna?", tono: "violet", testi: [`Lì sono ${num(TOT)}, contando anche le aziende pubbliche, con meno abitanti dell'Italia. Quelli con il posto fisso vinto per concorso, però, sono ${num(CARRERA)}.`], fonti: [F.hacienda, F.boletin], link: { href: "/cuantos-funcionarios-hay-en-espana/", t: "La Spagna, comunità per comunità" } },
   ],
   condividi: `🏛️ In Italia i dipendenti pubblici sono ${num(IT_TOT)}. Quanti nella tua regione? 👀 Dati della Ragioneria dello Stato`,
   faq: [

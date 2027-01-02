@@ -8,7 +8,7 @@ import SimpleExplainer from "@/components/SimpleExplainer";
 import ShareBar from "@/components/ShareBar";
 import Aggiornato from "@/components/Aggiornato";
 import {
-  FUENTES, PRENSA, SC, SC_VECINO, SC_VOCI, SC_CURIOSI, ES_PARTES, LP, STATO, STATO_2025, STATO_MEDIA, SANTHIA, SC_2027, CARRO, VELA_2025, VIAREGGIO_2027, DATE_ES, DATE_IT,
+  FUENTES, PRENSA, SC, SC_VECINO, SC_VOCI, SC_CURIOSI, ES_PARTES, LP, STATO, STATO_2025, STATO_MEDIA, SANTHIA, SC_2027, CARRO, VELA_2025, VIAREGGIO_2027, VIAREGGIO_REGIONE, DATE_ES, DATE_IT,
   BILANCI_IT, CENTO, SCIACCA, VIAREGGIO_COMUNE, CARNEVALI_IT, FAQ_ES, FAQ_IT, fEs, fIt, eurEs, eurIt,
 } from "./dati";
 
@@ -217,7 +217,7 @@ function Inner() {
   const mancaIt = (
     <section className="mt-6 glass p-5 border border-violet-400/25">
       <h2 className="text-lg font-semibold mb-2">🔎 Viareggio e Venezia: cosa manca</h2>
-      <p className="text-sm text-muted"><strong className="text-fg">Viareggio.</strong> Per il 2027 la Fondazione prevede costi per {eurIt(VIAREGGIO_2027)} (lo scrive <Fonte f={PRENSA.viareggio2027} />). Lo Stato, per il 2026, ne ha assegnati {eurIt(STATO.viareggio, 2)}. Per il Comune la stampa parla di {eurIt(VIAREGGIO_COMUNE)} nel 2026 e cita una delibera. La Regione, dice lo stesso giornale, scende da un milione a 700.000 €. Noi i documenti non li abbiamo ancora letti. <Fonte f={PRENSA.viareggio} /></p>
+      <p className="text-sm text-muted"><strong className="text-fg">Viareggio.</strong> Per il 2027 la Fondazione prevede un bilancio da {eurIt(VIAREGGIO_2027)} (lo scrive <Fonte f={PRENSA.viareggio2027} />). Lo Stato, per il 2026, ne ha assegnati {eurIt(STATO.viareggio, 2)}. Per il Comune la stampa parla di {eurIt(VIAREGGIO_COMUNE)} nel 2026 e cita una delibera. <Fonte f={PRENSA.viareggio} />. La Regione Toscana, per legge, mette fino a {eurIt(VIAREGGIO_REGIONE.a2026)} per il 2026: per il 2025 era fino a un milione. <Fonte f={FUENTES.toscana} /></p>
       <p className="text-sm text-muted mt-2"><strong className="text-fg">Venezia.</strong> Una cifra solo per il Carnevale non l&apos;abbiamo ancora trovata. Nel 2025 il Comune ha riconosciuto {eurIt(VELA_2025)} a Vela, la sua società, per tutti gli eventi della città insieme. Nell&apos;elenco dei contributi dello Stato Venezia non c&apos;è. <Fonte f={FUENTES.vela} /></p>
     </section>
   );

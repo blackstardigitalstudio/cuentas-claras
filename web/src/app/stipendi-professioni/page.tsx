@@ -9,7 +9,7 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cuentas-clara.com"
 export const metadata: Metadata = {
   title: "Quanto guadagna un medico? 60.000 € (e un infermiere?)",
   description:
-    "Quanto guadagna un medico, un infermiere, un insegnante o un poliziotto in Italia? Un medico del SSN parte da circa 60.000 € lordi l'anno, un infermiere ~28.000 €, un insegnante ~30.000 €. Sono stipendi tipici (variano per regione e anzianità), con la fonte.",
+    "Quanto guadagna un medico, un infermiere, un insegnante o un poliziotto in Italia? Un medico del SSN parte da circa 60.000 € lordi l'anno, un infermiere da 28.000 €, un insegnante da 28.200 €. Sono stipendi tipici (variano per regione e anzianità), con la fonte.",
   keywords: [
     "quanto guadagna un medico",
     "stipendio infermiere",

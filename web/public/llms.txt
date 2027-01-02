@@ -26,6 +26,12 @@ Cuentas Claras no es un medio de opinión: publica datos oficiales y los explica
 - [Cuánto cobra un expresidente del Gobierno](https://www.cuentas-clara.com/cuanto-cobra-un-expresidente/): el 80% del sueldo durante un máximo de 24 meses; qué hay de cierto en la «paga vitalicia»
 - [Cuánto se cobra en una mesa electoral](https://www.cuentas-clara.com/cuanto-cobra-una-mesa-electoral/): 75 € (Orden INT/650/2026), excusas y sanciones
 - [Sueldo de guardia civil y policía 2027](https://www.cuentas-clara.com/sueldo-policia-guardia-civil/): sueldo y complemento de destino por empleo, tablas de Hacienda
+- [Impuesto de circulación 2027](https://www.cuentas-clara.com/quien-no-paga-impuesto-circulacion/): quién no paga y cuánto es en ocho ciudades
+- [Ingreso mínimo vital 2027](https://www.cuentas-clara.com/ingreso-minimo-vital/): importes por familia, gente que lo cobra y coste pagado en 2025
+- [Sueldo de un profesor](https://www.cuentas-clara.com/sueldo-profesor/): seis comunidades, 2026, y la base de 2027
+- [Sueldo de una enfermera](https://www.cuentas-clara.com/sueldo-enfermera/): siete comunidades, 2026, de documentos oficiales
+- [Cuántos funcionarios hay en España](https://www.cuentas-clara.com/cuantos-funcionarios-hay-en-espana/): 3.733.770 empleados públicos y 1.686.767 funcionarios de carrera, por comunidad
+- [Cuánto cuesta un preso](https://www.cuentas-clara.com/cuanto-cuesta-un-preso/): coste por día en 2024 según el Consejo de Europa
 - [Subvenciones a los partidos políticos](https://www.cuentas-clara.com/subvenciones-partidos-politicos/): lo que el Estado paga cada trimestre a los partidos con escaño, tabla completa del BOE partido a partido, sin comentarios
 - [En qué se gasta el dinero público](https://www.cuentas-clara.com/en-que-se-gasta-el-dinero-publico/)
 - [Deuda nacional](https://www.cuentas-clara.com/deuda-nacional/)
@@ -55,6 +61,12 @@ Cuentas Claras no es un medio de opinión: publica datos oficiales y los explica
 - [Vitalizi e pensione dei parlamentari](https://www.cuentas-clara.com/pensione-parlamentari-vitalizi/): quanto paga la Camera agli ex deputati, dal bilancio 2026
 - [Quanto prende uno scrutatore](https://www.cuentas-clara.com/quanto-prende-uno-scrutatore/): compensi elezione per elezione, dalle circolari del Ministero dell'Interno
 - [Stipendio carabiniere e poliziotto 2027](https://www.cuentas-clara.com/quanto-guadagna-un-carabiniere/): tabella per grado, dal DPR 226/2026
+- [Bollo auto 2027: chi non lo paga](https://www.cuentas-clara.com/chi-non-paga-il-bollo-auto/): esenzione senza scadenza fino a 80 kW, legge 242/2026
+- [Assegno di inclusione 2027](https://www.cuentas-clara.com/assegno-di-inclusione/): importi, famiglie e spesa effettiva 2025
+- [Stipendio insegnanti 2027](https://www.cuentas-clara.com/stipendio-insegnante/): tabella per anni di servizio, contratto ARAN
+- [Stipendio infermieri 2027](https://www.cuentas-clara.com/stipendio-infermiere/): contratto in vigore e contratto in attesa di firma
+- [Quanti dipendenti pubblici ci sono in Italia](https://www.cuentas-clara.com/quanti-dipendenti-pubblici-in-italia/): 3.388.794 a fine 2024, per settore e regione
+- [Quanto costa un detenuto](https://www.cuentas-clara.com/quanto-costa-un-detenuto/): 149,15 € al giorno nel 2024, Consiglio d'Europa
 - [Il 2 per mille ai partiti](https://www.cuentas-clara.com/due-per-mille-partiti/): quanto ha portato ai partiti nelle dichiarazioni 2025, tabella completa del MEF partito per partito, senza commenti
 - [Quanto guadagna un senatore in Spagna](https://www.cuentas-clara.com/quanto-guadagna-un-senatore-in-spagna/): lo stipendio dei senatori spagnoli (Senado)
 - [Spesa dei comuni](https://www.cuentas-clara.com/spesa-comuni/)

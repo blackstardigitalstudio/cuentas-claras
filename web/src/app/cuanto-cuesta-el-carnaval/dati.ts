@@ -39,6 +39,8 @@ export const FUENTES = {
   ivreaDate: { name: "Storico Carnevale di Ivrea · Edizione 2027", url: "https://www.storicocarnevaleivrea.it/" },
   centoDate: { name: "Cento Carnevale d'Europa · Edizione 2027", url: "https://www.carnevalecento.com/" },
   fanoDate: { name: "Carnevale di Fano · Edizione 2027", url: "https://www.carnevaledifano.com/" },
+  toscana: { name: "Regione Toscana · Legge regionale 32/2026, art. 27", url: "https://raccoltanormativa.consiglio.regione.toscana.it/articolo?urndoc=urn:nir:regione.toscana:legge:2026-11-25;32" },
+  cadizFechas: { name: "Ayuntamiento de Cádiz · Carnaval 2027", url: "https://institucional.cadiz.es/evento/carnaval-de-c%C3%A1diz-2027" },
   vela: { name: "Vela S.p.A. (Comune di Venezia) · Bilancio 2025", url: "https://vela.avmspa.it/sites/default/files/bilancio%20vela%20-%20no%20signed_low.pdf" },
   ivrea: { name: "Fondazione dello Storico Carnevale di Ivrea · Relazione al bilancio 2025-2026", url: "https://www.storicocarnevaleivrea.it/media/fm/source/Bilanci/2025-2026/Relazione%20di%20Missione%20al%20Bilancio%20Consuntivo%20dell%E2%80%99esercizio%202025-2026.pdf" },
   cento: { name: "Regione Emilia-Romagna · Carnevali storici 2026, graduatoria", url: "https://bur.regione.emilia-romagna.it/area-bollettini/febbraio-periodico-parte-seconda-2a-quindicina-3/l-r-14-2022-approvazione-graduatoria-dei-beneficiari-di-contributo-a-sostegno-dei-carnevali-storici-regionali-anno-2026/allegato-a-graduatoria" },
@@ -96,7 +98,8 @@ export const STATO_2025 = { totale: 1407148.49, ammessi: 63, viareggio: 32330.49
 export const SANTHIA = { a2024: 191739.82, a2025: 27615.63, a2026: 20202.91 };
 export const CARRO = { putignano: 46000, sciacca: 31000 }; // contributo per un carro: 2025 (bilancio) · 2027 (stampa)
 export const VELA_2025 = 3344743.44; // Comune di Venezia a Vela, TUTTI gli eventi della città
-export const VIAREGGIO_2027 = 6175000; // stampa: costi previsti
+export const VIAREGGIO_2027 = 6175000; // stampa: bilancio previsto (costi e ricavi)
+export const VIAREGGIO_REGIONE = { a2025: 1000000, a2026: 700000 }; // fino a; legge regionale toscana 32/2026, art. 27
 
 // Chi paga, dai bilanci. Importi in euro; null = non c'è nel documento.
 export const BILANCI_IT = [
@@ -119,6 +122,7 @@ export const eurIt = (n: number, dec = 0) => `${fIt(n, dec)} €`;
 // Date 2027: solo dal programma ufficiale, salvo dove la fonte è un giornale.
 export const DATE_ES = [
   { c: "Las Palmas de Gran Canaria", d: "22 de enero al 28 de febrero", di: "22 gennaio - 28 febbraio", f: FUENTES.lpFechas },
+  { c: "Cádiz", d: "En la calle, del 4 al 14 de febrero. La final del COAC, el viernes 5", di: "In strada dal 4 al 14 febbraio. La finale del COAC venerdì 5", f: FUENTES.cadizFechas },
   { c: "Santa Cruz de Tenerife", d: "En la calle, del 19 al 28 de febrero. El martes festivo es el 23", di: "In strada dal 19 al 28 febbraio. Il martedì di festa è il 23", f: PRENSA.scFechas },
 ];
 export const DATE_IT = [
@@ -141,7 +145,7 @@ export const FAQ_ES = [
 
 export const FAQ_IT = [
   { q: "Quanti soldi dà lo Stato ai carnevali?", a: `Per il 2026 il Ministero della Cultura ha assegnato ${eurIt(STATO.totale)} a ${STATO.ammessi} carnevali storici. In media fanno circa ${eurIt(STATO_MEDIA)} a carnevale (conto nostro). L'anno prima i carnevali erano ${STATO_2025.ammessi}: la torta è quasi uguale, le fette sono di più.` },
-  { q: "Quanto costa il Carnevale di Viareggio?", a: `Per il 2027 la Fondazione prevede costi per ${eurIt(VIAREGGIO_2027)}, scrive Versilia Today. Lo Stato ha assegnato ${eurIt(STATO.viareggio, 2)} per il 2026: per il 2025 erano ${eurIt(STATO_2025.viareggio, 2)}.` },
+  { q: "Quanto costa il Carnevale di Viareggio?", a: `Per il 2027 la Fondazione prevede un bilancio da ${eurIt(VIAREGGIO_2027)}, scrive Versilia Today. La Regione Toscana ha messo fino a ${eurIt(VIAREGGIO_REGIONE.a2026)} per il 2026: per il 2025 era fino a un milione. Lo Stato ha assegnato ${eurIt(STATO.viareggio, 2)} per il 2026: per il 2025 erano ${eurIt(STATO_2025.viareggio, 2)}.` },
   { q: "Quanto costa il Carnevale di Venezia?", a: `Una cifra solo per il Carnevale non l'abbiamo ancora trovata. Sappiamo quanto vale tutto il pacchetto: nel 2025 il Comune ha riconosciuto ${eurIt(VELA_2025)} alla sua società Vela per tutti gli eventi della città, Redentore e Regata Storica compresi.` },
   { q: "Quanto costa un carro di Carnevale?", a: `Dipende dal paese. A Putignano nel 2025 ogni carro ha avuto ${eurIt(CARRO.putignano)} di contributo, dice il bilancio della Fondazione. A Sciacca per il 2027 sono ${eurIt(CARRO.sciacca)} a carro, scrive il Corriere di Sciacca. È quello che riceve chi lo costruisce: il costo vero può essere diverso.` },
   { q: "Quanto costa il Carnevale di Acireale al Comune?", a: `${eurIt(BILANCI_IT[0].comune)} per il 2025, secondo il bilancio della Fondazione. Dalla Regione sono arrivati ${eurIt(BILANCI_IT[0].regione)} e dai biglietti ${eurIt(BILANCI_IT[0].biglietti)}.` },

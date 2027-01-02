@@ -120,8 +120,14 @@ dicembre) · `/cuanto-cobra-un-jubilado/`↔`/quanto-prende-un-pensionato/` ·
 `/sueldo-policia-guardia-civil/`↔`/quanto-guadagna-un-carabiniere/` ·
 `/cuanto-cobra-una-mesa-electoral/`↔`/quanto-prende-uno-scrutatore/` ·
 `/cuanto-cobra-un-expresidente/`↔`/pensione-parlamentari-vitalizi/` ·
-`/cuanto-cobra-un-presidente-autonomico/`↔`/quanto-guadagna-un-presidente-di-regione/`
-(quattro coppie del 2/01/2027, fatte con `PaginaDomanda`, vedi §2; si parla della carica, mai
+`/cuanto-cobra-un-presidente-autonomico/`↔`/quanto-guadagna-un-presidente-di-regione/` ·
+`/quien-no-paga-impuesto-circulacion/`↔`/chi-non-paga-il-bollo-auto/` ·
+`/ingreso-minimo-vital/`↔`/assegno-di-inclusione/` ·
+`/sueldo-profesor/`↔`/stipendio-insegnante/` ·
+`/sueldo-enfermera/`↔`/stipendio-infermiere/` ·
+`/cuantos-funcionarios-hay-en-espana/`↔`/quanti-dipendenti-pubblici-in-italia/` ·
+`/cuanto-cuesta-un-preso/`↔`/quanto-costa-un-detenuto/`
+(dieci coppie del 2/01/2027, fatte con `PaginaDomanda`, vedi §2; si parla della carica, mai
 della persona né del partito) ·
 `/metodologia/`↔`/come-lavoriamo/` (⚠️ il testo «ogni quanto aggiorniamo» descrive
 `.github/workflows/deploy.yml`: notizie da sole ogni 2 ore, tutto il resto a mano. Se

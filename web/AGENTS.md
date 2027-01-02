@@ -73,6 +73,10 @@ Valgono per ogni pagina nuova, ogni riscrittura, ogni titolo, ogni FAQ.
 - `Aggiornato` — riga «Datos actualizados a … · Fuente: …» / «Dati aggiornati al … · Fonte: …»
   subito sotto l'H1. Props: `date, source, sourceUrl?, locale ("es" | "it")`. `date` = data del
   DATO in ISO (es. "2026-11-30"), **mai** `new Date()`. Senza hook: va bene anche nei client.
+- `PaginaDomanda` + `src/lib/domanda.tsx` — **il modo più corto per fare una pagina nuova
+  «una domanda, una risposta»**: un `dati.ts` con costanti, fonti e due oggetti `Domanda` (ES e IT),
+  e due `page.tsx` da 8 righe. Metadata, hreflang, FAQ, briciole e fonti escono da soli. Nelle tabelle
+  al massimo 3 colonne con cifre lunghe (4 se sono corte): oltre, a 375 px si tagliano.
 - `articleLd` (`src/lib/jsonld.ts`) accetta `dateModified` e `datePublished` (ISO, facoltativi):
   passali nelle pagine nuove, con le date vere del dato e della pubblicazione.
 
@@ -112,7 +116,13 @@ intere in ordine di euro, nessun giudizio, nessun aggettivo, nessun colore per p
 `/subida-pensiones-2027/`↔`/aumento-pensioni-2027/` (cifre 2027 non ancora uscite =
 «pendiente del BOE» / «in attesa della circolare INPS», mai stime: aggiornarle a fine
 dicembre) · `/cuanto-cobra-un-jubilado/`↔`/quanto-prende-un-pensionato/` ·
-`/cuanto-cuesta-el-carnaval/`↔`/quanto-costa-il-carnevale/` (cifre di stampa solo nel riquadro a parte, con il nome del giornale; da aggiornare quando esce il decreto carnevali storici 2026) ·
+`/cuanto-cuesta-el-carnaval/`↔`/quanto-costa-il-carnevale/` (cifre di stampa sempre con il nome del giornale; decreto 2026 dentro dal 2/01/2027, quello del 2027 esce a fine novembre) ·
+`/sueldo-policia-guardia-civil/`↔`/quanto-guadagna-un-carabiniere/` ·
+`/cuanto-cobra-una-mesa-electoral/`↔`/quanto-prende-uno-scrutatore/` ·
+`/cuanto-cobra-un-expresidente/`↔`/pensione-parlamentari-vitalizi/` ·
+`/cuanto-cobra-un-presidente-autonomico/`↔`/quanto-guadagna-un-presidente-di-regione/`
+(quattro coppie del 2/01/2027, fatte con `PaginaDomanda`, vedi §2; si parla della carica, mai
+della persona né del partito) ·
 `/metodologia/`↔`/come-lavoriamo/` (⚠️ il testo «ogni quanto aggiorniamo» descrive
 `.github/workflows/deploy.yml`: notizie da sole ogni 2 ore, tutto il resto a mano. Se
 cambia deploy.yml, va cambiato anche quel testo e la sezione «Sui dati» della home).
@@ -264,7 +274,7 @@ tutte le pagine statiche senza errori.
 
 ## 7. Verifica (preview)
 Usare gli strumenti Browser (preview_start name "web"). Gli screenshot vanno spesso in timeout
-per le animazioni `aurora` → verificare con `javascript_tool` / `read_page` / `read_console_messages`.
+per le animazioni `aurora` (si risolve servendo una copia con `*{animation:none!important;filter:none!important}`) → verificare con `javascript_tool` / `read_page` / `read_console_messages`.
 `<li>` annidati e mismatch di hydration si vedono in console: vanno risolti.
 
 ## 8. Sezioni calcio-premi (pattern consolidato)
